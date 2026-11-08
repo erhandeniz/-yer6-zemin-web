@@ -6,10 +6,15 @@ import { publishedKnowledgeArticles } from "@/data/knowledge";
 import { CALCULATOR_TOOLS } from "@/lib/calculators";
 
 const baseUrl = siteConfig.siteUrl;
-const contentReviewDate = new Date("2026-10-25T00:00:00+03:00");
-const homeReviewDate = new Date("2026-10-27T00:00:00+03:00");
+const contentReviewDate = new Date("2026-11-08T00:00:00+03:00");
+const homeReviewDate = new Date("2026-11-08T00:00:00+03:00");
 const serviceReviewDates: Partial<Record<string, Date>> = {
-  "zemin-iyilestirme": new Date("2026-10-27T00:00:00+03:00")
+  "zemin-iyilestirme": new Date("2026-11-08T00:00:00+03:00"),
+  "fore-kazik": new Date("2026-11-08T00:00:00+03:00"),
+  "jet-grout": new Date("2026-11-08T00:00:00+03:00"),
+  dsm: new Date("2026-11-08T00:00:00+03:00"),
+  ankraj: new Date("2026-11-08T00:00:00+03:00"),
+  "mini-kazik": new Date("2026-11-08T00:00:00+03:00")
 };
 export const dynamic = "force-static";
 
@@ -22,7 +27,7 @@ const withTrailingSlash = (path: string) => {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "about", "services", "projects", "equipment-fleet", "technology", "knowledge", "knowledge/deprem", "hesaplama", "blog", "contact", "sehirler", "gizlilik", "kullanim-sartlari"];
+  const staticRoutes = ["", "about", "services", "projects", "equipment-fleet", "kalite-kontrol-saha-testleri", "technology", "knowledge", "knowledge/deprem", "hesaplama", "blog", "contact", "sehirler", "gizlilik", "kullanim-sartlari"];
   return [
     ...staticRoutes.map((route) => ({
       url: withTrailingSlash(`/${route}`),
@@ -30,12 +35,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: route === "" ? 1 : 0.8
     })),
-    ...allServices.map((service) => ({
-      url: withTrailingSlash(`/services/${service.slug}`),
-      lastModified: serviceReviewDates[service.slug] ?? contentReviewDate,
-      changeFrequency: "weekly" as const,
-      priority: 1.0
-    })),
+    ...allServices
+      .filter((service) => service.slug !== "deep-soil-mixing")
+      .map((service) => ({
+        url: withTrailingSlash(`/services/${service.slug}`),
+        lastModified: serviceReviewDates[service.slug] ?? contentReviewDate,
+        changeFrequency: "weekly" as const,
+        priority: 1.0
+      })),
     ...projects.map((project) => ({
       url: withTrailingSlash(`/projects/${project.slug}`),
       lastModified: contentReviewDate,
@@ -55,12 +62,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9
     })),
-    ...publishedKnowledgeArticles.map((article) => ({
-      url: withTrailingSlash(`/knowledge/${article.slug}`),
-      lastModified: new Date(`${article.updatedAt}T00:00:00+03:00`),
-      changeFrequency: "weekly" as const,
-      priority: 0.85
-    }))
+    ...publishedKnowledgeArticles
+      .filter((article) => article.slug !== "yer-alti-zemin-iyilestirme")
+      .map((article) => ({
+        url: withTrailingSlash(`/knowledge/${article.slug}`),
+        lastModified: new Date(`${article.updatedAt}T00:00:00+03:00`),
+        changeFrequency: "weekly" as const,
+        priority: 0.85
+      }))
   ];
 }
 
