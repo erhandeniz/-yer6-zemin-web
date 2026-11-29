@@ -5,9 +5,9 @@ import { CALCULATOR_TOOLS } from "@/lib/calculators";
 import { siteConfig } from "@/lib/siteConfig";
 
 const pageUrl = `${siteConfig.siteUrl}/hesaplama/`;
-const pageTitle = "Geoteknik Hesaplama Araçları | Jet Grout, Fore Kazık, DSM ve Ankraj Metrajı | YER6";
+const pageTitle = "Geoteknik Hesaplama Araçları | Jet Grout, Fore Kazık, CFA ve DSM | YER6";
 const pageDescription =
-  "Jet grout, fore kazık, DSM, ankraj ve mini kazık için ücretsiz metraj ve ön maliyet hesaplama araçları. Çimento, beton, donatı ve süre hesabını saniyeler içinde yapın.";
+  "Jet grout, fore kazık, CFA kazık, DSM, ankraj ve mini kazık için ücretsiz metraj ve 2026 ön maliyet hesaplama araçları. Beton, donatı ve süreyi hesaplayın.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },

@@ -31,13 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `${siteConfig.siteUrl}/services/${service.slug}/`;
 
   const serviceSeoTitles: Record<string, string> = {
-    "jet-grout": "Jet Grout Zemin İyileştirme ve Jet Beton Firmaları | YER6",
-    dsm: "DSM Zemin İyileştirme (Deep Soil Mixing) Firmaları | YER6",
-    "fore-kazik": "Fore Kazık Zemin İyileştirme, Derin Temel ve İksa Firmaları | YER6",
-    "mini-kazik": "Mini Kazık Firmaları | Bina Altı Temel Güçlendirme | YER6",
-    ankraj: "Öngermeli Ankraj Firmaları ve İksa Sistemleri | YER6 Geoteknik",
+    "jet-grout": "Jet Grout Zemin İyileştirme ve Uygulama Firması | YER6",
+    dsm: "DSM Zemin İyileştirme: Deep Soil Mixing Firması | YER6",
+    "fore-kazik": "Fore Kazık Zemin İyileştirme ve Uygulama Firması | YER6",
+    "mini-kazik": "Mini Kazık Uygulaması ve Temel Güçlendirme | YER6",
+    ankraj: "Öngermeli Ankraj ve Derin Kazı İksa Sistemi | YER6",
     "iksa-sistemleri": "İksa Sistemleri Firmaları ve Derin Kazı Çözümleri | YER6",
-    "zemin-iyilestirme": "Zemin İyileştirme | Yöntemler, Firma ve Maliyet 2026 | YER6",
+    "zemin-iyilestirme": "Zemin İyileştirme | Yöntemler, Firma, Fiyat 2026 | YER6",
     "zemin-guclendirme": "Zemin Güçlendirme Firmaları, Yöntemleri ve Uygulamaları | YER6",
     "geoteknik-danismanlik": "Geoteknik Danışmanlık ve Mühendislik Firmaları | YER6",
     "zemin-civisi": "Zemin Çivisi (Soil Nailing) Firmaları ve Şev Stabilitesi | YER6",
@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "tas-kolon": "Taş Kolon Firmaları | Zemin İyileştirme ve Vibro | YER6",
     "diafram-duvar": "Diyafram Duvar Firmaları ve Derin Kazı İksa | YER6",
     "bina-alti-jet-grout": "Bina Altı Jet Grout Firmaları ve Temel Güçlendirme | YER6",
-    "cfa-kazik": "CFA Kazık Firmaları ve Sürekli Burgulu Kazık | YER6",
-    "deep-soil-mixing": "DSM Zemin İyileştirme (Deep Soil Mixing) Firmaları | YER6",
+    "cfa-kazik": "CFA Kazık Yapan Firmalar ve Uygulama | YER6",
+    "deep-soil-mixing": "DSM Zemin İyileştirme: Deep Soil Mixing Firması | YER6",
     palplans: "Palplanş Firmaları ve Çelik İksa Perdesi Sistemleri | YER6"
   };
   const seoTitle = serviceSeoTitles[service.slug] ?? `${service.title} | YER6 Geoteknik`;
@@ -58,19 +58,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
   const serviceMetaDescriptions: Partial<Record<string, string>> = {
     "jet-grout":
-      "Jet grout zemin iyileştirme ve jet beton (graut beton) firmaları arasında YER6; yüksek basınçlı çimento enjeksiyonu ile temel altı güçlendirme, su perdesi ve sıvılaşma önleme uygular.",
+      "400-600 bar JG1/JG2 jet grout zemin iyileştirme, sıvılaşma önleme ve temel altı güçlendirme. TS EN 12716 uyumlu özmal filoyla Türkiye geneli teklif alın.",
     dsm:
-      "DSM zemin iyileştirme (Deep Soil Mixing) firmaları arasında YER6; TS EN 14679 standartlarında hafriyatsız derin zemin karıştırma, çift milli makineler ve UCS testleri sunar.",
+      "Çift milli DSM (Deep Soil Mixing) derin zemin karıştırma: hafriyatsız, TS EN 14679 uyumlu ve UCS karot doğrulamalı fabrika, OSB ve depo zemin iyileştirme.",
     "fore-kazik":
-      "Fore kazık zemin iyileştirme, derin temel ve iksa firmaları arasında YER6; Bauer ve XCMG makine parkuruyla büyük çaplı fore kazık, baret kazık ve kazıklı perde imalatı yapar.",
+      "Ø65-Ø150 cm fore kazık, derin temel ve iksa perdesi imalatı. Özmal Bauer/XCMG parkuru, TS EN 1536 tremi betonu ve PIT testiyle Türkiye geneli teklif alın.",
     "mini-kazik":
-      "Mini kazık firmaları arasında YER6; dar alanlarda, bina içinde ve aktif yapıların altında zemin iyileştirme ve enjeksiyonlu mini kazık temel güçlendirme sunar.",
+      "Ø150-Ø300 mm mini kazık (mikro kazık) imalatı: dar parseller, alçak tavanlı bina altı güçlendirme (underpinning), iksa ve GES temelleri için TS EN 14199.",
     ankraj:
-      "Öngermeli zemin ankrajı ve iksa firmaları arasında YER6; derin kazı, zemin iyileştirme ve şev stabilitesi projelerinde delgi, enjeksiyon ve germe testleri uygular.",
+      "Derin kazı iksa ve şev stabilitesi için TS EN 1537 öngermeli zemin/kaya ankrajı. Çok telli halat, TAM kök enjeksiyonu ve hidrolik germe kabul testleri.",
     "iksa-sistemleri":
       "İksa sistemleri firmaları arasında YER6; kent içi derin kazılarda fore kazık perde, diyafram duvar, ankraj ve enstrümantasyon entegrasyonu ile komşu yapı güvenliğini sağlar.",
     "zemin-iyilestirme":
-      "Zemin iyileştirme yöntemleri, maliyet etkenleri ve uygulama süreci. YER6; jet grout, DSM, taş kolon ve enjeksiyonda Türkiye geneli mühendislik sunar.",
+      "Zemin iyileştirme yöntemleri, maliyet etkenleri ve uygulama süreci. Jet grout, DSM, taş kolon ve fore kazıkta özmal makine parkıyla Türkiye geneli taahhüt.",
     "zemin-guclendirme":
       "Zemin güçlendirme firmaları arasında YER6; jet grout, fore kazık, ankraj ve iksa yöntemleriyle deprem bölgelerinde taşıma kapasitesi, oturma kontrolü ve temel güvenliği sağlar.",
     "geoteknik-danismanlik":
@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "bina-alti-jet-grout":
       "Bina altı jet grout firmaları arasında YER6; elektrikli titreşimsiz makinelerle aktif yapıların temel altında zemin iyileştirme ve oturma önleme imalatı yapar.",
     "cfa-kazik":
-      "CFA kazık firmaları arasında YER6; Continuous Flight Auger teknolojisiyle muhafaza borusuz, hızlı ve titreşimsiz delgi ile kazık imalatı ve 2026 maliyet analizi sunar.",
+      "Ø40-Ø120 cm CFA kazık (sürekli burgulu kazık) uygulaması: muhafaza borusuz, bentonitsiz, 20 cm dijital Data Logger kayıtlı özmal Bauer filoyla 81 ilde.",
     "deep-soil-mixing":
       "Deep soil mixing (DSM) firmaları arasında YER6; çift milli makinelerle atıksız derin zemin karıştırma ve yerinde zemin-çimento kolonu oluşturarak alüvyon sahalarda zemin iyileştirme yapar.",
     palplans:
@@ -144,17 +144,122 @@ export default async function ServiceDetailPage({ params }: Props) {
     serviceType: service.title,
     category: "Zemin Güçlendirme ve Geoteknik Mühendislik",
     provider: { "@id": `${siteConfig.siteUrl}/#organization` },
+    ...(service.slug === "zemin-iyilestirme" || service.slug === "cfa-kazik"
+      ? {
+          mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+        }
+      : {}),
     knowsAbout: [
+      ...(service.slug === "zemin-iyilestirme"
+        ? [
+            "https://tr.wikipedia.org/wiki/Zemin_iyile%C5%9Ftirme",
+            "https://en.wikipedia.org/wiki/Ground_improvement",
+            "Zemin İyileştirme",
+            "Zemin İyileştirme Yöntemleri",
+            "Zemin İyileştirme Fiyatları"
+          ]
+        : []),
+      ...(service.slug === "cfa-kazik"
+        ? [
+            "https://en.wikipedia.org/wiki/Deep_foundation",
+            "Continuous Flight Auger (CFA) Piles",
+            "Sürekli Burgulu Kazık",
+            "CFA Kazık Yapan Firmalar",
+            "Kesişen CFA Kazık İksa",
+            "TS EN 1536",
+            "FHWA GEC-8"
+          ]
+        : []),
       "https://en.wikipedia.org/wiki/Deep_soil_mixing",
       "Deep Soil Mixing",
       "DSM Zemin İyileştirme",
+      "DSM Yapan Firmalar",
       "Jet Grout",
+      "Jet Grout Firmaları",
       "Fore Kazık",
+      "Fore Kazık Firmaları",
       "Öngermeli Ankraj",
+      "Ankraj Firmaları",
+      "Mini Kazık Firmaları",
       "CFA Kazık",
+      "Zemin İyileştirme Firmaları",
       "Zemin Güçlendirme Firmaları",
       "Geoteknik Mühendislik"
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${service.title} Mühendislik ve Müteahhitlik Hizmet Kataloğu`,
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Zemin İyileştirme ve Sıvılaşma Önleme Taahhüdü",
+            url: `${siteConfig.siteUrl}/services/zemin-iyilestirme/`
+          }
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Fore Kazık Derin Temel ve İksa Perdesi İmalatı",
+            url: `${siteConfig.siteUrl}/services/fore-kazik/`
+          }
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Jet Grout (Jet1 / Jet2) Yüksek Basınçlı Enjeksiyon",
+            url: `${siteConfig.siteUrl}/services/jet-grout/`
+          }
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "DSM (Deep Soil Mixing) Çift Milli Derin Zemin Karıştırma",
+            url: `${siteConfig.siteUrl}/services/dsm/`
+          }
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Öngermeli Ankraj ve Derin Kazı Destek Sistemleri",
+            url: `${siteConfig.siteUrl}/services/ankraj/`
+          }
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Mini Kazık ve Bina Altı Temel Güçlendirme",
+            url: `${siteConfig.siteUrl}/services/mini-kazik/`
+          }
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "CFA Kazık (Sürekli Burgulu Kazık) ve Kesişen CFA İksa",
+            url: `${siteConfig.siteUrl}/services/cfa-kazik/`
+          }
+        }
+      ]
+    },
+    subjectOf: {
+      "@type": "SoftwareApplication",
+      name: `YER6 ${service.title} Metraj ve 2026 Maliyet Hesaplama Motoru`,
+      applicationCategory: "EngineeringApplication",
+      operatingSystem: "Web",
+      url: `${siteConfig.siteUrl}/hesaplama/`,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "TRY"
+      }
+    },
     areaServed: localSeoServiceAreas.map((name) => ({
       "@type": name === "Türkiye geneli" ? "Country" : "AdministrativeArea",
       name

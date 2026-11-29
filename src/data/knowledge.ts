@@ -4,15 +4,15 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   {
     slug: "jet-grout-nedir",
     title: "Jet Grout Nedir? TS EN 12716 Standartlarında Yüksek Basınçlı Zemin İyileştirme Rehberi",
-    seoTitle: "Jet Grout Nedir? Nasıl Yapılır, Kolon Çapları ve Maliyeti | YER6",
+    seoTitle: "Jet Grout Nedir? Nasıl Yapılır ve Sistemleri | YER6",
     description:
-      "Jet Grout nedir ve nasıl uygulanır? TS EN 12716 standardında 300-600 bar hidrodinamik erozyon, Jet-1/Jet-2/Jet-3 sistemleri, W/C reolojisi, pasa yönetimi ve Lugeon testleri rehberi.",
+      "Jet grout nedir, nasıl yapılır? TS EN 12716 standardında 300-600 bar hidrodinamik erozyon, JG1/JG2/JG3 sistemleri, kolon çapı, pasa ve karot testi rehberi.",
     excerpt:
       "Jet Grout; gevşek kum, silt ve yumuşak kil zeminlerde, 300 ila 600 bar arasındaki ultra yüksek kinetik enerjili çimento şerbeti jetiyle zemin yapısını hidrolik erozyonla parçalayarak zeminle çimentoyu yerinde kaynaştıran, sürekli, düşük geçirgenlikli ve mekanik özellikleri kontrol edilen zemin-çimento kütlesi (soilcrete kolonları) oluşturan öncü bir derin zemin iyileştirme yöntemidir.",
     category: "Jet Grout",
     readingTime: "30 dk",
     publishedAt: "2026-06-21",
-    updatedAt: "2026-10-21",
+    updatedAt: "2026-11-26",
     heroLabel: "Jet Grout Geoteknik Bilgi Merkezi",
     introduction:
       "**Jet Grout (yüksek basınçlı zemin enjeksiyonu)**, zayıf zemin katmanlarının taşıma kapasitesini artırmak, oturmaları mühendislik sınırlarına çekmek, deprem kaynaklı sıvılaşma güvenlik katsayısını TBDY 2018 sınırlarının üzerine çıkarmak ve sızdırmazlık perdesi oluşturmak amacıyla, 300 ila 600 bar ultra yüksek basınçlı çimento şerbeti jetiyle zemin yapısını hidrolik erozyonla parçalayıp zeminle çimentoyu yerinde kaynaştırarak monolitik zemin-çimento kolonları (soilcrete) üreten modern bir **derin zemin iyileştirme yöntemi**dir. YER6 Geoteknik olarak, TS EN 12716 ve TBDY 2018 standartlarına tam uyumlu yüksek basınçlı pompa parkımız ve uzman mühendis kadromuzla Jet-1, Jet-2 ve Jet-3 sistemlerini Türkiye genelinde projelendirip uyguluyoruz.",
@@ -468,13 +468,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     title: "Jet Grout Hangi Zeminlerde Uygulanır?",
     seoTitle: "Jet Grout Hangi Zeminlerde Uygulanır? | YER6",
     description:
-      "Jet Grout, kumlu, siltli, killi ve dolgu zeminlerde farklı yöntemlerle uygulanabilir. Zemin türü saha projelendirmesinde belirleyicidir.",
+      "Kum, kil, silt, çakıl ve dolgu zeminlerde jet grout uygunluğu: SPT-N sınırları, yeraltı suyu etkisi, basınç seçimi ve deneme kolonu kriterlerini inceleyin.",
     excerpt:
       "Jet Grout uygulanabilecek zemin türleri arasında kumlu, çakıllı, siltli, killi ve dolgu zeminler yer alır. Her durumda deneme kolonları önem kazanır.",
     category: "Jet Grout",
     readingTime: "9 dk",
     publishedAt: "2026-06-21",
-    updatedAt: "2026-06-21",
+    updatedAt: "2026-11-26",
     heroLabel: "Jet Grout Zemin Türleri",
     introduction:
       "Jet Grout zemin türü bilgisi, uygulamanın başarısını belirleyen önemli bir unsurdur. Zemin karakterine göre sistem seçimi ve karışım reçetesi değişir.",
@@ -792,69 +792,151 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     slug: "jet-grout-ve-dsm-farki",
-    title: "Jet Grout ve DSM Farkı",
-    seoTitle: "Jet Grout ve DSM Farkı | YER6",
-    description: "Jet Grout ve DSM arasındaki temel farklar, uygulama alanları ve zemin iyileştirme stratejileri.",
-    excerpt: "Jet Grout ile DSM yöntemleri arasındaki farklar, projeye özel zemin iyileştirme yaklaşımını belirler.",
+    title: "Jet Grout ve DSM Farkı: Hız, Maliyet, Çamur Atığı ve İmalat Karşılaştırması",
+    seoTitle: "Jet Grout ve DSM Farkı | 2026 Maliyet, Hız ve İmalat Kıyaslaması | YER6",
+    description:
+      "Jet grout ile DSM (Deep Soil Mixing) arasındaki 6 temel fark: Çimento sarfiyatı, şantiye çamur atığı (spoil), günlük üretim hızı, 2026 maliyet avantajı ve zemin seçimi.",
+    excerpt:
+      "Jet Grout ve DSM (Deep Soil Mixing) yöntemleri arasındaki farklar; imalat mekaniği (hidrodinamik erozyon vs. mekanik karıştırma), şantiye çamur atığı, günlük üretim hızı ve toplam metraj maliyetinde belirginleşir. Fabrika ve OSB zeminlerinde DSM %35-50 maliyet tasarrufu sağlar.",
     category: "DSM",
-    readingTime: "7 dk",
+    readingTime: "14 dk",
     publishedAt: "2026-06-21",
-    updatedAt: "2026-06-21",
-    heroLabel: "Jet Grout ve DSM Farkı",
+    updatedAt: "2026-11-15",
+    heroLabel: "Jet Grout vs. DSM Kılavuzu",
     introduction:
-      "Jet Grout ve DSM, farklı zemin koşullarında tercih edilen iki yerinde zemin iyileştirme yöntemidir. Her iki yöntemin avantajları ve kullanım alanları farklıdır.",
+      "Zemin iyileştirme projelerinde en sık karşılaştırılan iki yöntem **Jet Grout** (yüksek basınçlı çimento enjeksiyonu) ve **DSM** (Deep Soil Mixing - Derin Zemin Karıştırma) teknolojileridir. Her iki yöntem de zayıf alüvyal zeminlerde taşıma kapasitesini artırmak, oturma kontrolü sağlamak ve sıvılaşma riskini bertaraf etmek amacıyla zemin-çimento kolonları (soil-cement) üretir. Ancak imalat fiziği, şantiye çamur atığı (spoil), günlük üretim metrajı ve proje bütçesi açısından aralarında dramatik farklar bulunur. Özellikle geniş oturumlu fabrika tabanları, organize sanayi bölgeleri (OSB) ve lojistik depolarda **DSM**, sıfır hafriyatla çalışması ve günlük 350-600 metreye varan üretim hızıyla toplam zemin iyileştirme bütçesinde **%35 ila %50 maliyet tasarrufu** sağlar. Projeniz için doğrudan uygulama ve teklif almak için ana [DSM Zemin İyileştirme](/services/dsm/) veya [Jet Grout Yapan Firmalar](/services/jet-grout/) sayfalarımızı inceleyebilir, anlık metraj analizi için [DSM Maliyet Hesaplama](/hesaplama/dsm-maliyet-hesaplama/) aracımızı kullanabilirsiniz.",
     sections: [
       {
         id: "method-comparison",
-        title: "Yöntemlerin Temel Farkları",
+        title: "1. İmalat Mekaniği: Hidrodinamik Erozyon vs. Mekanik Bıçaklı Karıştırma",
         blocks: [
           {
             type: "paragraph",
             content:
-              "Jet Grout, yüksek basınçlı enjeksiyonla zemin-çimento kolonları oluştururken, DSM zemini karıştırarak trenç kolonları üretir. Jet Grout daha ince kolonlara uygundur, DSM daha geniş alanlarda kullanılır."
+              "Jet Grout yönteminde zemin, delgi ucundaki 1.8 - 3.2 mm çapındaki nozullardan püskürtülen 400 - 600 bar aşırı yüksek basınçlı çimento şerbetinin hidrodinamik kesme kinetiğiyle yırtılır ve parçalanır. Zemin matriksinin bir kısmı dışarı atılırken kalan kısmı şerbetle karışarak 'soilcrete' kolonunu oluşturur."
+          },
+          {
+            type: "paragraph",
+            content:
+              "DSM (Deep Soil Mixing) yönteminde ise yüksek basınç kullanılmaz (10 - 25 bar düşük sirkülasyon basıncı). Delgi kulesinin ucundaki özel tasarımlı mekanik karıştırma kanatları (mixing blades) yüksek hidrolik tork ile dönerken zemini yerinde parçalar ve eşzamanlı basılan çimento şerbetiyle homojen olarak harmanlar. Mekanik kesme sayesinde zemin dokusu bozulmadan yerinde güçlendirilir."
+          }
+        ]
+      },
+      {
+        id: "spoil-and-environment",
+        title: "2. Şantiye Çamur Atığı (Spoil) ve Çevre Yönetimi: DSM'nin Sıfır Hafriyat Üstünlüğü",
+        blocks: [
+          {
+            type: "paragraph",
+            content:
+              "İki yöntem arasındaki en belirgin operasyonel fark şantiye sahasında oluşan atık (spoil / deburbe) miktarıdır. Jet Grout uygulamasında, yüksek basınçlı enjeksiyon sebebiyle delinen kolon hacminin %30 ila %50'si kadar sıvı çimento-zemin çamuru kuyu ağzından yüzeye taşar. Bu çamurun şantiyede havuzlanması, suyunun süzülmesi, ekskavatörlerle kamyonlara yüklenmesi ve belediye izinli döküm sahalarına taşınması ciddi bir hafriyat ve nakliye maliyeti doğurur."
+          },
+          {
+            type: "paragraph",
+            content:
+              "DSM yönteminde ise zemin dışarı çıkarılmaz; bağlayıcı zemin matriksine mekanik olarak yedirilir. İmalat sırasında yalnızca %5 ila %10 mertebesinde hafif bir kabarma (swelling) oluşur. Bu kabarma zemin tesviyesinde kolaylıkla kullanılabilir. Şantiyede çamur göletleri oluşmaz, kamyon trafiği minimize edilir ve kentsel/endüstriyel ESG çevre standartlarına tam uyum sağlanır."
+          }
+        ]
+      },
+      {
+        id: "production-speed",
+        title: "3. Günlük Üretim Hızı ve Şantiye Takvimi: Çift Milli DSM ile 5 Kat Hız",
+        blocks: [
+          {
+            type: "paragraph",
+            content:
+              "Standart bir Jet Grout delgi makinesi (tek tijli sistem), zemin sertliğine ve kolon çapına bağlı olarak tek vardiyada ortalama 200 - 350 metre imalat gerçekleştirebilir. Her tij ekleme-sökme ve yüksek basınç regülasyonu zaman alır."
+          },
+          {
+            type: "paragraph",
+            content:
+              "YER6 makine parkındaki Bauer BG 45 / BG 28 H çift milli (twin-shaft) DSM kuleleri ise aynı anda iki kolonu kesişen veya teğet düzende imal eder. Günlük delgi ve karıştırma kapasitesi vardiya başına **350 ila 600 metreye** ulaşır. 20.000 metrelik bir organize sanayi bölgesi (OSB) fabrika zemininde Jet Grout uygulaması 2-3 ay sürerken, çift milli DSM ile imalat 35-45 günde anahtar teslim tamamlanır."
+          }
+        ]
+      },
+      {
+        id: "cost-and-budget",
+        title: "4. 2026 Maliyet ve Bütçe Karşılaştırması: Neden DSM %35-50 Daha Ekonomik?",
+        blocks: [
+          {
+            type: "paragraph",
+            content:
+              "Birim maliyet analizinde üç temel faktör DSM'yi geniş alanlarda rakipsiz kılar: Çimento sarfiyat verimliliği, çamur tahliye masrafının olmaması ve yüksek günlük metraj nedeniyle azalan şantiye genel giderleri. Jet Grout'ta kuyu dışına atılan şerbet kaybı nedeniyle metreküp başına 350 - 550 kg çimento tüketilirken; DSM'de kapalı devre mekanik harmanlama sayesinde 180 - 300 kg/m³ çimento ile 1.5 - 4.0 MPa UCS serbest basınç dayanımı elde edilir."
+          },
+          {
+            type: "paragraph",
+            content:
+              "Geniş oturumlu projelerde toplam bütçe kıyaslandığında; fore kazık sistemlerine göre %40-50, jet grout uygulamalarına göre ise ortalama %35 daha düşük toplam yatırım maliyeti oluşur."
+          }
+        ]
+      },
+      {
+        id: "soil-suitability",
+        title: "5. Zemin Türü ve Saha Geometrisine Göre Yöntem Seçim Matrisi",
+        blocks: [
+          {
+            type: "paragraph",
+            content:
+              "Hangi projenin hangi yönteme uygun olduğu geoteknik zemin etüdü ve şantiye yerleşimiyle belirlenir:"
           },
           {
             type: "list",
             items: [
-              "Jet Grout: belirli kolonlar ve su geçirimsizliği",
-              "DSM: karıştırılmış zemin kolonları ve geniş alan stabilizasyonu",
-              "Her iki yöntemin saha uygulama gereksinimleri"
+              "DSM Tercih Edilen Sahalar: Yumuşak killer, siltli alüvyonlar, gevşek ince kumlar, geniş fabrika zeminleri, lojistik antrepolar, liman arkası sahaları, rüzgar/güneş santrali zeminleri ve otoyol yaklaşım dolguları.",
+              "Jet Grout Tercih Edilen Sahalar: Dar kentsel parseller, mevcut bina temeli altı güçlendirmeleri (düşük tavanlı alanlar), çakıllı-bloklu zeminler, yer altı engellerinin etrafından dolanılması gereken noktalar ve derin kazı taban tıkacı (plug) uygulamaları."
             ]
           }
         ]
       },
       {
-        id: "field-use",
-        title: "Saha Uygulama Kriterleri",
+        id: "quality-control",
+        title: "6. TS EN 14679 (DSM) ve TS EN 12716 (Jet Grout) Kalite Kontrol Esasları",
         blocks: [
           {
             type: "paragraph",
             content:
-              "DSM, yüksek su içeriği ve heterojen zeminlerde etkin iken, Jet Grout daha kontrollü kolon üretimi sağlayabilir. Zemin araştırması ve proje gereksinimleri yöntemi seçerken temel ölçüttür."
-          },
-          {
-            type: "note",
-            title: "Uygulama seçimi",
-            content:
-              "Yöntem seçimi mutlaka mühendislik analizlerine dayandırılmalıdır. Bazı sahalarda her iki yöntemin birleşimi daha uygun olabilir."
+              "Her iki yöntemde de imalat kalitesi standartlara göre test edilir. İmalattan 28 gün sonra kolon gövdesinden tam boy karot numuneleri alınarak akredite laboratuvarlarda Tek Eksenli Serbest Basınç Dayanımı (UCS) testlerine tabi tutulur. DSM uygulamasında ayrıca MWD (Measurement While Drilling) sensörleriyle Blade Rotation Number (BRN ≥ 350 devir/m) enerjisi ve anlık çimento enjeksiyon debisi her metre derinlik için dijital olarak arşivlenir."
           }
         ]
       }
     ],
     faq: [
       {
-        question: "DSM ne zaman tercih edilir?",
+        question: "Fabrika ve OSB zeminlerinde Jet Grout yerine neden DSM tercih edilmelidir?",
         answer:
-          "DSM, genellikle geniş alan iyileştirmesi ve düşük taşıma gücü zeminlerde kullanılır. Yüksek su içeriği olan sahalarda kapalı döngü karıştırma ile etkili sonuç verir."
+          "Geniş oturum alanlı sanayi tesislerinde DSM; hafriyat ve çamur atığı oluşturmaması, günlük 350-600 m üretim hızı ve fore kazığa göre %40-50, jet grout'a göre %35 maliyet avantajı sağlaması sebebiyle birincil tercihtir."
       },
       {
-        question: "Jet Grout DSM’den daha mı pahalıdır?",
+        question: "DSM kolonlarının taşıma kapasitesi Jet Grout ile aynı mıdır?",
         answer:
-          "Maliyet proje ve saha koşullarına bağlıdır. Jet Grout kolon bazlı uygulama iken DSM daha geniş alan için uygundur; maliyet analizinde alan, malzeme ve uygulama süresi değerlendirilmelidir."
+          "Evet. Doğru çimento dozajı ve BRN karıştırma enerjisiyle imal edilen DSM kolonları 1.5 - 4.0 MPa serbest basınç dayanımına (UCS) ulaşarak alüvyon sahalarda zemin taşıma gücünü 3-5 kat artırır ve sıvılaşma riskini tamamen bertaraf eder."
+      },
+      {
+        question: "DSM şantiyesinde çamur havuzu ve hafriyat tahliyesi gerekir mi?",
+        answer:
+          "Hayır. DSM yerindeki zemini mekanik olarak çimentoyla karıştırdığı için kuyu ağzından sıvı çamur çıkışı olmaz. Yalnızca %5-10 seviyesinde hafif kabarma oluşur, bu da saha tesviyesinde kullanılır."
+      },
+      {
+        question: "2026 yılı metraj birim fiyatlarında DSM ne kadar tasarruf sağlar?",
+        answer:
+          "Çimento sarfiyatının optimize edilmesi, hafriyat nakliye maliyetlerinin sıfırlanması ve yüksek üretim hızı sayesinde DSM, jet grout ve fore kazığa kıyasla toplam şantiye bütçesinde %35 ila %50 net tasarruf sağlar."
       }
     ],
-    relatedSlugs: ["jet-grout-nedir", "dsm-nasil-uygulanir"],
-    keywords: ["jet grout dsm farkı", "dsm vs jet grout", "zemin iyileştirme yöntemleri"],
+    relatedSlugs: [
+      "dsm-nedir",
+      "dsm-zemin-iyilestirme-firmalari-ve-birim-fiyatlari",
+      "jet-grout-maliyeti",
+      "jet-grout-nedir"
+    ],
+    keywords: [
+      "jet grout dsm farkı",
+      "dsm vs jet grout",
+      "dsm ile jet grout arasındaki fark",
+      "dsm zemin iyileştirme",
+      "dsm yapan firmalar",
+      "dsm maliyeti 2026",
+      "deep soil mixing firmaları"
+    ],
     published: true
   },
   {
@@ -927,9 +1009,9 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   {
     slug: "fore-kazik-nedir",
     title: "Fore Kazık Nedir? Nasıl Yapılır, Çapları, Hesabı ve TS EN 1536 İmalat Rehberi",
-    seoTitle: "Fore Kazık Nedir? Nasıl Yapılır, Çapları ve Hesabı | YER6",
+    seoTitle: "Fore Kazık Nedir? Nasıl Yapılır, Çapları, Hesabı ve 2026 Fiyatı | YER6",
     description:
-      "Fore kazık nedir, nasıl yapılır ve kaç metre iner? Donatılı/donatısız fore kazık sistemi, TS EN 1536 rotary delgi, bentonit, tremi borusu, donatı hesabı ve avantajları.",
+      "Fore kazık nedir, nasıl yapılır ve kaç metre iner? Ø65-Ø120 cm kazık çapları, 2026 metre fiyatları, donatılı/donatısız fore kazık sistemi, TS EN 1536 rotary delgi, bentonit, tremi borusu, donatı hesabı ve avantajları.",
     excerpt:
       "Fore kazık; zemin taşıma gücünün yetersiz olduğu sahalarda üst yapı yüklerini derinlerdeki sağlam jeolojik formasyonlara aktarmak veya derin kazılarda rijit iksa perdesi oluşturmak amacıyla rotary makinelerle açılan kuyuya donatı kafesi indirilip tremi borusuyla yerinde beton dökülerek teşkil edilen yüksek taşıma kapasiteli derin temel elemanıdır.",
     category: "Fore Kazık",
@@ -944,6 +1026,12 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         id: "fore-kazik-tanimi-ve-calisma-mekanigi",
         title: "Fore Kazık Nedir? Donatılı ve Donatısız Fore Kazık Sistemi Nasıl Çalışır?",
         blocks: [
+          {
+            type: "note",
+            title: "Hızlı Cevap: Fore Kazık Nedir ve Depreme Dayanıklı mı?",
+            content:
+              "**Fore kazık**, zayıf taşıma gücüne sahip zeminlerde üst yapı yüklerini derindeki sağlam tabaka veya ana kayaya aktarmak için rotary makinelerle kuyu açılarak yerinde dökülen betonarme derin temel sistemidir. TBDY 2018 standartlarında ana kayaya soketlenen donatılı fore kazıklar; sismik sıvılaşmayı ve farklı oturmaları önleyerek binanın deprem güvenliğini en üst düzeye çıkarır."
+          },
           {
             type: "paragraph",
             content:
@@ -1475,16 +1563,16 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
     {
     slug: "zemin-iyilestirme-yontemleri",
-    title: "Zemin İyileştirme Nedir? Yöntemler, ISSMGE Karar Ağacı, Sıvılaşma ve Tasarım Rehberi",
-    seoTitle: "Zemin İyileştirme Teknikleri ve Yöntemleri Nelerdir? | YER6",
-    description: "Zemin iyileştirme nedir, ne zaman gerekir ve nasıl yapılır? ISSMGE TC211 karar ağacı, TBDY 2018 sıvılaşma analizi, Jet Grout, DSM, Taş Kolon ve 2026 maliyet rehberi.",
+    title: "Zemin İyileştirme Yöntemleri Nelerdir? Karar Ağacı, Sıvılaşma ve 2026 Rehberi",
+    seoTitle: "Zemin İyileştirme Yöntemleri Nelerdir? 2026 | YER6",
+    description: "Zemin iyileştirme yöntemleri nelerdir, ne zaman gerekir? Jet grout, DSM, taş kolon, PVD, TBDY 2018 sıvılaşma analizi ve 2026 fiyatları rehberi.",
     excerpt: "Zemin iyileştirme; taşıma gücü yetersiz, aşırı oturmaya veya depremde sıvılaşmaya yatkın zemin katmanlarının ISSMGE TC211, TBDY 2018 ve Eurocode 7 standartlarında mekanik, hidrolik ve kimyasal yöntemlerle ıslah edilerek süper-strüktür yüklerini güvenle taşıyacak kompozit masife dönüştürülmesidir.",
     category: "Zemin İyileştirme",
     readingTime: "52 dk",
     publishedAt: "2026-06-21",
-    updatedAt: "2026-10-25",
+    updatedAt: "2026-11-26",
     heroLabel: "Zemin İyileştirme Karar ve Mühendislik Platformu",
-    introduction: "**Zemin iyileştirme (ground improvement)**; zayıf, aşırı sıkışabilir veya deprem anında sıvılaşma riski taşıyan zemin tabakalarının kazılarak uzaklaştırılması yerine, yerinde (in-situ) fiziksel, hidrodinamik, mekanik ve kimyasal mühendislik müdahaleleriyle taşıma gücünün artırılması, toplam ve farklı (diferansiyel) oturmaların sınırlandırılması, sıvılaşma direncinin maksimize edilmesi ve hidrolik iletkenliğinin kontrol altına alınması işlemidir. YER6 Geoteknik olarak; Türkiye'nin önde gelen **zemin iyileştirme firmaları** arasında, ISSMGE TC211 (Zemin İyileştirme Teknik Komitesi), DFI (Deep Foundations Institute), TBDY 2018 Bölüm 16 ve Eurocode 7 (EN 1997) standartlarına tam uyumlu yüksek teknolojili makine parkımızla [Jet Grout Zemin İyileştirme](/services/jet-grout/), [DSM Zemin İyileştirme](/services/dsm/), [Taş Kolon Zemin İyileştirme](/services/tas-kolon/), [Fore Kazık](/services/fore-kazik/), Prefabrike Düşey Drenler (PVD), Dinamik Kompaksiyon ve zemin stabilizasyonu gibi tüm modern **zemin iyileştirme yöntemleri**ni Türkiye genelinde projelendirip anahtar teslim uyguluyoruz.",
+    introduction: "**[Zemin iyileştirme](/services/zemin-iyilestirme/) (ground improvement)**; zayıf, aşırı sıkışabilir veya deprem anında sıvılaşma riski taşıyan zemin tabakalarının kazılarak uzaklaştırılması yerine, yerinde (in-situ) fiziksel, hidrodinamik, mekanik ve kimyasal mühendislik müdahaleleriyle taşıma gücünün artırılması, toplam ve farklı (diferansiyel) oturmaların sınırlandırılması, sıvılaşma direncinin maksimize edilmesi ve hidrolik iletkenliğinin kontrol altına alınması işlemidir. YER6 Geoteknik olarak; Türkiye'nin önde gelen **[zemin iyileştirme firmaları](/services/zemin-iyilestirme/)** arasında, ISSMGE TC211 (Zemin İyileştirme Teknik Komitesi), DFI (Deep Foundations Institute), TBDY 2018 Bölüm 16 ve Eurocode 7 (EN 1997) standartlarına tam uyumlu yüksek teknolojili makine parkımızla [Jet Grout Firmaları ve Zemin İyileştirme](/services/jet-grout/), [DSM Yapan Firmalar (Deep Soil Mixing)](/services/dsm/), [Taş Kolon Zemin İyileştirme](/services/tas-kolon/), [Fore Kazık Firmaları](/services/fore-kazik/), [Öngermeli Ankraj Firmaları](/services/ankraj/), [Mini Kazık Firmaları](/services/mini-kazik/), Prefabrike Düşey Drenler (PVD), Dinamik Kompaksiyon ve zemin stabilizasyonu gibi tüm modern **zemin iyileştirme yöntemleri**ni Türkiye genelinde projelendirip anahtar teslim uyguluyoruz.",
     sections: [
       {
         id: "zemin-iyilestirme-tanimi-ve-geoteknik-felsefe",
@@ -4936,11 +5024,12 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       }
     ],
     relatedSlugs: [
-      "yer-alti-zemin-iyilestirme",
       "jet-grout-nedir",
       "dsm-nedir",
       "fore-kazik-nedir",
       "tas-kolon-nedir",
+      "ankraj-nedir",
+      "mini-kazik-nedir",
       "sivilasma-riskine-karsi-zemin-guclendirme",
       "jet-grout-maliyeti",
       "fore-kazik-maliyeti",
@@ -5236,13 +5325,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   {
     slug: "jet-grout-maliyeti",
     title: "Jet Grout Maliyeti 2026: Metre Birim Fiyatı, Sarfiyat ve Şantiye Analizi",
-    seoTitle: "Jet Grout Maliyeti 2026 | Metre Birim Fiyatı ve Analiz | YER6",
-    description: "Jet grout maliyeti 2026 metre birim fiyatları; Ø60 cm, Ø80 cm ve Ø100 cm kolon çapı, çimento tonajı (120-400 kg/m), 400-600 bar pompa mazotu ve şantiye metraj analiz rehberi.",
+    seoTitle: "Jet Grout Metre Fiyatı ve Maliyeti 2026 | YER6",
+    description: "2026 jet grout metre fiyatı analizi: Ø60-Ø100 cm kolonlarda çimento sarfiyatı (110-440 kg/m), pompa mazotu, pasa tahliyesi ve mobilizasyon kalemleri.",
     excerpt: "2026 şantiye koşullarında jet grout metre birim fiyatları; kolon çapına ve zemin reçetesine (Ø60 cm için 110-140 kg/m, Ø80 cm standart alüvyonda 230-280 kg/m, yumuşak kil reçeteleri ve Ø100 cm kolonlarda 370-440 kg/m çimento), 400-600 bar pompa mazot tüketimine, kuyu ağzı pasa bertarafına ve mobilizasyon lojistiğine göre belirlenir.",
     category: "Jet Grout",
     readingTime: "15 dk",
     publishedAt: "2026-06-21",
-    updatedAt: "2026-10-21",
+    updatedAt: "2026-11-26",
     heroLabel: "Jet Grout Maliyet Analizi 2026",
     introduction:
       "Jet grout maliyeti, geoteknik şantiyelerde yalnızca basit bir 'delgi-enjeksiyon metre fiyatı' ile açıklanamaz. 400-600 bar aşırı yüksek basınç altında çalışan hidrolik pompaların enerji tüketimi, kolon çapına göre katlanarak artan çimento tonajı, kuyu ağzından çıkan çimento-zemin çamurunun (deburbe / spoil) şantiyeden hafriyatla tahliyesi ve ağır makine mobilizasyonu maliyeti doğrudan şekillendirir. Bu kapsamlı geoteknik rehberde; 2026 güncel şantiye girdi maliyetleriyle 1 metre jet grout kolonunun maliyet ayrıştırmasını, Ø60 cm, Ø80 cm ve Ø100 cm kolon çapı bazında çimento ve mazot sarfiyatlarını ve müteahhitler için birim fiyat risk yönetimini eksiksiz inceliyoruz. Anahtar teslim saha taahhüdü için [Jet Grout Zemin İyileştirme Hizmetimiz](/services/jet-grout/) ve [Zemin İyileştirme Uygulamalarımız](/services/zemin-iyilestirme/) sayfalarını inceleyebilir, kendi projenizin zemin verilerine göre milimetrik metraj ve teklif özeti çıkarmak için [İnteraktif Jet Grout Maliyet Hesaplama Aracımızı](/hesaplama/jet-grout-maliyet-hesaplama/) kullanabilirsiniz.",
@@ -5307,6 +5396,12 @@ export const knowledgeArticles: KnowledgeArticle[] = [
             type: "paragraph",
             content:
               "10.000 metretül Ø80 cm jet grout imalatında yaklaşık 2.500 - 3.500 m³ sıvı çamur ortaya çıkar. Bu çamur sahada dinlendirilip kepçelerle kurutulduktan sonra onlarca hafriyat kamyonuyla resmi belediye döküm sahalarına taşınmak zorundadır. Hafriyat ve döküm giderleri, toplam ihale bedeline metretül başına %15-25 ek maliyet getirebilir."
+          },
+          {
+            type: "note",
+            title: "Çamur Atıksız ve %35 Daha Hızlı Alternatif: DSM (Deep Soil Mixing)",
+            content:
+              "Killi, siltli ve alüvyal geniş sahalarda bu devasa çamur hafriyatı ve nakliye masrafından tamamen kaçınmak için mekanik karıştırma prensibiyle çalışan [DSM Zemin İyileştirme](/services/dsm/) yöntemi tercih edilir. DSM sıfır hafriyatla yerinde karıştırma yaparak günde 350-600 metre kolon üretir ve toplam bütçede %35-50 net tasarruf sağlar. İki yöntemin ayrıntılı karşılaştırması için [Jet Grout ve DSM Farkı](/knowledge/jet-grout-ve-dsm-farki/) analizimizi inceleyebilirsiniz."
           }
         ]
       },
@@ -5930,9 +6025,9 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   {
     slug: "dsm-nedir",
     title: "DSM Nedir? TS EN 14679 Standartlarında Derin Zemin Karıştırma (Deep Soil Mixing) Kılavuzu",
-    seoTitle: "DSM (Deep Soil Mixing) Nedir? Nasıl Yapılır ve Standartları | YER6",
+    seoTitle: "DSM (Deep Soil Mixing) Nedir? Nasıl Yapılır, 2026 Fiyatı ve Standartları | YER6",
     description:
-      "DSM (Deep Soil Mixing) nedir? EN 14679 ve FHWA standartlarında derin zemin karıştırma, Blade Rotation Number (BRN), çift milli makineler, bağlayıcı reçeteleri ve sıvılaşma kafesi rehberi.",
+      "DSM (Deep Soil Mixing) nedir ve nasıl yapılır? 2026 metre/m² birim fiyatları, fore kazığa göre %45 tasarruf analizi, EN 14679 ve FHWA standartlarında derin zemin karıştırma, çift milli makineler ve sıvılaşma kafesi rehberi.",
     excerpt:
       "DSM (Deep Soil Mixing – Derin Zemin Karıştırma); özel tasarımlı tek veya çok akslı mekanik karıştırıcı bıçakların zemin içinde dönerek çimento şerbetini mevcut zemin matriksiyle yüksek basınç kullanmaksızın yerinde homojen olarak karıştırması prensibine dayanan, geniş alanlarda yüksek hız ve sıfır çamur atığı ile zemin-çimento kolonları üreten çevre dostu bir zemin iyileştirme yöntemidir.",
     category: "DSM",
@@ -6497,13 +6592,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   {
     slug: "fore-kazik-maliyeti",
     title: "Fore Kazık Metre Fiyatı 2026: Güncel Delgi, Donatı ve Malzemeli Maliyet Analizi",
-    seoTitle: "Fore Kazık Metre Fiyatı 2026 | Güncel Delgi ve Maliyet | YER6",
-    description: "Fore kazık metre fiyatı 2026 güncel maliyetleri; Ø65 cm, Ø80 cm ve Ø100 cm delgi metre fiyatı, C30/37 hazır beton, demir donatı ve anahtar teslim şantiye metraj tablosu.",
+    seoTitle: "Fore Kazık Fiyatları ve Maliyeti 2026 | YER6",
+    description: "2026 fore kazık metre fiyatları: Ø65-Ø120 cm delgi, C30 beton, B420C donatı, kılıf farkı ve 10 m örnek maliyet analizi. Projeniz için ön bütçe çıkarın.",
     excerpt: "2026 yılı güncel fore kazık metre fiyatları; delgi çapına (Ø65 cm, Ø80 cm, Ø100 cm, Ø120 cm), zemin sınıfına, kılıflı boru kullanımına, C30/37 beton hacmine ve çelik donatı tonajına göre belirlenir.",
     category: "Fore Kazık",
     readingTime: "16 dk",
     publishedAt: "2026-07-10",
-    updatedAt: "2026-10-21",
+    updatedAt: "2026-11-26",
     heroLabel: "Fore Kazık Metre Fiyatı 2026",
     introduction:
       "Fore kazık metre fiyatı 2026 yılı inşaat ve geoteknik piyasasında; zemin koşullarına, kazık çapına, delgi derinliğine, kuyu muhafaza kılıfı ihtiyacına ve projenin gerektirdiği hazır beton ile çelik donatı metrajına göre belirlenir. Şantiyelerde bütçe planlaması yapılırken 'sadece delgi işçiliği' ile 'malzemeli anahtar teslim imalat' kalemlerinin doğru ayrıştırılması hayati önem taşır. Bu kapsamlı rehberde; 2026 güncel fore kazık metre fiyatları tablosunu, çap bazında delgi ve malzemeli birim fiyatları, 10 metrelik örnek kazık maliyet analizini ve müteahhitler için sözleşme risklerini eksiksiz açıklıyoruz. Anahtar teslim saha taahhüdü için [Fore Kazık Zemin İyileştirme ve Derin Temel Hizmetimiz](/services/fore-kazik/) ile [Zemin İyileştirme Çözümlerimiz](/services/zemin-iyilestirme/) sayfalarını inceleyebilir, kendi projenizin zemin sınıfı ve metrajına göre anlık bütçe çıkarmak için [İnteraktif Fore Kazık Maliyet Hesaplama Aracımızı](/hesaplama/fore-kazik-maliyet-hesaplama/) kullanabilirsiniz.",
@@ -6631,6 +6726,28 @@ export const knowledgeArticles: KnowledgeArticle[] = [
             title: "İnteraktif Araç Bağlantısı",
             content:
               "Projenizin beton ve demir metraj tablosunu hemen oluşturmak için [Fore Kazık Maliyet Hesaplama Aracımızı](/hesaplama/fore-kazik-maliyet-hesaplama/) kullanabilir, zemin etüdü raporunuzla bize ulaşarak resmi birim fiyat teklifi alabilirsiniz."
+          }
+        ]
+      },
+      {
+        id: "dsm-ekonomik-alternatif",
+        title: "7. Fabrika ve OSB Zeminlerinde Fore Kazık Yerine %40-50 Tasarruf: DSM Alternatifi",
+        blocks: [
+          {
+            type: "paragraph",
+            content:
+              "Geniş oturum alanına sahip fabrika tabanları, lojistik antrepolar ve OSB sanayi tesislerinde fore kazık projelendirmek; yüksek hazır beton ve demir donatı tonajı nedeniyle yatırım bütçesini iki katına çıkarabilir. Bu tip yapılarda amaç noktasal ağır bina yükü taşımak değil, geniş taban plağının altındaki alüvyon zeminin oturmasını engellemek ve taşıma gücünü homojenleştirmektir."
+          },
+          {
+            type: "paragraph",
+            content:
+              "Bu tür zeminlerde DSM (Deep Soil Mixing - Derin Zemin Karıştırma) yöntemi; donatı demiri gerektirmemesi, şantiyede hafriyat ve çamur atığı oluşturmaması ve çift milli kulelerle günde 350-600 metreye varan imalat hızıyla fore kazığa kıyasla toplam bütçede %40 ila %50 net maliyet tasarrufu sağlar."
+          },
+          {
+            type: "note",
+            title: "OSB ve Depo Zeminleri İçin Çözüm",
+            content:
+              "Projenizin zemin iyileştirmesini yarı maliyetine tamamlamak ve çift milli makinelerle şantiye süresini 4 kat kısaltmak için [DSM Zemin İyileştirme Yapan Firmalar](/services/dsm/) hizmetimizi inceleyebilir veya anlık ön bütçe için [DSM Maliyet Hesaplama](/hesaplama/dsm-maliyet-hesaplama/) aracımızı kullanabilirsiniz."
           }
         ]
       }
@@ -6800,7 +6917,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     updatedAt: "2026-10-30",
     heroLabel: "Ankara Jet Grout Rehberi",
     introduction:
-      "Ankara'da jet grout ihtiyacı; başkentin yüksek plastisiteli 'Ankara kili' ve değişken dolgu koşullarıyla doğrudan ilişkilidir. Doğrudan teklif ve uygulama için [Jet Grout (Jet Beton) Firmaları ve Uygulamaları](/services/jet-grout/) ile [Ankara Zemin Güçlendirme](/sehirler/ankara/) sayfalarımızı inceleyebilir, teknik esaslar için [Jet Grout Nedir?](/knowledge/jet-grout-nedir/) kılavuzumuza başvurabilirsiniz.",
+      "Ankara'da jet grout ihtiyacı; başkentin yüksek plastisiteli 'Ankara kili' ve değişken dolgu koşullarıyla doğrudan ilişkilidir. Doğrudan teklif ve uygulama için [Jet Grout (Jet Beton) Firmaları ve Uygulamaları](/services/jet-grout/) ile [Ankara Zemin Güçlendirme](/sehirler/ankara-zemin-guclendirme/) sayfalarımızı inceleyebilir, teknik esaslar için [Jet Grout Nedir?](/knowledge/jet-grout-nedir/) kılavuzumuza başvurabilirsiniz.",
     sections: [
       {
         id: "secim",
@@ -6863,7 +6980,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     updatedAt: "2026-10-30",
     heroLabel: "Ankara Kazıklı Temel Rehberi",
     introduction:
-      "Ankara'da yüksek yapı temelleri, derin kazılar ve altyapı projeleri fore kazık gerektirir. Doğrudan uygulama ve teklif için [Fore Kazık Firmaları ve Uygulamaları](/services/fore-kazik/) ile [Ankara Zemin Güçlendirme](/sehirler/ankara/) sayfalarımızı ziyaret edebilir, teknik detaylar için [Fore Kazık Nedir ve Nasıl Yapılır?](/knowledge/fore-kazik-nedir/) rehberimizi inceleyebilirsiniz.",
+      "Ankara'da yüksek yapı temelleri, derin kazılar ve altyapı projeleri fore kazık gerektirir. Doğrudan uygulama ve teklif için [Fore Kazık Firmaları ve Uygulamaları](/services/fore-kazik/) ile [Ankara Zemin Güçlendirme](/sehirler/ankara-zemin-guclendirme/) sayfalarımızı ziyaret edebilir, teknik detaylar için [Fore Kazık Nedir ve Nasıl Yapılır?](/knowledge/fore-kazik-nedir/) rehberimizi inceleyebilirsiniz.",
     sections: [
       {
         id: "secim",
@@ -7897,7 +8014,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     publishedAt: "2026-07-13",
     updatedAt: "2026-10-30",
     heroLabel: "İstanbul Jet Grout Rehberi",
-    introduction: "İstanbul'da jet grout ihtiyacı; alüvyon zeminler, yüksek yeraltı suyu, sıvılaşma riski ve komşu yapı mesafesi çok dar parsellerle doğrudan ilişkilidir. Doğrudan teklif ve uygulama için [Jet Grout (Jet Beton) Firmaları](/services/jet-grout/) ve [İstanbul Zemin Güçlendirme](/sehirler/istanbul/) sayfalarımızı ziyaret edebilirsiniz.",
+    introduction: "İstanbul'da jet grout ihtiyacı; alüvyon zeminler, yüksek yeraltı suyu, sıvılaşma riski ve komşu yapı mesafesi çok dar parsellerle doğrudan ilişkilidir. Doğrudan teklif ve uygulama için [Jet Grout (Jet Beton) Firmaları](/services/jet-grout/) ve [İstanbul Zemin Güçlendirme](/sehirler/istanbul-zemin-guclendirme/) sayfalarımızı ziyaret edebilirsiniz.",
     sections: [
       { id: "secim", title: "İstanbul'da Jet Grout Firması Seçerken Nelere Dikkat Edilmeli?", blocks: [
         { type: "list", title: "Değerlendirme kriterleri", items: ["Kendi makine parkı ve ekipman kapasitesi (delgi, pompa, santral)", "Alüvyon, dolgu ve sıvılaşmaya yatkın zeminlerde saha tecrübesi", "Deneme kolonu ve kalite kontrol (karot, basınç testi) süreci", "Şeffaf metraj ve gerçekçi maliyet öngörüsü", "Referans projeler ve teknik dokümantasyon"] },
@@ -7919,16 +8036,16 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     slug: "yer-alti-zemin-iyilestirme",
-    title: "Yer Altı Zemin İyileştirme Rehberi: Yöntemler, Tasarım ve Uygulama",
-    seoTitle: "Yer Altı Zemin İyileştirme Rehberi: Teknikler ve Saha Uygulaması | YER6",
-    description: "Yer altı zemin iyileştirme rehberi: jet grout, DSM, taş kolon, enjeksiyon ve 15+ yöntem; seçim matrisi, TBDY 2018, maliyet faktörleri. Uzmanından okuyun.",
-    excerpt: "Yer altı zemin iyileştirme yöntemlerinin tamamını — jet grout'tan taş kolona, DSM'den derin kompaksiyona — seçim kriterleri, tasarım parametreleri ve kalite kontrol testleriyle birlikte anlatan Türkiye'nin en kapsamlı rehberi.",
+    title: "Zemin İyileştirme Yöntemleri, Teknikleri ve Uygulama Rehberi",
+    seoTitle: "Zemin İyileştirme Yöntemleri, Teknikleri ve Tasarım Rehberi | YER6",
+    description: "Zemin iyileştirme yöntemleri nelerdir? Jet grout, DSM, taş kolon, fore kazık, enjeksiyon ve 15+ yöntem; TBDY 2018 seçim matrisi ve 2026 maliyet rehberi.",
+    excerpt: "Zemin iyileştirme yöntemlerinin tamamını — jet grout'tan taş kolona, DSM'den derin kompaksiyona — seçim kriterleri, tasarım parametreleri ve kalite kontrol testleriyle birlikte anlatan kapsamlı mühendislik rehberi.",
     category: "Zemin İyileştirme",
     readingTime: "25 dk",
     publishedAt: "2026-07-14",
-    updatedAt: "2026-10-25",
-    heroLabel: "Mega Rehber",
-    introduction: "Yer altı zemin iyileştirme, yapı yükünü güvenle taşıyamayan zeminlerin [jet grout](/services/jet-grout/), [derin karıştırma (DSM)](/services/dsm/), [taş kolon](/services/tas-kolon/), derin kompaksiyon ve enjeksiyon gibi tekniklerle metrelerce derinlikte yerinde güçlendirilmesidir. Bu rehberde 15'ten fazla yöntemi; zemin türüne göre seçim matrisi, TBDY 2018 zemin sınıfları, tasarım parametreleri, kalite kontrol testleri ve maliyet-süre faktörleriyle birlikte tek sayfada topladık. Ankara merkezli YER6 Geoteknik'in saha tecrübesiyle hazırlanan bu kılavuz, arsa sahibinden geoteknik mühendisine kadar herkesin \"hangi zemine hangi yöntem?\" sorusuna net cevap bulması için tasarlandı; projenize özel mühendislik ve uygulama teklifi için doğrudan [Zemin İyileştirme Hizmetimiz ve Şantiye Uygulamalarımız](/services/zemin-iyilestirme/) sayfasını inceleyebilirsiniz.",
+    updatedAt: "2026-11-08",
+    heroLabel: "Zemin İyileştirme Rehberi",
+    introduction: "**[Zemin iyileştirme](/services/zemin-iyilestirme/)** ve **[zemin iyileştirme yöntemleri](/knowledge/zemin-iyilestirme-yontemleri/)**, yapı yükünü güvenle taşıyamayan zeminlerin [jet grout](/services/jet-grout/), [derin karıştırma (DSM)](/services/dsm/), [taş kolon](/services/tas-kolon/), [fore kazık](/services/fore-kazik/), [öngermeli ankraj](/services/ankraj/) ve [mini kazık](/services/mini-kazik/) gibi tekniklerle metrelerce derinlikte yerinde güçlendirilmesidir. Projenize özel mühendislik, 2026 birim fiyat ve anahtar teslim uygulama teklifi için doğrudan **[Zemin İyileştirme Firmaları ve Uygulama Merkezimiz](/services/zemin-iyilestirme/)** ile **[Zemin İyileştirme Teknikleri ve Yöntemleri Ana Rehberimiz](/knowledge/zemin-iyilestirme-yontemleri/)** sayfalarını inceleyebilirsiniz.",
     sections: [
       {
         id: "yer-alti-zemin-iyilestirme-nedir",

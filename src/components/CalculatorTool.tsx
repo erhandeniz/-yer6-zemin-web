@@ -4,7 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Bot, Calculator, Download, Link2, Loader2, Phone, RotateCcw, Send, Sparkles } from "lucide-react";
 import {
+  computeCfaAnalysis,
   computeEstimate,
+  type CfaAnalysisResult,
+  type CfaGroundwater,
+  type CfaSoilClass,
+  type CfaUseCase,
   type Complexity,
   type Estimate,
   type SoilType
@@ -28,16 +33,49 @@ const tl = (value: number) =>
 const num = (value: number, digits = 1) =>
   new Intl.NumberFormat("tr-TR", { maximumFractionDigits: digits }).format(value);
 
-export function CalculatorTool({ tool }: { tool: Tool }) {
+export function CalculatorTool({
+  tool,
+  headingTag = "h2"
+}: {
+  tool: Tool;
+  headingTag?: "h2" | "h3";
+}) {
+  const HeadingTag = headingTag;
+  const isCfa = tool.mode === "cfa-kazik";
   const [count, setCount] = useState(tool.defaults.count);
   const [depth, setDepth] = useState(tool.defaults.depth);
   const [diameter, setDiameter] = useState(tool.defaults.diameter);
   const [soilType, setSoilType] = useState<SoilType>("soft");
   const [complexity, setComplexity] = useState<Complexity>("quick");
+  const [cfaSoilClass, setCfaSoilClass] = useState<CfaSoilClass>("medium_sand");
+  const [cfaGroundwater, setCfaGroundwater] = useState<CfaGroundwater>("high_gwl");
+  const [cfaUseCase, setCfaUseCase] = useState<CfaUseCase>("seismic");
+  const [cfaIncludePump, setCfaIncludePump] = useState(true);
   const [fx, setFx] = useState<FxRates>(BASELINE_FX);
   const [fxLoading, setFxLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [callbackPhone, setCallbackPhone] = useState("");
+  const [callbackCity, setCallbackCity] = useState("");
+  const [callbackSent, setCallbackSent] = useState(false);
+
+  const trackLead = (leadType: string) => {
+    try {
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      if (typeof w.gtag === "function") {
+        w.gtag("event", "generate_lead", {
+          event_category: "calculator_conversion",
+          event_label: `${tool.mode}_${leadType}`,
+          lead_type: leadType,
+          calculator_mode: tool.mode,
+          value: Math.round(estimate.turnkeyPoint || 0),
+          currency: "TRY"
+        });
+      }
+    } catch {
+      /* analitik hatası akışı kesmez */
+    }
+  };
 
   // URL parametrelerinden başlangıç değerlerini al (paylaşılabilir sonuç).
   useEffect(() => {
@@ -71,21 +109,36 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
     };
   }, []);
 
-  const estimate: Estimate = useMemo(
-    () =>
-      computeEstimate({
-        mode: tool.mode,
-        count,
-        depth,
-        // Form çapı santimetre cinsindedir; costEngine tüm geometrik hesaplarda metre bekler.
-        diameter: diameter / 100,
-        complexity,
-        soilType,
-        factor: 1,
-        fx
-      }),
-    [tool.mode, count, depth, diameter, complexity, soilType, fx]
-  );
+  const cfaAnalysis: CfaAnalysisResult | null = useMemo(() => {
+    if (!isCfa) return null;
+    return computeCfaAnalysis({
+      count,
+      depth,
+      diameterCm: diameter,
+      fx,
+      options: {
+        soilClass: cfaSoilClass,
+        groundwater: cfaGroundwater,
+        useCase: cfaUseCase,
+        includePump: cfaIncludePump
+      }
+    });
+  }, [isCfa, count, depth, diameter, fx, cfaSoilClass, cfaGroundwater, cfaUseCase, cfaIncludePump]);
+
+  const estimate: Estimate = useMemo(() => {
+    if (cfaAnalysis) return cfaAnalysis.estimate;
+    return computeEstimate({
+      mode: tool.mode,
+      count,
+      depth,
+      // Form çapı santimetre cinsindedir; costEngine tüm geometrik hesaplarda metre bekler.
+      diameter: diameter / 100,
+      complexity,
+      soilType,
+      factor: 1,
+      fx
+    });
+  }, [cfaAnalysis, tool.mode, count, depth, diameter, complexity, soilType, fx]);
 
   // Değerler yalnızca kullanıcı varsayılandan farklı bir değer girdiğinde URL'e yazılsın.
   // Böylece sayfa ilk açıldığında Googlebot ve ziyaretçiler her zaman temiz (parametresiz) canonical URL görür.
@@ -141,13 +194,44 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
       const ok = await generateYer6Report({
         toolTitle: `${tool.h1} — ön değerlendirme`,
         methodLabel: tool.mode.toUpperCase().replace("-", " "),
-        inputs: [
-          [tool.labels.diameter, String(diameter)],
-          [tool.labels.depth, String(depth)],
-          [tool.labels.count, String(count)],
-          ["Zemin Karakteri", soilType === "soft" ? "Yumuşak / orta" : "Sert / kayalı"],
-          ["Hesap Detayı", complexity === "quick" ? "Hızlı" : "Detaylı"]
-        ],
+        inputs: isCfa && cfaAnalysis
+          ? [
+              [tool.labels.diameter, `Ø${diameter} cm`],
+              [tool.labels.depth, `${depth} m`],
+              [tool.labels.count, `${count} adet`],
+              [
+                "Zemin Sınıfı",
+                cfaSoilClass === "soft_clay"
+                  ? "Yumuşak Kil / Silt"
+                  : cfaSoilClass === "medium_sand"
+                    ? "Orta Sıkı Kum / Alüvyon"
+                    : cfaSoilClass === "loose_fill"
+                      ? "Gevşek Doygun Kum / Dolgu"
+                      : cfaSoilClass === "stiff_clay"
+                        ? "Katı Kil / Marn"
+                        : "Sert Kaya / Bloklu (CFA Uygun Değil)"
+              ],
+              [
+                "Yeraltı Suyu & Kullanım",
+                `${cfaGroundwater === "dry" ? "Kuru" : cfaGroundwater === "high_gwl" ? "Yüksek YASS" : "Artezyen"} · ${
+                  cfaUseCase === "partial"
+                    ? "Basınç Temel (Kısmi Kafes)"
+                    : cfaUseCase === "seismic"
+                      ? "Deprem Temel (DTS 1-2)"
+                      : cfaUseCase === "iksa"
+                        ? "Bitişik CFA İksa"
+                        : "Kesişen CFA + Plastik Beton"
+                }`
+              ],
+              ["Beton Pompası", cfaIncludePump ? cfaAnalysis.pumpModeLabel : "İşveren teminli (hariç)"]
+            ]
+          : [
+              [tool.labels.diameter, String(diameter)],
+              [tool.labels.depth, String(depth)],
+              [tool.labels.count, String(count)],
+              ["Zemin Karakteri", soilType === "soft" ? "Yumuşak / orta" : "Sert / kayalı"],
+              ["Hesap Detayı", complexity === "quick" ? "Hızlı" : "Detaylı"]
+            ],
         quantities: quantityRows,
         estimate,
         fileKey: tool.mode
@@ -172,6 +256,10 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
     setDiameter(0);
     setSoilType("soft");
     setComplexity("quick");
+    setCfaSoilClass("medium_sand");
+    setCfaGroundwater("high_gwl");
+    setCfaUseCase("seismic");
+    setCfaIncludePump(true);
   };
 
   const q = estimate.quantities;
@@ -227,7 +315,7 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
           <Calculator className="size-5" />
         </span>
         <div>
-          <h2 className="text-xl sm:text-2xl font-semibold text-white">{tool.h1}</h2>
+          <HeadingTag className="text-xl sm:text-2xl font-semibold text-white">{tool.h1}</HeadingTag>
           <p className="text-xs text-white/45">
             {fxLoading ? (
               "Güncel kur alınıyor…"
@@ -290,59 +378,262 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
         ))}
       </div>
 
-      {/* Zemin ve detay seviyesi */}
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <div>
-          <span className="block text-sm font-medium text-white/80">Zemin karakteri</span>
-          <div className="mt-2 flex gap-2">
-            {(
-              [
-                { value: "soft", label: "Yumuşak / orta" },
-                { value: "hard", label: "Sert / kayalı" }
-              ] as const
-            ).map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => setSoilType(option.value)}
-                aria-pressed={soilType === option.value}
-                className={`flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                  soilType === option.value
-                    ? "bg-gold-300 text-obsidian"
-                    : "border border-white/12 bg-obsidian/60 text-white/70 hover:text-white"
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
+      {/* Zemin ve detay seviyesi (CFA için özel 4 mühendislik seçicisi; diğer 6 araçta mevcut 2'li seçim korunur) */}
+      {isCfa ? (
+        <div className="mt-6 space-y-5">
+          {/* Hızlı CFA Çap Seçimi */}
+          <div>
+            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-gold-200">
+              Hızlı Standart CFA Çap Seçimi (cm)
+            </span>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[40, 50, 60, 65, 80, 90, 100, 120].map((dVal) => (
+                <button
+                  key={dVal}
+                  type="button"
+                  onClick={() => setDiameter(dVal)}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                    diameter === dVal
+                      ? "bg-gold-300 text-obsidian"
+                      : "border border-white/12 bg-obsidian/60 text-white/75 hover:border-gold-300/40 hover:text-white"
+                  }`}
+                >
+                  Ø{dVal} cm
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            <div>
+              <span className="block text-sm font-medium text-white/80">Zemin Sınıfı (Overbreak &amp; Delgi Hızı)</span>
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {(
+                  [
+                    { value: "soft_clay", label: "Yumuşak Kil / Silt" },
+                    { value: "medium_sand", label: "Orta Kum / Alüvyon" },
+                    { value: "loose_fill", label: "Gevşek Kum / Dolgu" },
+                    { value: "stiff_clay", label: "Katı Kil / Marn" },
+                    { value: "hard_rock", label: "Sert Kaya / İri Blok" }
+                  ] as const
+                ).map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => setCfaSoilClass(option.value)}
+                    aria-pressed={cfaSoilClass === option.value}
+                    className={`rounded-xl px-3 py-2.5 text-xs font-semibold transition text-left cursor-pointer ${
+                      cfaSoilClass === option.value
+                        ? option.value === "hard_rock"
+                          ? "bg-rose-500 text-white"
+                          : "bg-gold-300 text-obsidian"
+                        : "border border-white/12 bg-obsidian/60 text-white/75 hover:text-white"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <span className="block text-sm font-medium text-white/80">Yapısal Kullanım &amp; Donatı Profili</span>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {(
+                    [
+                      { value: "partial", label: "Basınç Temel (Kısmi Kafes)" },
+                      { value: "seismic", label: "Deprem Temel (DTS 1-2)" },
+                      { value: "iksa", label: "Bitişik CFA İksa" },
+                      { value: "secant", label: "Kesişen CFA + Plastik Beton" }
+                    ] as const
+                  ).map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => setCfaUseCase(option.value)}
+                      aria-pressed={cfaUseCase === option.value}
+                      className={`rounded-xl px-3 py-2.5 text-xs font-semibold transition text-left cursor-pointer ${
+                        cfaUseCase === option.value
+                          ? "bg-gold-300 text-obsidian"
+                          : "border border-white/12 bg-obsidian/60 text-white/75 hover:text-white"
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <span className="block text-xs font-medium text-white/75">Yeraltı Suyu (YASS)</span>
+                  <div className="mt-1.5 flex gap-1.5">
+                    {(
+                      [
+                        { value: "dry", label: "Kuru" },
+                        { value: "high_gwl", label: "Yüksek YASS" },
+                        { value: "artesian", label: "Artezyen" }
+                      ] as const
+                    ).map((option) => (
+                      <button
+                        key={option.value}
+                        type="button"
+                        onClick={() => setCfaGroundwater(option.value)}
+                        aria-pressed={cfaGroundwater === option.value}
+                        className={`flex-1 rounded-xl px-2 py-2 text-[11px] font-semibold transition cursor-pointer ${
+                          cfaGroundwater === option.value
+                            ? "bg-gold-300 text-obsidian"
+                            : "border border-white/12 bg-obsidian/60 text-white/70 hover:text-white"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="block text-xs font-medium text-white/75">Beton Pompası Kapsamı</span>
+                  <div className="mt-1.5 flex gap-1.5">
+                    {(
+                      [
+                        { value: true, label: "Pompa Dahil" },
+                        { value: false, label: "İşveren Teminli" }
+                      ] as const
+                    ).map((option) => (
+                      <button
+                        key={String(option.value)}
+                        type="button"
+                        onClick={() => setCfaIncludePump(option.value)}
+                        aria-pressed={cfaIncludePump === option.value}
+                        className={`flex-1 rounded-xl px-2 py-2 text-[11px] font-semibold transition cursor-pointer ${
+                          cfaIncludePump === option.value
+                            ? "bg-gold-300 text-obsidian"
+                            : "border border-white/12 bg-obsidian/60 text-white/70 hover:text-white"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Trafik Işığı Otomatik Geoteknik Uygunluk Kapısı */}
+          {cfaAnalysis && q.drillMeters > 0 && (
+            <div
+              className={`rounded-2xl border p-5 ${
+                cfaAnalysis.suitability === "not_suitable"
+                  ? "border-rose-500/50 bg-rose-500/10"
+                  : cfaAnalysis.suitability === "conditional"
+                    ? "border-amber-400/40 bg-amber-400/[0.08]"
+                    : "border-emerald-500/40 bg-emerald-500/[0.08]"
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p
+                  className={`text-sm font-bold ${
+                    cfaAnalysis.suitability === "not_suitable"
+                      ? "text-rose-200"
+                      : cfaAnalysis.suitability === "conditional"
+                        ? "text-amber-200"
+                        : "text-emerald-200"
+                  }`}
+                >
+                  {cfaAnalysis.suitability === "not_suitable"
+                    ? "⛔ "
+                    : cfaAnalysis.suitability === "conditional"
+                      ? "⚠️ "
+                      : "✅ "}
+                  {cfaAnalysis.suitabilityTitle}
+                </p>
+                <span className="text-[11px] text-white/65">
+                  Günlük hız: ~{cfaAnalysis.effectiveDailyMeters} m/gün · Overbreak: %{Math.round((cfaAnalysis.overbreakFactor - 1) * 100)} · Kafes boyu: {cfaAnalysis.cageLengthM} m
+                </span>
+              </div>
+              {cfaAnalysis.suitabilityReasons.length > 0 && (
+                <ul className="mt-2.5 space-y-1.5 text-xs leading-6 text-white/80">
+                  {cfaAnalysis.suitabilityReasons.map((reason) => (
+                    <li key={reason}>• {reason}</li>
+                  ))}
+                </ul>
+              )}
+              {cfaAnalysis.suitability === "not_suitable" && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Link
+                    href="/hesaplama/fore-kazik-maliyet-hesaplama/"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gold-300 px-4 py-2 text-xs font-bold text-obsidian transition hover:bg-gold-200"
+                  >
+                    Fore Kazık Hesaplayıcısına Geç →
+                  </Link>
+                  <Link
+                    href="/services/fore-kazik/"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10"
+                  >
+                    Fore Kazık Uygulaması →
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          <div>
+            <span className="block text-sm font-medium text-white/80">Zemin karakteri</span>
+            <div className="mt-2 flex gap-2">
+              {(
+                [
+                  { value: "soft", label: "Yumuşak / orta" },
+                  { value: "hard", label: "Sert / kayalı" }
+                ] as const
+              ).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setSoilType(option.value)}
+                  aria-pressed={soilType === option.value}
+                  className={`flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                    soilType === option.value
+                      ? "bg-gold-300 text-obsidian"
+                      : "border border-white/12 bg-obsidian/60 text-white/70 hover:text-white"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <span className="block text-sm font-medium text-white/80">Hesap detayı</span>
+            <div className="mt-2 flex gap-2">
+              {(
+                [
+                  { value: "quick", label: "Hızlı" },
+                  { value: "advanced", label: "Detaylı" }
+                ] as const
+              ).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setComplexity(option.value)}
+                  aria-pressed={complexity === option.value}
+                  className={`flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                    complexity === option.value
+                      ? "bg-gold-300 text-obsidian"
+                      : "border border-white/12 bg-obsidian/60 text-white/70 hover:text-white"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-        <div>
-          <span className="block text-sm font-medium text-white/80">Hesap detayı</span>
-          <div className="mt-2 flex gap-2">
-            {(
-              [
-                { value: "quick", label: "Hızlı" },
-                { value: "advanced", label: "Detaylı" }
-              ] as const
-            ).map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => setComplexity(option.value)}
-                aria-pressed={complexity === option.value}
-                className={`flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                  complexity === option.value
-                    ? "bg-gold-300 text-obsidian"
-                    : "border border-white/12 bg-obsidian/60 text-white/70 hover:text-white"
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      )}
 
       {/* Metraj sonuçları */}
       <div className="mt-8">
@@ -369,14 +660,14 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm">
-            {tool.mode === "fore-kazik" && pileCapacityTon > 0 && (
+            {(tool.mode === "fore-kazik" || (isCfa && cfaAnalysis?.suitability !== "not_suitable")) && pileCapacityTon > 0 && (
               <div className="rounded-xl border border-white/10 bg-obsidian/60 p-3.5">
                 <p className="text-xs text-white/50">Tahmini Taşıma Gücü (Kazık Başı)</p>
                 <p className="mt-1 text-base font-semibold text-gold-100">
                   ~{pileCapacityTon} Ton / Kazık
                 </p>
                 <p className="mt-1 text-[11px] text-white/45">
-                  Toplam grup kapasitesi: ~{tl(pileCapacityTon * count)} Ton ({soilType === "hard" ? "Sert / ZC" : "Orta / ZD"} zemin)
+                  Toplam grup kapasitesi: ~{tl(pileCapacityTon * count)} Ton ({isCfa ? (cfaSoilClass === "stiff_clay" ? "Katı / ZC" : "Alüvyon / ZD") : soilType === "hard" ? "Sert / ZC" : "Orta / ZD"} zemin)
                 </p>
               </div>
             )}
@@ -388,7 +679,9 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
                   ~{concreteMixerTrips} Transmikser
                 </p>
                 <p className="mt-1 text-[11px] text-white/45">
-                  8 m³ mikser kapasitesi · %10–12 kuyu taşma / zayiat dahil
+                  {isCfa && cfaAnalysis
+                    ? `8 m³ mikser · %${Math.round((cfaAnalysis.overbreakFactor - 1) * 100)} overbreak + 0,45 m baş kırımı dahil`
+                    : "8 m³ mikser kapasitesi · %10–12 kuyu taşma / zayiat dahil"}
                 </p>
               </div>
             )}
@@ -451,22 +744,228 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
               <p className={`mt-1 text-2xl font-semibold ${band.accent ? "text-gold-200" : "text-white"}`}>
                 {tl(band.value)} ₺
               </p>
+              {isCfa && q.drillMeters > 0 && (
+                <p className="mt-1 text-xs text-white/55">
+                  ~{tl(band.value / q.drillMeters)} ₺/m
+                </p>
+              )}
             </div>
           ))}
         </div>
-        <p className="mt-3 text-sm text-white/55">
-          Sadece işçilik + makine (malzeme hariç), olası senaryo:{" "}
-          <span className="font-semibold text-white/80">{tl(estimate.laborOnlyPoint)} ₺</span>
-        </p>
+
+        {isCfa && cfaAnalysis && q.drillMeters > 0 ? (
+          <div className="mt-4 space-y-4">
+            {/* Şeffaf 3'lü CFA Kırılımı + KDV Dahil Satırı */}
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-white/10 bg-obsidian/55 p-4">
+                <p className="text-xs text-white/50">1. Sadece CFA İşçilik + Makine</p>
+                <p className="mt-1 text-lg font-bold text-gold-200">
+                  {tl(cfaAnalysis.laborPerM)} ₺/m <span className="text-xs font-normal text-white/55">(+mob: {tl(cfaAnalysis.laborWithMobPerM)} ₺/m)</span>
+                </p>
+                <p className="mt-1 text-[11px] text-white/50">
+                  Toplam: {tl(estimate.laborOnlyPoint)} ₺ (Mobilizasyon payı: {tl(cfaAnalysis.mobilizationPerM)} ₺/m)
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-obsidian/55 p-4">
+                <p className="text-xs text-white/50">2. Tahmini Malzeme (Beton+Pompa+Demir)</p>
+                <p className="mt-1 text-lg font-bold text-white">
+                  {tl(cfaAnalysis.materialPerM)} ₺/m
+                </p>
+                <p className="mt-1 text-[11px] text-white/50">
+                  Toplam: {tl(estimate.materials)} ₺ · {cfaAnalysis.pumpModeLabel}
+                </p>
+              </div>
+              <div className="rounded-xl border border-gold-300/25 bg-gold-300/[0.06] p-4">
+                <p className="text-xs text-gold-200">3. +%20 KDV Dahil Toplam Bütçe</p>
+                <p className="mt-1 text-lg font-bold text-white">
+                  {tl(cfaAnalysis.turnkeyWithKdv)} ₺
+                </p>
+                <p className="mt-1 text-[11px] text-white/55">
+                  ~{tl(cfaAnalysis.turnkeyWithKdv / q.drillMeters)} ₺/m (KDV dahil · Kasım 2026 rayici)
+                </p>
+              </div>
+            </div>
+
+            {/* Türkiye'de İlk: Canlı CFA vs Fore Kazık Kıyaslama Kartı */}
+            <div className="rounded-2xl border border-gold-300/30 bg-white/[0.03] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <h4 className="text-xs font-bold uppercase tracking-[0.22em] text-gold-200">
+                  ⚖️ Aynı Projede CFA Kazık vs. Klasik Fore Kazık Kıyaslaması
+                </h4>
+                <span className="text-[11px] text-white/50">
+                  {count} adet × {depth} m (Ø{diameter} cm) · {cfaGroundwater === "dry" ? "Kuru zemin" : "Yüksek YASS (bentonit/kılıf farkı dahil)"}
+                </span>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
+                <div className="rounded-xl border border-white/10 bg-obsidian/60 p-3.5">
+                  <p className="text-xs text-white/50">Proje Süresi (Makine Günü)</p>
+                  <p className="mt-1 text-base font-bold text-emerald-300">
+                    CFA: {q.rigDays} gün <span className="text-xs font-normal text-white/55">vs Fore: {cfaAnalysis.comparison.foreKazikDays} gün</span>
+                  </p>
+                  <p className="mt-1 text-[11px] text-white/60">
+                    {cfaAnalysis.comparison.daysSaved > 0
+                      ? `~${cfaAnalysis.comparison.daysSaved} iş günü daha hızlı şantiye teslimi`
+                      : "Benzer şantiye süresi"}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-obsidian/60 p-3.5">
+                  <p className="text-xs text-white/50">Birim Maliyet Kıyaslaması (KDV Hariç)</p>
+                  <p className="mt-1 text-base font-bold text-white">
+                    CFA: {tl(cfaAnalysis.turnkeyPerM)} ₺/m <span className="text-xs font-normal text-white/55">vs Fore: {tl(cfaAnalysis.comparison.foreKazikPerM)} ₺/m</span>
+                  </p>
+                  <p className="mt-1 text-[11px] text-white/60">
+                    {cfaAnalysis.comparison.costDeltaPct > 0
+                      ? `Tahmini %${cfaAnalysis.comparison.costDeltaPct} (~${tl(cfaAnalysis.comparison.costDeltaTry)} ₺) maliyet avantajı`
+                      : cfaAnalysis.comparison.costDeltaPct === 0
+                        ? "Malzemeli toplamda başabaş; işçilikte CFA avantajlı"
+                        : `Küçük metraj/pompa etkisiyle Fore Kazık ~%${Math.abs(cfaAnalysis.comparison.costDeltaPct)} daha yakın`}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-obsidian/60 p-3.5">
+                  <p className="text-xs text-white/50">Şantiye &amp; Çevre Avantajı</p>
+                  <p className="mt-1 text-base font-bold text-gold-200">
+                    Sıfır Bentonit · Düşük Titreşim
+                  </p>
+                  <p className="mt-1 text-[11px] text-white/60">
+                    Muhafaza borusu ve bentonit çamuru bertarafı gerekmez
+                  </p>
+                </div>
+              </div>
+              <p className="mt-3 text-xs leading-6 text-white/70">
+                {cfaAnalysis.comparison.summaryNote}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <p className="mt-3 text-sm text-white/55">
+            Sadece işçilik + makine (malzeme hariç), olası senaryo:{" "}
+            <span className="font-semibold text-white/80">{tl(estimate.laborOnlyPoint)} ₺</span>
+          </p>
+        )}
       </div>
+
+      {/* YER6 Özmal Makine İskontosu & Zemin Optimizasyonu Teklif Kancası */}
+      {estimate.turnkeyPoint > 0 && (
+        <div className="mt-7 rounded-2xl border border-emerald-500/40 bg-emerald-500/[0.07] p-5 sm:p-6 shadow-[0_0_25px_rgba(16,185,129,0.12)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-400/20 pb-3.5">
+            <div className="flex items-center gap-2">
+              <span className="size-2.5 rounded-full bg-emerald-400 animate-ping" />
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-300">
+                YER6 Özmal Makine İskontosu &amp; Proje Optimizasyonu
+              </span>
+            </div>
+            <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-0.5 text-[11px] font-semibold text-emerald-200">
+              15 Dakikada Resmi Kaşeli Teklif
+            </span>
+          </div>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+            <div className="space-y-2.5">
+              <p className="text-base sm:text-lg font-bold text-white leading-snug">
+                Doğrudan Taahhüt İskontolu Hedef Bütçe:{" "}
+                <span className="text-emerald-300">
+                  ~{tl(Math.round(estimate.turnkeyMin * 0.85))} ₺ – {tl(Math.round(estimate.turnkeyPoint * 0.90))} ₺
+                </span>
+              </p>
+              <p className="text-xs sm:text-sm leading-6 text-white/75">
+                Yukarıdaki standart piyasa ortalaması üzerinden <strong>aracı taşeron komisyonu olmadan</strong> özmal makine parkurumuzla doğrudan birim fiyat iskontosu uyguluyoruz.
+                {(tool.mode === "fore-kazik" || tool.mode === "jet-grout") && (
+                  <span>
+                    {" "}Ayrıca zemin etüt raporunuz (SPT-N ve yeraltı suyu) uygun ise <strong>Çift Milli DSM (Deep Soil Mixing)</strong> veya kazık boyu optimizasyonu ile bütçeyi{" "}
+                    <strong className="text-gold-200">~{tl(Math.round(estimate.turnkeyPoint * 0.60))} ₺ mertebesine (%35–45 tasarruf)</strong> düşürebiliriz.
+                  </span>
+                )}
+              </p>
+
+              {/* Hızlı Numara Bırakma / Geri Arama Kancası */}
+              <div className="pt-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-200 mb-2">
+                  ⚡ Hızlı Geri Arama &amp; Resmi Teklif Talebi (Mühendisimiz 10 Dk İçinde Arasın):
+                </p>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="tel"
+                    inputMode="tel"
+                    placeholder="Telefon numaranız (05xx...)"
+                    value={callbackPhone}
+                    onChange={(e) => setCallbackPhone(e.target.value)}
+                    className="flex-1 rounded-xl border border-white/15 bg-obsidian/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 outline-none focus:border-emerald-400"
+                  />
+                  <input
+                    type="text"
+                    placeholder="İl / İlçe veya Proje Notu"
+                    value={callbackCity}
+                    onChange={(e) => setCallbackCity(e.target.value)}
+                    className="sm:w-44 rounded-xl border border-white/15 bg-obsidian/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 outline-none focus:border-emerald-400"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackLead("quick_callback");
+                      setCallbackSent(true);
+                      const msg =
+                        `Merhaba YER6 Geoteknik, ${tool.h1} aracında hesaplama yaptım. Beni arayıp iskontolu resmi teklif verir misiniz?\n` +
+                        `• Telefonum: ${callbackPhone || "Belirtilmedi"}\n` +
+                        `• Konum / Proje: ${callbackCity || "Belirtilmedi"}\n` +
+                        `• Hesaplanan İmalat: ${tool.mode.toUpperCase()} — ${count} adet × ${depth} m (${num(q.drillMeters)} m, Ø${diameter} cm)\n` +
+                        `• Piyasa Tahmini: ${tl(estimate.turnkeyPoint)} ₺ | Hedef İskontolu Bütçe: ~${tl(Math.round(estimate.turnkeyMin * 0.85))} ₺`;
+                      window.open(`https://wa.me/905323780691?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+                    }}
+                    className="rounded-xl bg-gold-300 px-4 py-2.5 text-xs sm:text-sm font-bold text-obsidian transition hover:bg-gold-200 cursor-pointer shrink-0"
+                  >
+                    {callbackSent ? "✓ Talebiniz İletiliyor" : "Sizi Arayalım & Fiyat Verelim"}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-obsidian/70 p-4">
+              <p className="text-xs font-semibold text-white/85">
+                📐 Zemin Etüdünüzü (PDF) veya Projenizi (DWG) Gönderin:
+              </p>
+              <a
+                href={`https://wa.me/905323780691?text=${encodeURIComponent(
+                  `Merhaba YER6 Geoteknik, sitedeki hesaplama aracınızda ön keşif çıkardım:\n` +
+                  `• Yöntem: ${tool.mode.toUpperCase().replace("-", " ")}\n` +
+                  `• Metraj: ${count} adet × ${depth} m = ${num(q.drillMeters)} m (Ø${diameter} cm)\n` +
+                  `• Zemin: ${soilType === "soft" ? "Yumuşak / Orta (ZD)" : "Sert / Kayalı (ZC)"}\n` +
+                  `• Standart Piyasa Tahmini: ${tl(estimate.turnkeyPoint)} ₺\n` +
+                  `• YER6 Özmal Makine İskontolu Hedef: ~${tl(Math.round(estimate.turnkeyMin * 0.85))} - ${tl(Math.round(estimate.turnkeyPoint * 0.90))} ₺\n` +
+                  `Projemiz / zemin etüdümüz için iskontolu resmi birim fiyat teklifinizi ve DSM/mühendislik optimizasyon görüşünüzü rica ederim.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackLead("whatsapp_priority_box")}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/50 transition hover:bg-emerald-500 text-center"
+              >
+                <Send className="size-4 shrink-0" />
+                <span>WhatsApp&apos;tan İskontolu Teklif Al</span>
+              </a>
+              <a
+                href="tel:+905323780691"
+                onClick={() => trackLead("phone_priority_box")}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold-300/50 bg-gold-300/15 px-4 py-2.5 text-sm font-bold text-gold-200 transition hover:bg-gold-300/25 text-center"
+              >
+                <Phone className="size-4 shrink-0" />
+                <span>Hemen Ara: 0532 378 06 91</span>
+              </a>
+              <p className="text-[11px] text-center text-white/50">
+                Ücretsiz Zemin Etüdü İncelemesi · Türkiye Geneli 81 İl Şantiye Mobilizasyonu
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Uyarı — etütsüz karar verilmez */}
       <div className="mt-7 rounded-xl border border-amber-300/20 bg-amber-300/[0.06] p-5">
-        <p className="text-sm font-semibold text-amber-200">Bu bir ön değerlendirmedir</p>
+        <p className="text-sm font-semibold text-amber-200">
+          {isCfa ? "Şeffaflık Notu: Fiyata Dahil Olmayan Kalemler ve Ön Değerlendirme" : "Bu bir ön değerlendirmedir"}
+        </p>
         <p className="mt-2 text-sm leading-6 text-white/60">
-          Sonuçlar yaklaşık metraj ve büyüklük mertebesi göstermek içindir. Kesin metraj, yöntem
-          seçimi ve fiyat; zemin etüdü, projelendirme ve saha keşfi sonrasında belirlenir. Zemin
-          etüdü olmadan uygulama kararı verilmemelidir.
+          {isCfa
+            ? "Yukarıdaki hesap Kasım 2026 Türkiye piyasa rayiçleri ile ön bütçe göstermek içindir. %20 KDV (ayrı satırda gösterilir), kazık başı kırımı, pasa/hafriyat saha dışı döküm nakliyesi, PIT/statik yükleme testleri, çalışma platformu (grobeton/stabilize dolgu) ile zemin etüdü ve statik proje bedeli hariçtir. Kesin teklif zemin etüt sondaj loglarına göre verilir."
+            : "Sonuçlar yaklaşık metraj ve büyüklük mertebesi göstermek içindir. Kesin metraj, yöntem seçimi ve fiyat; zemin etüdü, projelendirme ve saha keşfi sonrasında belirlenir. Zemin etüdü olmadan uygulama kararı verilmemelidir."}
         </p>
       </div>
 
@@ -475,6 +974,7 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
         <button
           type="button"
           onClick={() => {
+            trackLead("ai_analysis_button");
             const methodLabel = tool.mode.toUpperCase().replace("-", " ");
             const prompt = `Seçtiğim metraj: ${methodLabel} (Çap: Ø${diameter} cm, Boy: ${depth} m, Adet: ${count} adet, Zemin: ${soilType === "soft" ? "Yumuşak/Orta (ZD)" : "Sert/Kayalı (ZC)"}). Bu imalat için zemin sınıfı, şantiye riskleri ve çimento/beton optimizasyonu hakkında teknik bilgi verir misiniz?`;
             window.dispatchEvent(new CustomEvent("yer6:ai-query", { detail: prompt }));
@@ -498,6 +998,7 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackLead("whatsapp_bottom_button")}
           className="inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 sm:px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-950/30 transition hover:bg-emerald-500 text-center"
         >
           <Send className="size-4 shrink-0" />
@@ -505,7 +1006,10 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
         </a>
         <button
           type="button"
-          onClick={downloadPdf}
+          onClick={() => {
+            trackLead("pdf_download");
+            downloadPdf();
+          }}
           disabled={pdfBusy}
           className="inline-flex items-center gap-2 rounded-full bg-gold-300 px-5 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-200 disabled:opacity-60"
         >
@@ -530,6 +1034,7 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
         </button>
         <a
           href="tel:+905323780691"
+          onClick={() => trackLead("phone_bottom_button")}
           className="inline-flex items-center gap-2 rounded-full border border-gold-300/40 bg-gold-300/10 px-5 py-2.5 text-sm font-semibold text-gold-200 transition hover:bg-gold-300/20"
         >
           <Phone className="size-4" />

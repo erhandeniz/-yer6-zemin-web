@@ -7,14 +7,18 @@ import { CALCULATOR_TOOLS } from "@/lib/calculators";
 
 const baseUrl = siteConfig.siteUrl;
 const contentReviewDate = new Date("2026-11-08T00:00:00+03:00");
-const homeReviewDate = new Date("2026-11-08T00:00:00+03:00");
+const homeReviewDate = new Date("2026-11-26T00:00:00+03:00");
 const serviceReviewDates: Partial<Record<string, Date>> = {
-  "zemin-iyilestirme": new Date("2026-11-08T00:00:00+03:00"),
-  "fore-kazik": new Date("2026-11-08T00:00:00+03:00"),
-  "jet-grout": new Date("2026-11-08T00:00:00+03:00"),
-  dsm: new Date("2026-11-08T00:00:00+03:00"),
-  ankraj: new Date("2026-11-08T00:00:00+03:00"),
-  "mini-kazik": new Date("2026-11-08T00:00:00+03:00")
+  "zemin-iyilestirme": new Date("2026-11-26T00:00:00+03:00"),
+  "fore-kazik": new Date("2026-11-26T00:00:00+03:00"),
+  "cfa-kazik": new Date("2026-11-27T00:00:00+03:00"),
+  "jet-grout": new Date("2026-11-26T00:00:00+03:00"),
+  dsm: new Date("2026-11-26T00:00:00+03:00"),
+  ankraj: new Date("2026-11-26T00:00:00+03:00"),
+  "mini-kazik": new Date("2026-11-26T00:00:00+03:00")
+};
+const calculatorReviewDates: Partial<Record<string, Date>> = {
+  "cfa-kazik-maliyet-hesaplama": new Date("2026-11-27T00:00:00+03:00")
 };
 export const dynamic = "force-static";
 
@@ -58,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...CALCULATOR_TOOLS.map((tool) => ({
       url: withTrailingSlash(`/hesaplama/${tool.slug}`),
-      lastModified: contentReviewDate,
+      lastModified: calculatorReviewDates[tool.slug] ?? contentReviewDate,
       changeFrequency: "weekly" as const,
       priority: 0.9
     })),

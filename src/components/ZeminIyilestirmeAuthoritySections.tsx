@@ -4,6 +4,28 @@ import { CheckCircle2 } from "lucide-react";
 export function ZeminIyilestirmeAuthoritySections() {
   return (
     <div className="space-y-10">
+      {/* 0. Temel Otorite Köprüsü: Zemin İyileştirme Yöntemleri ve Karar Ağacı Rehberi */}
+      <div className="rounded-[2rem] border border-gold-300/30 bg-gradient-to-r from-gold-500/[0.08] via-white/[0.04] to-transparent p-6 shadow-xl backdrop-blur-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 text-gold-300 text-xs font-semibold uppercase tracking-wider">
+            <span className="flex h-2 w-2 rounded-full bg-gold-300 animate-pulse" />
+            ISSMGE TC211 &amp; TBDY 2018 Karar Standardı
+          </div>
+          <h2 className="text-lg font-bold text-white mt-1">
+            Zemin İyileştirme Yöntemleri Nelerdir? (Jet Grout, DSM, Taş Kolon ve Fore Kazık)
+          </h2>
+          <p className="text-xs text-white/70 mt-1">
+            Projenizin zemin sınıfına (ZD, ZE, ZF) ve sıvılaşma riskine göre optimum iyileştirme yöntemini belirlemek için kapsamlı teknik karar ağacımızı inceleyin.
+          </p>
+        </div>
+        <Link
+          href="/knowledge/zemin-iyilestirme-yontemleri/"
+          className="inline-flex shrink-0 items-center justify-center rounded-xl bg-gold-300/10 border border-gold-300/30 px-5 py-2.5 text-xs font-semibold text-gold-200 hover:bg-gold-300/20 hover:text-white transition-all shadow-md"
+        >
+          2026 Karar Rehberini İncele →
+        </Link>
+      </div>
+
       {/* BÖLÜM A: Yapı Tipolojisi ve Temel Sistemine Göre Zemin İyileştirme Mühendisliği */}
       <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8">
         <h2 className="text-2xl font-bold tracking-tight text-white">
@@ -171,7 +193,7 @@ export function ZeminIyilestirmeAuthoritySections() {
               1. Marmara Havzası (İstanbul, Kocaeli, Sakarya, Bursa, Tekirdağ, Yalova)
             </h3>
             <p className="mt-2 text-xs leading-6 text-white/70">
-              <Link href="/sehirler/istanbul-zemin-guclendirme" className="text-gold-200 hover:underline">İstanbul</Link> Haliç, Ayamama Deresi, Küçükçekmece–Avcılar–Büyükçekmece hattı ve Tuzla kıyı şeridi ile <Link href="/sehirler/kocaeli-zemin-guclendirme" className="text-gold-200 hover:underline">Kocaeli</Link> İzmit Körfezi, Adapazarı Ovası ve <Link href="/sehirler/bursa-zemin-guclendirme" className="text-gold-200 hover:underline">Bursa</Link> Nilüfer/Osmangazi alüvyonları; yeraltı su seviyesi yüzeye çok yakın (1.0–3.0 m), sıvılaşma potansiyeli yüksek gevşek siltli kumlardan ve yumuşak denizel/gölsel killerden oluşur. Bu bölgelerde sıvılaşma kaynaklı yanal yayılmayı ve temel göçmesini önlemek için hücresel (grid) DSM/Jet Grout panelleri, Vibro-Taş Kolonlar ve derin kazılarda su sızdırmaz kesişen kazık / Jet Grout perdeleri birincil çözümdür.
+              <Link href="/sehirler/istanbul-zemin-guclendirme/" className="text-gold-200 hover:underline">İstanbul</Link> Haliç, Ayamama Deresi, Küçükçekmece–Avcılar–Büyükçekmece hattı ve Tuzla kıyı şeridi ile <Link href="/sehirler/kocaeli-zemin-guclendirme/" className="text-gold-200 hover:underline">Kocaeli</Link> İzmit Körfezi, Adapazarı Ovası ve <Link href="/sehirler/bursa-zemin-guclendirme/" className="text-gold-200 hover:underline">Bursa</Link> Nilüfer/Osmangazi alüvyonları; yeraltı su seviyesi yüzeye çok yakın (1.0–3.0 m), sıvılaşma potansiyeli yüksek gevşek siltli kumlardan ve yumuşak denizel/gölsel killerden oluşur. Bu bölgelerde sıvılaşma kaynaklı yanal yayılmayı ve temel göçmesini önlemek için hücresel (grid) DSM/Jet Grout panelleri, Vibro-Taş Kolonlar ve derin kazılarda su sızdırmaz kesişen kazık / Jet Grout perdeleri birincil çözümdür.
             </p>
           </div>
 
@@ -180,7 +202,7 @@ export function ZeminIyilestirmeAuthoritySections() {
               2. Ege Havzası ve Graben Ovaları (İzmir, Manisa, Aydın, Denizli, Muğla)
             </h3>
             <p className="mt-2 text-xs leading-6 text-white/70">
-              <Link href="/sehirler/izmir-zemin-guclendirme" className="text-gold-200 hover:underline">İzmir</Link> Bayraklı, Karşıyaka, Bostanlı, Mavişehir, Alsancak ve Çiğli kıyı ovaları; 30 ila 60 metre derinliğe inen yüksek plastisiteli yumuşak denizel killer ve bunların arasına kama şeklinde giren sıvılaşabilir kum mercekleriyle karakterizedir. Yüksek sismik zemin büyütmesi gösteren bu profilde; derin yüksek katlı yapılarda ana kayaya soketli <Link href="/services/fore-kazik/" className="text-gold-200 hover:underline">Fore Kazık</Link> + çevresel diyafram/Jet Grout iksa sistemleri, orta katlı ve endüstriyel yapılarda ise çift milli DSM kuleleriyle teşkil edilen zemin-çimento kolonları uygulanmaktadır.
+              <Link href="/sehirler/izmir-zemin-guclendirme/" className="text-gold-200 hover:underline">İzmir</Link> Bayraklı, Karşıyaka, Bostanlı, Mavişehir, Alsancak ve Çiğli kıyı ovaları; 30 ila 60 metre derinliğe inen yüksek plastisiteli yumuşak denizel killer ve bunların arasına kama şeklinde giren sıvılaşabilir kum mercekleriyle karakterizedir. Yüksek sismik zemin büyütmesi gösteren bu profilde; derin yüksek katlı yapılarda ana kayaya soketli <Link href="/services/fore-kazik/" className="text-gold-200 hover:underline">Fore Kazık</Link> + çevresel diyafram/Jet Grout iksa sistemleri, orta katlı ve endüstriyel yapılarda ise çift milli DSM kuleleriyle teşkil edilen zemin-çimento kolonları uygulanmaktadır.
             </p>
           </div>
 
@@ -189,7 +211,7 @@ export function ZeminIyilestirmeAuthoritySections() {
               3. İç Anadolu (Ankara, Eskişehir, Konya, Kayseri, Sivas)
             </h3>
             <p className="mt-2 text-xs leading-6 text-white/70">
-              <Link href="/sehirler/ankara-zemin-guclendirme" className="text-gold-200 hover:underline">Ankara</Link> genelinde (Çankaya, Yenimahalle, İvedik, Etimesgut, Sincan, Gölbaşı) yaygın olan <strong>Ankara Kili</strong>; smektit grubu kil mineralleri içeren, su muhtevası değiştiğinde yüksek şişme basıncı (swelling pressure) ve büzülme üreten aşırı konsolide fisürlü bir kildir. Ayrıca Çubuk, Hatip ve İncesu derelerinin alüvyal yataklarında gevşek kum-çakıl istifleri yer alır. Ankara kilinde açılan derin kazılarda fisür aynaları boyunca ani kama kaymalarını önlemek için öngermeli <Link href="/services/ankraj/" className="text-gold-200 hover:underline">Zemin Ankrajı</Link> ve fore kazıklı iksa; alüvyal parsellerde ise Jet Grout ve DSM kolonları tercih edilir.
+              <Link href="/sehirler/ankara-zemin-guclendirme/" className="text-gold-200 hover:underline">Ankara</Link> genelinde (Çankaya, Yenimahalle, İvedik, Etimesgut, Sincan, Gölbaşı) yaygın olan <strong>Ankara Kili</strong>; smektit grubu kil mineralleri içeren, su muhtevası değiştiğinde yüksek şişme basıncı (swelling pressure) ve büzülme üreten aşırı konsolide fisürlü bir kildir. Ayrıca Çubuk, Hatip ve İncesu derelerinin alüvyal yataklarında gevşek kum-çakıl istifleri yer alır. Ankara kilinde açılan derin kazılarda fisür aynaları boyunca ani kama kaymalarını önlemek için öngermeli <Link href="/services/ankraj/" className="text-gold-200 hover:underline">Zemin Ankrajı</Link> ve fore kazıklı iksa; alüvyal parsellerde ise Jet Grout ve DSM kolonları tercih edilir.
             </p>
           </div>
 
@@ -198,7 +220,7 @@ export function ZeminIyilestirmeAuthoritySections() {
               4. Akdeniz, Çukurova ve Deprem Bölgesi (Hatay, Adana, Mersin, Kahramanmaraş, Malatya, Gaziantep)
             </h3>
             <p className="mt-2 text-xs leading-6 text-white/70">
-              6 Şubat depremlerinde en ağır zemin yenilmelerinin gözlemlendiği <Link href="/sehirler/hatay-zemin-guclendirme" className="text-gold-200 hover:underline">Hatay</Link> (Antakya, İskenderun, Arsuz, Defne), Kahramanmaraş (Türkoğlu, Elbistan), Malatya, Adıyaman Gölbaşı ve Adana Çukurova deltası; Asi, Ceyhan ve Seyhan nehirlerinin taşıdığı suya doygun genç kum-silt çökellerinden oluşur. YER6 Geoteknik bu bölgedeki kalıcı deprem konutları ve kamu yatırımlarında yüksek torklu Bauer ve Soilmec makine parkuruyla muhafaza borulu (casingli) fore kazık, yüksek basınçlı Jet Grout ve DSM uygulamalarını aktif olarak yürütmektedir.
+              6 Şubat depremlerinde en ağır zemin yenilmelerinin gözlemlendiği <Link href="/sehirler/hatay-zemin-guclendirme/" className="text-gold-200 hover:underline">Hatay</Link> (Antakya, İskenderun, Arsuz, Defne), Kahramanmaraş (Türkoğlu, Elbistan), Malatya, Adıyaman Gölbaşı ve Adana Çukurova deltası; Asi, Ceyhan ve Seyhan nehirlerinin taşıdığı suya doygun genç kum-silt çökellerinden oluşur. YER6 Geoteknik bu bölgedeki kalıcı deprem konutları ve kamu yatırımlarında yüksek torklu Bauer ve Soilmec makine parkuruyla muhafaza borulu (casingli) fore kazık, yüksek basınçlı Jet Grout ve DSM uygulamalarını aktif olarak yürütmektedir.
             </p>
           </div>
         </div>
@@ -231,7 +253,7 @@ export function ZeminIyilestirmeAuthoritySections() {
           <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
             <h3 className="font-semibold text-gold-200 text-base">3. Vibro-Taş Kolon (TS EN 14731 — Wet Top-Feed &amp; Dry Bottom-Feed)</h3>
             <p className="mt-2 text-xs leading-6 text-white/70">
-              Eksantrik ağırlıklı derin vibratör (vibroflot) ile zeminde açılan boşluğa 20–75 mm veya 15–45 mm gradasyonlu temiz kırmataş (açısal bazalt/kalker agrega) kademeli olarak beslenir ve 50 cm&apos;lik 리ftler halinde radyal yönde sıkıştırılır. Killi/siltli zeminlerde taşıma gücünü artırıp oturmayı Priebe kriterlerine göre azaltırken, sıvılaşabilir kumlu zeminlerde deprem anında aşırı boşluk suyu basıncını anında tahliye eden yüksek geçirgenlikli düşey dren görevi üstlenir.
+              Eksantrik ağırlıklı derin vibratör (vibroflot) ile zeminde açılan boşluğa 20–75 mm veya 15–45 mm gradasyonlu temiz kırmataş (açısal bazalt/kalker agrega) kademeli olarak beslenir ve 50 cm&apos;lik tabakalar halinde radyal yönde sıkıştırılır. Killi/siltli zeminlerde taşıma gücünü artırıp oturmayı Priebe kriterlerine göre azaltırken, sıvılaşabilir kumlu zeminlerde deprem anında aşırı boşluk suyu basıncını anında tahliye eden yüksek geçirgenlikli düşey dren görevi üstlenir.
             </p>
           </div>
 
@@ -714,13 +736,13 @@ export function ZeminIyilestirmeAuthoritySections() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/equipment-fleet"
+              href="/equipment-fleet/"
               className="rounded-full border border-gold-300/40 bg-white/5 px-4 py-2 text-xs font-semibold text-gold-200 transition hover:bg-white/10"
             >
               Makine Parkurunu İncele &rarr;
             </Link>
             <Link
-              href="/kalite-kontrol-saha-testleri"
+              href="/kalite-kontrol-saha-testleri/"
               className="rounded-full border border-gold-300/40 bg-white/5 px-4 py-2 text-xs font-semibold text-gold-200 transition hover:bg-white/10"
             >
               Kalite Kontrol &amp; Saha Testleri &rarr;
@@ -807,7 +829,7 @@ export function ZeminIyilestirmeAuthoritySections() {
             <strong>Zemin İyileştirme Raporlama ve Resmi Teslim Dosyası (As-Built Dossier):</strong> YER6 Geoteknik, saha imalatları tamamlandığında işverene, müellif geoteknik mühendisine ve ilgili belediye/yapı denetim makamlarına eksiksiz bir <strong>Geoteknik İmalat Sonu (As-Built) Kabul Dosyası</strong> teslim eder. Bu dosyada; imal edilen tüm kolonların numaralandırılmış vaziyet planı, her bir kolona ait başlangıç-bitiş saatleri, delgi derinliği, harcanan net çimento/kırmataş miktarı, dijital Data-Logger grafik çıktıları, çimento fabrika kalite (CE/TSE) belgeleri, taze şerbet yoğunluk tutanakları, tam boy karot sandığı fotoğrafları, akredite laboratuvar UCS basınç dayanımı raporları, PIT süreklilik sinyalleri ve statik plaka/kolon yükleme deneyi yük-deplasman eğrileri ıslak imzalı olarak yer alır.
           </p>
           <p>
-            Bu bütüncül mühendislik disiplini sayesinde yatırımcılar ve ana müteahhitler; yapı ruhsatı, iş bitirme, banka/sigorta denetimi ve uluslararası müşavirlik onay süreçlerini sıfır pürüzle tamamlar. Teorik denklemler, sıvılaşma tetiklenme formülleri ve ISSMGE karar ağacı matrisinin tüm matematiksel türevleri için <Link href="/knowledge/zemin-iyilestirme-yontemleri/" className="text-gold-200 hover:underline font-medium">Zemin İyileştirme Yöntemleri, ISSMGE Karar Ağacı ve Sıvılaşma Tasarım Rehberi</Link> ile <Link href="/knowledge/yer-alti-zemin-iyilestirme/" className="text-gold-200 hover:underline font-medium">Yer Altı Zemin İyileştirme Rehberi</Link> yayınlarımızı da inceleyebilirsiniz.
+            Bu bütüncül mühendislik disiplini sayesinde yatırımcılar ve ana müteahhitler; yapı ruhsatı, iş bitirme, banka/sigorta denetimi ve uluslararası müşavirlik onay süreçlerini sıfır pürüzle tamamlar. Teorik denklemler, sıvılaşma tetiklenme formülleri ve ISSMGE karar ağacı matrisinin tüm matematiksel türevleri için <Link href="/knowledge/zemin-iyilestirme-yontemleri/" className="text-gold-200 hover:underline font-medium">Zemin İyileştirme Yöntemleri, ISSMGE Karar Ağacı ve Sıvılaşma Tasarım Rehberi</Link> yayınımızı inceleyebilir; yöntem bazlı saha taahhütleri için <Link href="/services/fore-kazik/" className="text-gold-200 hover:underline font-medium">Fore Kazık Firmaları</Link>, <Link href="/services/jet-grout/" className="text-gold-200 hover:underline font-medium">Jet Grout Firmaları</Link>, <Link href="/services/dsm/" className="text-gold-200 hover:underline font-medium">DSM Yapan Firmalar</Link>, <Link href="/services/ankraj/" className="text-gold-200 hover:underline font-medium">Öngermeli Ankraj Firmaları</Link> ve <Link href="/services/mini-kazik/" className="text-gold-200 hover:underline font-medium">Mini Kazık Firmaları</Link> merkezlerimize doğrudan ulaşabilirsiniz.
           </p>
         </div>
       </div>

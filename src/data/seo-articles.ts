@@ -334,40 +334,76 @@ export const seoArticles: KnowledgeArticle[] = [
   },
   {
     slug: "dsm-zemin-iyilestirme-firmalari-ve-birim-fiyatlari",
-    title: "Deep Soil Mixing (DSM) Metraj Hesabı, BRN Enerjisi ve Çimento Dozajı Rehberi",
-    seoTitle: "DSM Metraj Hesabı, BRN Enerjisi ve Çimento Dozajı Rehberi | YER6",
-    description: "Deep Soil Mixing (DSM) projelerinde m³ ve m² metraj analizi, alan ikame oranı, karıştırma enerjisi (BRN) ve laboratuvar çimento dozajı kriterleri.",
-    excerpt: "Deep Soil Mixing (DSM / Derin Zemin Karıştırma), mekanik karıştırma kanatlarıyla zayıf alüvyal zeminlerde hafriyatsız ve son derece hızlı zemin-çimento kolonları oluşturan modern bir geoteknik yöntemdir.",
+    title: "DSM Birim Fiyatları 2026 ve Yüklenici Seçim Kriterleri",
+    seoTitle: "DSM Birim Fiyatları 2026 ve Firma Seçimi | YER6",
+    description: "2026 DSM kolon metre birim fiyatları (Ø60-Ø100 cm), fore kazığa göre maliyet kıyaslaması ve çift milli BRN otomasyonlu yüklenici seçim kriterleri rehberi.",
+    excerpt: "DSM yapan firmalar ve DSM zemin iyileştirme (Deep Soil Mixing) 2026 birim fiyatları; çift milli kuleler, sıfır hafriyat avantajı ve günlük 350-600 m üretim hızıyla fore kazığa göre %40-50 maliyet tasarrufu sunar.",
     category: "DSM",
-    readingTime: "10 dk",
+    readingTime: "12 dk",
     publishedAt: "2026-07-25",
-    updatedAt: "2026-10-30",
-    heroLabel: "DSM Metraj ve Dozaj Rehberi",
-    introduction: "Endüstriyel tesisler, lojistik depolar, organize sanayi bölgeleri (OSB), otoyol rampları ve liman arkası yapılarında zemin taşıma kapasitesini artırmak ve farklı oturmaları sınırlandırmak amacıyla Deep Soil Mixing (DSM) yüksek hızlı ve çevre dostu bir geoteknik yöntemdir. Doğrudan uygulama ve teklif için ana [DSM Zemin İyileştirme](/services/dsm/) hizmet sayfamızı ve teknik standartlar için [DSM Nedir?](/knowledge/dsm-nedir/) rehberimizi inceleyebilirsiniz.",
+    updatedAt: "2026-11-26",
+    heroLabel: "DSM Yapan Firmalar & 2026 Fiyatları",
+    introduction: "Endüstriyel tesisler, organize sanayi bölgeleri (OSB), lojistik depolar, fabrika tabanları ve sıvılaşma riski taşıyan alüvyal sahalarda **DSM yapan firmalar** (Deep Soil Mixing / Derin Zemin Karıştırma firmaları) arasında doğru yükleniciyi seçmek; projenin hem taşıma gücü güvenliğini hem de yatırım bütçesini doğrudan belirler. YER6 Geoteknik, TS EN 14679 normlarına uygun çift milli (twin-shaft) yüksek torklu kuleleriyle sahada hafriyat çıkarmadan ve çamur atığı oluşturmadan zemin-çimento kolonları (soil-cement) üretir. Fore kazığa göre %40-50, jet grout'a göre %35 maliyet avantajı sağlayan DSM teknolojisi hakkında doğrudan teklif almak için [DSM Zemin İyileştirme Hizmetimizi](/services/dsm/) inceleyebilir, anlık metraj ve maliyet analizi için [DSM Maliyet Hesaplama](/hesaplama/dsm-maliyet-hesaplama/) aracımızı kullanabilirsiniz.",
     sections: [
       {
         id: "dsm-firmalari-secimi",
-        title: "1. DSM Zemin İyileştirme Firmaları Seçerken Dikkat Edilecek 4 Kriter",
+        title: "1. DSM Yapan Firmalar Seçiminde 4 Hayati Mühendislik Kriteri",
         blocks: [
           {
             type: "paragraph",
-            content: "DSM projelerinde başarının anahtarı firmanın makine parkında çift milli (twin shaft) yüksek torklu donanımlara sahip olması ve saha uygulamasında Blade Rotation Number (BRN) olarak adlandırılan karıştırma enerjisini anlık bilgisayarlı sensörlerle (data logger) kaydetmesidir. YER6, her DSM projesinde laboratuvar karışım tasarımı ve BRN kontrolü sunar."
+            content: "DSM projelerinde başarı; firmanın sahip olduğu delgi kulelerinin tork kapasitesine, çift milli (twin-shaft) bıçak tasarımına ve sahada her metre derinlikte harcanan karıştırma enerjisini (Blade Rotation Number - BRN) dijital olarak kayıt altına alabilmesine bağlıdır. YER6 Geoteknik, laboratuvar ön karışım (trial mix) tasarımıyla optimum çimento dozajını belirler ve SCADA kontrollü mikser santralleriyle hatasız şerbet karışımı sağlar."
+          },
+          {
+            type: "list",
+            items: [
+              "Çift Milli (Twin-Shaft) Kule Donanımı: Tek milli sistemlere göre imalat süresini yarı yarıya indiren ve kolon kesişimini kusursuz sağlayan yüksek torklu makineler.",
+              "Dijital BRN ve MWD Kayıt Bilgisayarı: Her metrede devir sayısını, penetrasyon/çekme hızını ve çimento debisini otomatik arşivleyen otomasyon sistemi.",
+              "Bağımsız UCS Karot Testleri: İmalattan 28 gün sonra kolonlardan karot alınarak 1.5 - 4.0 MPa serbest basınç dayanımının akredite laboratuvarlarca doğrulanması.",
+              "Türkiye Geneli Mobilizasyon Gücü: Marmara, Ege, İç Anadolu ve deprem bölgelerindeki OSB sanayi sahalarına 48 saatte şantiye kurulumu."
+            ]
           }
         ]
       },
       {
-        id: "dsm-maliyet-hesabi",
-        title: "2. Deep Soil Mixing Metraj ve m³ / m² Birim Fiyatı Neye Göre Değişir?",
+        id: "dsm-birim-fiyat-2026",
+        title: "2. 2026 DSM Birim Fiyatları ve Kolon Metre Maliyet Analizi",
         blocks: [
           {
             type: "paragraph",
-            content: "DSM birim maliyeti; zemin stratigrafisine, bağlayıcı (çimento) dozajına (ör. 150-250 kg/m³), kuyu derinliğine (15-30 metre), kolon yerleşim düzenine (tekil, teğet, grid), replasman oranına ve sahada harcanan BRN karıştırma enerjisine bağlıdır. Dışarıya hafriyat toprağı ve çamur atığı çıkarılmaması, uygun zemin profillerinde şantiye süresi, nakliye ve malzeme lojistiğinde belirgin bir verimlilik sağlar."
+            content: "2026 yılı geoteknik şantiye verilerine göre DSM metre birim fiyatları; kolon çapına (Ø60 cm, Ø80 cm, Ø100 cm), toplam metraja, zeminin doğal su muhtevasına ve hedeflenen UCS dayanımına göre belirlenen çimento dozajına (160 - 320 kg/m³) bağlı olarak şekillenir:"
+          },
+          {
+            type: "list",
+            items: [
+              "Ø60 cm DSM Kolonu: 750 – 1.100 TL / metre (Hafif ve orta yükler, sıvılaşma önleme kafesi)",
+              "Ø80 cm Standart DSM Kolonu: 1.050 – 1.550 TL / metre (OSB fabrika zeminleri, lojistik depolar)",
+              "Ø100 cm Büyük Çaplı DSM Kolonu: 1.500 – 2.200 TL / metre (Ağır endüstriyel makine temelleri, silo ve tank tabanları)"
+            ]
+          },
+          {
+            type: "note",
+            title: "Maliyet Tasarrufu Uyarısı",
+            content: "DSM yönteminde kuyu ağzından çıkan çimento-zemin çamuru (deburbe / spoil) olmadığı için hafriyat tahliyesi, kamyon nakliyesi ve döküm sahası ücretleri sıfırlanır. Bu durum toplam şantiye bütçesinde ilave %15-20 dolaylı tasarruf sağlar."
+          }
+        ]
+      },
+      {
+        id: "dsm-vs-fore-kazik",
+        title: "3. Fabrika ve OSB Zeminlerinde Neden Fore Kazık Yerine DSM Tercih Edilmeli?",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Geniş oturum alanına sahip sanayi yapılarında (10.000 - 50.000 m² fabrika ve antrepo tabanları) fore kazık projelendirmek, aşırı yüksek hazır beton ve demir donatı maliyeti nedeniyle yatırımcıya ağır bir finansal yük getirir. Oysa ki bu yapılarda amaç noktasal ağır bina yükü taşımak değil, geniş taban plağının altındaki alüvyon zeminin taşıma gücünü homojenleştirmek ve farklı oturmaları engellemektir."
+          },
+          {
+            type: "paragraph",
+            content: "DSM yöntemi bu ihtiyacı tam olarak karşılar: Donatı demiri gerektirmez, hazır beton mikseri trafiğine ihtiyaç duymaz (yerinde dökme çimento silolarıyla çalışır) ve çift milli makinelerle günde 350-600 metre kolon üretir. Yatırımcı fore kazığa kıyasla toplam bütçede %40 ila %50 net tasarruf elde ederken, imalat süresi de 3-4 kat kısalır."
           }
         ]
       },
       {
         id: "dsm-endustriyel-osb",
-        title: "3. Sanayi Parselleri ve Lojistik Depolarda DSM Kafes (Grid) Sistemi",
+        title: "4. Sanayi Parselleri ve Lojistik Depolarda DSM Kafes (Grid) Sistemi",
         blocks: [
           {
             type: "paragraph",
@@ -376,8 +412,18 @@ export const seoArticles: KnowledgeArticle[] = [
         ]
       },
       {
+        id: "dsm-makine-parkuru",
+        title: "5. YER6 Çift Milli (Twin-Shaft) DSM Parkuru ve Otomatik Kalite Kaydı (BRN)",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "YER6 Geoteknik bünyesindeki Bauer BG 45 ve BG 28 H taşıyıcılı çift milli DSM kuleleri, yüksek torklu rotary kafaları ile sert killeri ve siltli katmanları dahi kolaylıkla mekanik olarak parçalar. Karıştırma esnasında her 1 metre derinlik için minimum 350 devir karıştırma enerjisi (BRN ≥ 350 devir/m) uygulanarak zemin-çimento harmanının homojenliği garanti altına alınır."
+          }
+        ]
+      },
+      {
         id: "dsm-ts-en-14679-standart",
-        title: "4. TS EN 14679 Standartlarında Kalite Kontrol ve UCS Basınç Deneyleri",
+        title: "6. TS EN 14679 Standartlarında Kalite Kontrol ve UCS Basınç Deneyleri",
         blocks: [
           {
             type: "paragraph",
@@ -387,12 +433,24 @@ export const seoArticles: KnowledgeArticle[] = [
       }
     ],
     faq: [
-      { question: "DSM zemin iyileştirme metraj ve teklifi nasıl hesaplanır?", answer: "Saha zemin etüt raporu (SPT/CPT verileri) incelenir, hedeflenen UCS dayanımına göre çimento dozajı belirlenir ve toplam kolon metrajı (m/tül veya m³) üzerinden projelendirilir." },
-      { question: "DSM yöntemi geniş platformlarda neden tercih edilir?", answer: "DSM yerindeki zemini bağlayıcı ile karıştırarak kolon oluşturur. Dışarıya hafriyat toprağı ve çamur atığı çıkarmaz, donatı kafesi gerektirmez ve yüksek günlük delgi kapasitesiyle geniş platformlarda imalat takvimini belirgin biçimde hızlandırır." },
+      { question: "DSM zemin iyileştirme metraj ve teklifi nasıl hesaplanır?", answer: "Saha zemin etüt raporu (SPT/CPT verileri) incelenir, hedeflenen UCS dayanımına göre çimento dozajı belirlenir ve toplam kolon metrajı (m/tül veya m³) üzerinden 24 saat içinde resmi birim fiyat teklifi hazırlanır." },
+      { question: "DSM yöntemi fabrika ve depo zeminlerinde neden fore kazıktan daha avantajlıdır?", answer: "DSM yerindeki zemini çimentoyla karıştırır. Donatı demiri gerektirmez, kuyu ağzından hafriyat ve çamur çıkarmaz, günlük 350-600 metre imalat hızıyla süreyi kısaltır ve toplam bütçede %40-50 net tasarruf sağlar." },
+      { question: "2026 DSM kolon metre birim fiyatları ne kadardır?", answer: "Kolon çapına ve zemin sınıfına göre 2026 yılı DSM birim fiyatları Ø60 cm için 750-1.100 TL/m, Ø80 cm için 1.050-1.550 TL/m, Ø100 cm için 1.500-2.200 TL/m aralığındadır." },
       { question: "DSM hangi zemin türlerinde en yüksek verimi sağlar?", answer: "Yumuşak killer, siltli alüvyonlar, gevşek ince kumlar ve kontrolsüz dolgularda en yüksek performans ve taşıma gücü artışını sağlar." }
     ],
-    relatedSlugs: ["dsm-nasil-uygulanir", "jet-grout-ve-dsm-farki"],
-    keywords: ["dsm zemin iyileştirme firmaları", "deep soil mixing firmaları", "deep soil mixing zemin iyileştirme", "dsm metre fiyatı", "dsm zemin güçlendirme", "dsm zemin iyileştirme"],
+    relatedSlugs: ["dsm-nasil-uygulanir", "jet-grout-ve-dsm-farki", "dsm-nedir"],
+    keywords: [
+      "dsm yapan firmalar",
+      "dsm firmaları",
+      "dsm zemin iyileştirme firmaları",
+      "deep soil mixing firmaları",
+      "deep soil mixing zemin iyileştirme",
+      "dsm birim fiyat",
+      "deep soil mixing birim fiyat",
+      "dsm metre fiyatı 2026",
+      "dsm zemin güçlendirme",
+      "dsm zemin iyileştirme"
+    ],
     published: true
   },
   {
@@ -861,6 +919,346 @@ export const seoArticles: KnowledgeArticle[] = [
     ],
     relatedSlugs: ["mini-kazik-nedir", "mini-kazik-tercih-nedenleri", "mini-kazik-mi-fore-kazik-mi"],
     keywords: ["mini kazık ile bina güçlendirme", "mini kazık firmaları", "kentsel dönüşüm mini kazık", "oturan bina güçlendirme", "mini kazık metre fiyatı 2026", "underpinning"],
+    published: true
+  },
+  {
+    slug: "cfa-kazik-maliyeti",
+    title: "CFA Kazık Metre Fiyatları 2026: İşçilik, Malzeme ve Maliyet Analizi",
+    seoTitle: "CFA Kazık Fiyatları ve Metre Maliyeti 2026 | YER6",
+    description: "2026 CFA kazık metre fiyatları: 500–1.500 ₺/m işçilik skalası, S4/S5 beton, zorunlu pompa, B420C demir, ÇŞB 15.140 ilişkisi ve canlı maliyet hesabı.",
+    excerpt: "2026 CFA kazık (sürekli burgulu kazık) metre fiyatları; çap (Ø40–Ø120 cm), boy (>18 m Kelly uzatma), zemin sertliği, S4/S5 beton, zorunlu beton pompası ve donatı kapsamına göre şeffaf biçimde ayrıştırılır.",
+    category: "Fore Kazık",
+    readingTime: "11 dk",
+    publishedAt: "2026-11-27",
+    updatedAt: "2026-11-27",
+    heroLabel: "2026 CFA Birim Maliyet Rehberi",
+    introduction: "Türkiye genelinde kentsel dönüşüm, yüksek yeraltı sulu alüvyon parselleri ve OSB sanayi tesislerinde **CFA kazık maliyeti** araştırılırken en sık yapılan hata; sadece delgi işçiliği ile beton-pompa-demir dahil anahtar teslim tekliflerin birbirine karıştırılmasıdır. Gerçek sahada **CFA uygulama işçiliği**, muhafaza borusu ve bentonit beklemesi olmadığı için klasik fore kazık ve plastik kazık işçiliğinden bir tık daha ekonomiktir. Projeniz için çap, boy, zemin overbreak'i ve pompa dahil anlık bütçeyi hemen [CFA Kazık Maliyet Hesaplama Aracı](/hesaplama/cfa-kazik-maliyet-hesaplama/) üzerinden çıkarabilir, doğrudan saha uygulaması için [CFA Kazık Yapan Firmalar ve Uygulama](/services/cfa-kazik/) sayfamızı inceleyebilirsiniz.",
+    sections: [
+      {
+        id: "2026-cfa-iscilik-delgi-fiyatlari",
+        title: "1. 2026 Sadece CFA Delgi ve Uygulama İşçiliği (500 – 1.500 ₺/m Bandı)",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Türkiye geoteknik piyasasında çoğu projede hazır beton ve inşaat demirini işveren doğrudan tedarik eder; yüklenici ise makine, burgu takımı, 20 cm dijital Data Logger, kuyu ağzı temizliği, ekip ve motorin dahil 'sadece delgi ve uygulama' birim fiyatı sunar. 2026 yılı itibarıyla sadece CFA işçiliği çapa, kazık boyuna ve zemin sertliğine bağlı olarak yaklaşık 500 ₺/m ile 1.500 ₺/m (mobilizasyon ve KDV hariç) aralığında değişir."
+          },
+          {
+            type: "list",
+            title: "Çap ve Şantiye Koşuluna Göre 2026 CFA Sadece İşçilik Bantları (Mobilizasyon & KDV Hariç)",
+            items: [
+              "Ø40 – Ø50 cm CFA Kazık: Yumuşak/orta zeminde (≤18 m) yaklaşık 500 – 650 ₺/m; katı kil veya 18 m üstü boylarda 680 – 850 ₺/m.",
+              "Ø60 – Ø65 cm CFA Kazık: Orta kum/alüvyon sahalarda (≤18 m) yaklaşık 600 – 780 ₺/m; katı zemin veya vibratörlü derin kafeste 850 – 1.050 ₺/m.",
+              "Ø80 cm CFA Kazık: Standart derinliklerde yaklaşık 850 – 1.050 ₺/m; 22–26 m Kelly uzatmalı derin kazıklarda veya kesişen (secant) iksada 1.150 – 1.400 ₺/m.",
+              "Ø90 – Ø120 cm Büyük Çap CFA Kazık: Ağır Bauer BG 28 H sınıfı tork ve yüksek yakıt sarfiyatı nedeniyle yaklaşık 1.100 – 1.500+ ₺/m (26 m üstü sert katmanlarda daha yukarı çıkabilir).",
+              "Mobilizasyon Amortismanı: Makine, helezon burgu takımı ve yardımcı ekipman nakliyesi (~160.000–190.000 ₺) 400 m küçük işte metreye ~400 ₺/m binerken, 2.000 m OSB işinde sadece ~80 ₺/m yansır."
+            ]
+          }
+        ]
+      },
+      {
+        id: "2026-cfa-malzeme-kalemleri",
+        title: "2. 2026 CFA Malzeme Maliyetleri: S4/S5 Beton, Zorunlu Pompa ve B420C Demir",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "CFA kazıkta işçilik fore kazıktan daha ekonomik olsa da, malzeme tarafının EFFC/DFI, FHWA GEC-8 ve TS EN 1536 kurallarına uygun bütçelenmesi şarttır. Standart beton ve eksik pompa hesabı şantiyede tıkanmaya ve sürpriz ek maliyete yol açar."
+          },
+          {
+            type: "list",
+            title: "Kasım 2026 Türkiye Piyasa Rayiciyle Şeffaf CFA Malzeme Bileşenleri (KDV Hariç)",
+            items: [
+              "CFA Özel Hazır Betonu (C30/37, S4/S5 180–220 mm slump, Dmax ≤ 16 mm, priz geciktirici + VMA): Standart C30 fiyatının üzerine santral katkı farkı (+150–250 ₺/m³) eklenir; 2026 ortalaması ~3.550 – 4.100 ₺/m³ bandındadır.",
+              "Gerçek Beton Hacmi (Overbreak + Baş Kırımı): Kuyu çeperine pozitif basınçla beton basıldığı için teorik hacme +0,45 m baş kırımı payı ve zemine göre %10–%25 (FHWA GEC-8 hedefi ≥%15) aşırı betonlama eklenir.",
+              "Zorunlu Beton Pompası: CFA kazık pompasız yapılamaz. Büyük dökümlerde ~150–300 ₺/m³, küçük/orta günlük dökümlerde sabit/mobil pompa asgari günlük kirası (~15.000–35.000 ₺/gün) geçerli olur.",
+              "B420C İnşaat Demiri ve Kaynaklı Kafes İşçiliği: Demir tonajı asla beton overbreak'i ile çarpılmaz, teorik çaptan hesaplanır. Kasım 2026'da B420C demir ~31.500–33.500 ₺/ton + KDV olup, kaynaklı rijitleştirme çemberi ve 75 mm tekerlekli paspaylı CFA kafes işçiliği ayrı satırda (~4.500–6.500 ₺/ton) değerlendirilir.",
+              "Kesişen İksa Plastik Betonu: Kesişen CFA duvarlarda her 2 kazıktan biri donatısız, çimento-bentonit esaslı plastik betonla (~3.500–4.800 ₺/m³ + KDV) döküldüğü için toplam demir sarfiyatı yarıya iner."
+            ]
+          }
+        ]
+      },
+      {
+        id: "2026-malzemeli-anahtar-teslim-bant",
+        title: "3. Malzemeli (Anahtar Teslim) 2026 CFA Kazık Metre Fiyatı Aralıkları",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Delgi işçiliği, mobilizasyon payı, S4/S5 beton (%15–18 overbreak + 0,45 m baş kırımı dahil), zorunlu beton pompası ve B420C donatı kafesi birlikte toplandığında 2026 yılı KDV hariç ön bütçe mertebeleri şu aralıktadır: Ø50–Ø60 cm kısmi kafesli temel kazıklarında ~2.000 – 2.850 ₺/m; Ø65 cm deprem temel kazıklarında ~3.800 – 4.400 ₺/m; Ø80 cm tam boy deprem/iksa kazıklarında ~5.400 – 6.200 ₺/m; Ø100 cm büyük çap kazıklarda ~8.500 – 9.600 ₺/m. Büyük çaplı kazıklarda toplam bütçenin %75–%80'i beton ve demirden oluşur; bu nedenle ana avantajı [CFA Kazık ve Fore Kazık Farkı](/knowledge/cfa-kazik-ve-fore-kazik-farki/) rehberinde açıklandığı gibi 2–2,5 kat yüksek hız ve bentonit tasarrufu belirler."
+          },
+          {
+            type: "note",
+            title: "Resmi ÇŞB 15.140 Poz Gerçeği (İhale ve Keşif Mühendisleri İçin)",
+            content: "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı 2026 birim fiyat fasikülündeki 15.140.xxxx poz serisi resmi Fore Kazık pozlarıdır (delgi ve beton dahil, demir hariç). Bakanlık kitabında ayrı bir resmi CFA poz numarası bulunmadığından kamu ve özel ihalelerde CFA imalatları özel birim fiyat analizi veya 15.140 poz kıyası üzerinden fiyatlandırılır."
+          }
+        ]
+      },
+      {
+        id: "fiyata-dahil-olmayan-kalemler",
+        title: "4. Teklif Karşılaştırırken Dikkat: Fiyata Dahil Olmayan 6 Kalem",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Firmalar arasında metre fiyatında görülen büyük farkların çoğu kapsam farkından doğar. Gerçek bir teklif kıyaslaması için aşağıdaki 6 kalemin dahil mi hariç mi olduğu mutlaka sözleşmede yazılı olmalıdır:"
+          },
+          {
+            type: "list",
+            items: [
+              "%20 KDV (teklifler aksi belirtilmedikçe KDV hariç düzenlenir).",
+              "Kazık başı kırım işçiliği (kesme kotu üzerindeki 40–50 cm kirlenmiş betonun kırılması).",
+              "Pasa ve hafriyatın şantiye dışına resmi döküm sahasına nakliyesi (kuyu ağzı temizleyici ekskavatör sahada pasa toplar, kamyon nakliyesi ayrıdır).",
+              "Tahribatsız bütünlük testleri (PIT — ASTM D5882), Termal Bütünlük Profili (TIP) ve Statik/Dinamik Yükleme Testleri.",
+              "Ağır CFA makinesi (50–100 ton) için çalışma platformunun (stabilize dolgu / grobeton) hazırlanması.",
+              "Zemin etüt raporu, geoteknik uygulama projesi ve beton pompasının işveren/yüklenici paylaşımı."
+            ]
+          },
+          {
+            type: "warning",
+            title: "Sert Kaya ve Küçük Metraj Uyarısı",
+            content: "Zemin etüdünde sert kaya (qu > 15–25 MPa) veya iri blok tabakası varsa ucuz CFA fiyatı vermek sahada burgu kırılmasına yol açar — bu sahalarda mutlaka [Fore Kazık Maliyeti 2026](/knowledge/fore-kazik-maliyeti/) kapsamında Rotary Fore Kazık bütçelenmelidir."
+          }
+        ]
+      }
+    ],
+    faq: [
+      { question: "2026 CFA kazık sadece işçilik (delgi) metre fiyatı kaç TL?", answer: "Sadece CFA delgi ve uygulama işçiliği; çapa (Ø40–Ø120 cm), boya ve zemin sertliğine bağlı olarak 2026 yılında yaklaşık 500 – 1.500 ₺/m (mobilizasyon ve KDV hariç) bandında değişmektedir." },
+      { question: "CFA kazık malzemeli (anahtar teslim) metre fiyatı ne kadar?", answer: "S4/S5 beton, pompa, B420C demir, kafes işçiliği ve mobilizasyon dahil 2026 ön bütçe bandı; Ø60 cm temel kazığında ~2.700 ₺/m, Ø65 cm'de ~4.100 ₺/m, Ø80 cm deprem/iksa kazığında ~5.400–6.000 ₺/m + KDV mertebesindedir. Kesin bütçe zemin etüdü ve metrajla belirlenir." },
+      { question: "CFA kazık için resmi ÇŞB poz numarası var mı?", answer: "ÇŞB 15.140.xxxx serisi resmi Fore Kazık pozlarıdır (demir hariç). Resmi birim fiyat kitabında ayrı CFA pozu yoktur; ihale ve özel taahhütlerde proje özel birim fiyat analizi uygulanır." },
+      { question: "Küçük metrajlı bir projede CFA kazık avantajlı olur mu?", answer: "400 metrenin altındaki kuru zeminli küçük işlerde sabit beton pompası asgari günlük kirası ve mobilizasyon metre başına yüksek bindiği için maliyet Fore Kazık'a yakın çıkabilir; canlı hesaplayıcımız bunu dürüstçe yan yana gösterir." }
+    ],
+    relatedSlugs: ["cfa-kazik-ve-fore-kazik-farki", "cfa-kazik-nedir", "kesisen-cfa-kazik-iksa-duvari", "fore-kazik-maliyeti"],
+    keywords: ["cfa kazık maliyeti", "cfa kazık fiyatları 2026", "cfa kazık metre fiyatı", "cfa kazık işçilik fiyatı", "cfa kazık poz no", "sürekli burgu kazık fiyatı"],
+    published: true
+  },
+  {
+    slug: "cfa-kazik-ve-fore-kazik-farki",
+    title: "CFA Kazık ve Fore Kazık Farkı: Maliyet, Hız, Zemin ve Teknik Karşılaştırma",
+    seoTitle: "CFA Kazık ve Fore Kazık Farkı: Hangisi? | YER6",
+    description: "CFA kazık ile fore kazık farkı nedir? Hız, maliyet, yüksek yeraltı suyu, sert kaya ve 24 m donatı sınırıyla 16 kriterde mühendislik karşılaştırması.",
+    excerpt: "CFA kazık mı fore kazık mı? İmalat sırası, günlük üretim hızı (150–300 m/gün vs 50–100 m/gün), yüksek yeraltı suyu, sert kaya/blok kırmızı çizgisi ve toplam proje bütçesi karşılaştırması.",
+    category: "Fore Kazık",
+    readingTime: "10 dk",
+    publishedAt: "2026-11-27",
+    updatedAt: "2026-11-27",
+    heroLabel: "CFA vs Fore Kazık Karar Rehberi",
+    introduction: "Bir derin temel veya iksa projesinde **CFA kazık mı, klasik fore kazık mı** sorusunun cevabı fiyat broşürleriyle değil, zemin etüt sondaj logları ve yapısal donatı projesiyle verilir. İki yöntem de TS EN 1536 kapsamında yerinde dökme betonarme kazık üretir; ancak imalat sırası, hızı, yeraltı suyu davranışı ve kaya/donatı sınırları kökten farklıdır. Aynı projenin her iki yöntemdeki tahmini süre ve maliyet farkını saniyeler içinde [CFA Kazık ve Fore Kazık Kıyaslama Hesaplayıcısı](/hesaplama/cfa-kazik-maliyet-hesaplama/) ile test edebilirsiniz.",
+    sections: [
+      {
+        id: "imalat-sirasi-temel-fark",
+        title: "1. Temel Fiziksel Fark: Beton ve Donatının Yerleştirme Sırası",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Klasik rotary fore kazıkta (Kelly bar) önce kuyu açılır (gerekirse çelik muhafaza borusu veya bentonit çamuru ile stabilize edilir), ardından açık kuyuya donatı kafesi vinçle indirilir ve en son tremi borusuyla alttan üste beton dökülür. CFA (Continuous Flight Auger) kazıkta ise bu sıra tam tersidir: içi boş sürekli helezon burgu muhafaza borusu veya bentonit olmadan hedef kota iner, burgu yukarı çekilirken merkez şafttan pozitif basınçla (1–3 bar) beton basılır ve donatı kafesi en son taze akışkan betonun içine daldırılır."
+          }
+        ]
+      },
+      {
+        id: "hiz-ve-ekonomi-kiyaslamasi",
+        title: "2. Hız, Yüksek Yeraltı Suyu ve Toplam Proje Ekonomisi",
+        blocks: [
+          {
+            type: "list",
+            title: "CFA Kazığın Klasik Fore Kazığa Üstün Geldiği 5 Saha Koşulu",
+            items: [
+              "2 – 2,5 Kat Daha Yüksek İmalat Hızı: Kılıf sürme/çekme ve bentonit hazırlama beklemesi olmadığı için uygun zeminde CFA günde 150–300 m, klasik fore kazık ise sulu/kılıflı zeminde 50–100 m ilerler.",
+              "Yüksek Yeraltı Sulu Alüvyonlar (İzmir, Bursa, Sakarya, Adana, İstanbul Kıyı): Kuyu hiçbir an boş kalmadığı için göçme riski ortadan kalkar; tam boy kılıf ve bentonit çamuru bertaraf maliyeti sıfırlanır.",
+              "Daha Düşük Uygulama İşçiliği: Birim metre CFA işçiliği (500–1.500 ₺/m bandı), yüksek günlük üretim sayesinde fore kazık ve plastik kazık işçiliğinden bir tık daha ekonomiktir.",
+              "Kentsel Dönüşüm ve Dar Bitişik Nizam Parseller: Bentonit çamur havuzu ve kılıf çakıcı gürültüsü olmadan çok daha temiz ve düşük titreşimli çalışma sağlar.",
+              "Şantiye Finansman Kazancı: 1.800 m bir projede 25 gün yerine 9–10 günde teslim edilerek 15+ iş günü şantiye genel gideri ve proje finansman süresi kazanılır."
+            ]
+          }
+        ]
+      },
+      {
+        id: "fore-kazik-zorunlu-sinirlar",
+        title: "3. Kırmızı Çizgi: Hangi Durumda CFA Yapılmaz, Fore Kazık Zorunludur?",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Müşteriyi yanıltmayan dürüst geoteknik mühendisliğinin gereği olarak, CFA'nın fiziksel sınırlarını açıkça koymak gerekir. Aşağıdaki 4 koşuldan herhangi biri varsa [Fore Kazık](/services/fore-kazik/) uygulaması teknik olarak zorunludur:"
+          },
+          {
+            type: "list",
+            items: [
+              "Sert Kaya ve İri Bloklu Zemin (qu > 15–25 MPa): Sürekli helezon burgu sert kayayı kesemez ve iri taş/blokta eksenden sapar; kaya karotiyeri ve kaya matkabı yalnızca Kelly barlı Fore Kazık'ta çalışır.",
+              "32 Metreyi Aşan Derinlikler: Standart CFA 18–22 m, Kelly uzatmalı ağır CFA makineleri en fazla 26–32 m derine inerken; Fore Kazık 60–80+ m derinliklere ulaşır.",
+              "120 cm Üstü Büyük Çaplar: Ø120–Ø250 cm köprü, viyadük ve ağır kule kazıklarında CFA tork ve pompa debisi yetersiz kalır.",
+              "24 Metreyi Aşan Ağır Tam Boy Deprem/İksa Kafesleri: Taze betona daldırma kafes yerçekimiyle 12–15 m, hidrolik kafes vibratörüyle en fazla 18–24 m iner; 25–40 m yoğun tam boy kafeslerde açık kuyulu Fore Kazık şarttır."
+            ]
+          },
+          {
+            type: "warning",
+            title: "Kalite Kontrol Farkı: CSL vs. Data Logger + PIT/TIP",
+            content: "Fore kazıkta donatı kafesi önce açık kuyuya indiği için Çapraz Kuyu Sonik Testi (CSL — ASTM D6760) sorunsuz uygulanır. CFA'da kafes taze betona daldırıldığı için CSL boruları eğilebilir; bu nedenle CFA'da kalite doğrulaması 20 cm dijital Data Logger + %100 PIT (ASTM D5882) ve kritik projelerde Termal Bütünlük Profili (TIP — ASTM D7949) ile yapılır."
+          }
+        ]
+      },
+      {
+        id: "ne-zaman-hangisi-ozet",
+        title: "4. Proje Mühendisleri ve Müteahhitler İçin Hızlı Karar Özeti",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Zemin profiliniz kil, silt, kum veya yüksek yeraltı sulu alüvyon ise; kazık çapınız Ø40–Ø100 cm, boyunuz ≤26 m ve donatı kafesiniz ≤24 m sınırındaysa **CFA kazık** hız, temizlik ve işçilik maliyetiyle açık ara kazanır ([CFA Kazık Uygulaması](/services/cfa-kazik/)). Sert kaya soketlemesi, iri bloklu alüvyon, Ø120+ cm çap veya >30 m ağır deprem kafesi gerekiyorsa tartışmasız [Fore Kazık Nedir?](/knowledge/fore-kazik-nedir/) rehberindeki rotary sistem seçilmelidir."
+          }
+        ]
+      }
+    ],
+    faq: [
+      { question: "CFA kazık mı fore kazık mı daha sağlamdır?", answer: "Doğru projelendirilip TS EN 1536 ve dijital Data Logger kontrolüyle yapılan CFA kazık ile klasik fore kazık arasında yapısal dayanım farkı yoktur; fark zemine uygunluk, derinlik, kaya soketi ve donatı kafesi uzunluğundadır." },
+      { question: "CFA kazık fore kazıktan ne kadar hızlıdır?", answer: "Muhafaza borusu ve bentonit beklemesi olmadığı için kil, silt ve alüvyon zeminlerde CFA kazık günde 150–300 m imalatla klasik fore kazıktan (50–100 m/gün) ortalama 2 ila 2,5 kat daha hızlıdır." },
+      { question: "Yüksek yeraltı suyunda CFA mı fore kazık mı tercih edilmelidir?", answer: "Artezyen basıncı olmayan yüksek yeraltı sulu alüvyonlarda CFA kazık, kuyu hiç desteksiz kalmadığı ve bentonit çamuru gerektirmediği için hem daha hızlı hem daha ekonomiktir." },
+      { question: "Kayalık zeminde CFA kazık yapılır mı?", answer: "Hayır. Sert kaya ve iri bloklu zeminlerde sürekli helezon burgu ilerleyemediği için kaya matkaplı klasik Rotary Fore Kazık kullanılmalıdır." }
+    ],
+    relatedSlugs: ["cfa-kazik-nedir", "cfa-kazik-maliyeti", "kesisen-cfa-kazik-iksa-duvari", "fore-kazik-nedir"],
+    keywords: ["cfa kazık ile fore kazık farkı", "cfa kazık vs fore kazık", "cfa mı fore kazık mı", "sürekli burgu kazık fore kazık farkı", "cfa kazık avantajları"],
+    published: true
+  },
+  {
+    slug: "cfa-kazik-nedir",
+    title: "CFA Kazık Nedir? TS EN 1536, 6 Aşamalı İmalat ve Data Logger Rehberi",
+    seoTitle: "CFA Kazık Nedir? Nasıl Yapılır, Standartlar | YER6",
+    description: "CFA (sürekli burgulu) kazık nedir, nasıl yapılır? TS EN 1536, FHWA GEC-8, 20 cm dijital Data Logger, EFFC/DFI S4/S5 beton, TBDY 2018 ve PIT/TIP testi.",
+    excerpt: "CFA kazık (Continuous Flight Auger / Sürekli Burgulu Kazık) nedir, 6 aşamada nasıl yapılır? Dünya standartları (TS EN 1536, FHWA GEC-8, EFFC/DFI), 20 cm Data Logger, 6 hata modu ve TBDY 2018 esasları.",
+    category: "Fore Kazık",
+    readingTime: "12 dk",
+    publishedAt: "2026-11-27",
+    updatedAt: "2026-11-27",
+    heroLabel: "TS EN 1536 & FHWA GEC-8 CFA Rehberi",
+    introduction: "**CFA kazık** (İngilizce *Continuous Flight Auger*, Türkçe **Sürekli Burgulu Kazık**), muhafaza borusu (casing) veya bentonit çamuru kullanmadan, içi boş merkezi şaftlı tek parça helezon burgu ile delgi yapılıp burgu yukarı çekilirken alttan pozitif basınçla betonlanan ve ardından donatı kafesi taze betona daldırılan modern derin temel ve iksa sistemidir. Doğrudan uygulama ve Bauer BG 28 H / BG 18 H makine parkurumuz için [CFA Kazık Firmaları ve Uygulama](/services/cfa-kazik/) sayfamızı, anlık metraj için [CFA Kazık Maliyet Hesaplama](/hesaplama/cfa-kazik-maliyet-hesaplama/) aracımızı inceleyebilirsiniz.",
+    sections: [
+      {
+        id: "cfa-6-asamali-imalat-dongusu",
+        title: "1. CFA Kazık Nasıl Yapılır? 6 Aşamalı İmalat Fiziği (TS EN 1536)",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "1. Aplikasyon, Düşeylik ve Uç Tapa: Makine kazık merkezine (tolerans ≤ ±75–100 mm, düşeylik ≤ %1) kurulur; merkezi içi boş şaftın alt ucuna toprak ve su girişini önleyen harcanabilir tapa kapatılır.",
+              "2. Kritik Hızla Sürekli Burgu Delgisi: Burgu yaprakları üzerindeki toprak kuyu cidarını destekleyerek ilerler. Gevşek kumda yanal gevşeme (over-flighting) olmaması için ilerleme hızı burgu hatvesi ve devriyle senkronize tutulur.",
+              "3. Taban Basıncı Kurulumu ve Tapa Açma: Proje kotuna inilince boşta döndürme yapılmaz; pompa hattı doldurulup deveboynunda pozitif beton basıncı (1–3 bar) doğrulandıktan sonra burgu 15–30 cm kaldırılarak tapa açılır.",
+              "4. Pozitif Basınçlı Betonlama ve Senkronize Çekim: Burgu asla ters döndürülmeden pompa debisine kilitli hızla çekilir; kuyu tabanından yüzeye kadar minimum %10–%25 aşırı betonlama (overbreak) korunur.",
+              "5. Hafriyat Sıyırma ve 10–15 Dakikada Donatı Daldırma: Burgu temizleyici ve kuyu ağzı ekskavatörü pasayı sıyırır; temiz beton 40–50 cm taşırıldıktan hemen sonra kaynaklı rijitleştirme çemberli ve 75 mm tekerlekli paspaylı kafes (14 m üstünde hidrolik vibratörle) indirilir.",
+              "6. Komşu Kazık Sıralaması, Baş Kırımı ve Test: Taze betonlu kazığın 4D–6D yakınındaki komşu kazık 24 saat atlamalı (hit-and-miss) delinir; priz sonrası üst 45 cm kırılır ve %100 PIT testi uygulanır."
+            ]
+          }
+        ]
+      },
+      {
+        id: "effc-dfi-beton-ve-tbdy-2018-donati",
+        title: "2. EFFC/DFI Beton Reçetesi, 5 Bar Filtrasyon Testi ve TBDY 2018 Donatı Kuralları",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "CFA kazıkta sıradan yapı betonu kullanılmaz. Avrupa Derin Temel Yüklenicileri Federasyonu (EFFC/DFI) ve FHWA GEC-8 kurallarına göre beton hem 125–150 mm iç çaplı şafttan tıkanmadan pompalanmalı hem de donatı kafesi inene kadar suyunu kaybetmeden akıcılığını korumalıdır."
+          },
+          {
+            type: "list",
+            items: [
+              "Beton Sınıfı ve Agrega Üst Sınırı: C30/37 veya C35/45, su/çimento oranı w/c = 0,40–0,50 ve maksimum agrega çapı Dmax ≤ 16 mm (20–32 mm iri agrega hortumda ve sık etriyede köprülenme yapar).",
+              "Kıvam, İnce Malzeme ve Filtrasyon: S4/S5 kıvam (180–220 mm slump), en az 400–450 kg/m³ ince malzeme (<0,125 mm), priz geciktirici + VMA ve 5 bar EFFC/DFI filtrasyon testinde su kaybı ≤ 22 ml.",
+              "Paspayı (FHWA GEC-8 & TS EN 1536): Standart zeminde boyuna donatı üzerinde en az 75 mm, agresif/deniz zemininde en az 100 mm beton örtüsü; her 2–3 metrede ağır tip tekerlekli paspayı zorunludur.",
+              "TBDY 2018 Madde 16.10.2.3 Deprem Şartı: Kazık başlığı altında en az 3 m olmak üzere üst L/3 bölgede DTS 1–2 için ≥ %1,0, DTS 3–4 için ≥ %0,8 boyuna donatı ve en üst 2D boyunca max 100 mm spiral adım uygulanır."
+            ]
+          }
+        ]
+      },
+      {
+        id: "dijital-data-logger-ve-hata-modlari",
+        title: "3. 20 cm Dijital Data Logger ve 5 Kritik CFA Hata Modundan Korunma",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "CFA kazıkta kuyu hiçbir zaman açık gözle görülmediği için Bauer B-Tronic veya Jean Lutz (TARALOG/LT3) gibi otomatik kayıt bilgisayarı olmadan imalat yapmak körlemesine çalışmaktır. Dijital kayıt her 20 cm derinlikte tork, ilerleme/devir oranı, çekim hızı, beton basıncı ve gerçek beton hacmini grafiğe döker."
+          },
+          {
+            type: "list",
+            items: [
+              "Over-Flighting (Aşırı Burgu Çekimi): İlerleme hızı çok düşerse gevşek kumda yandan toprak çeker ve komşu yapılarda oturma yapar → B-Tronic devir/ilerleme kilidi ile önlenir.",
+              "Boğulma (Necking): Çekim hızı pompa debisini geçerse veya ters döndürme yapılırsa kesit daralır → 20 cm dilimde pozitif basınç ve ≥%105–110 hacim alarmı ile anında durdurulur; beton donmadan kusurun 1,0–1,5 m altına yeniden delgi (re-drilling) yapılır.",
+              "Kafes İnmemesi (Cage Refusal): Kuru kum betonun suyunu hızlı emerse kafes yarıda kalır → 10–15 dk içinde daldırma, retarder/VMA katkısı, konik burun (bullet nose) ve >14 m için hidrolik kafes vibratörü gerekir.",
+              "Uç Yumuşaması: Tabanda boşta uzun döndürme uç direncini düşürür → önce pozitif basınç kurulur, sonra tapa açılır.",
+              "Süreklilik Testi Doğruluğu: Kısmi kafes bitiminde PIT dalgası sahte empedans verebilir; uzun donatılı kritik kazıklarda Termal Bütünlük Profili (TIP — ASTM D7949) dış paspayı kalınlığını dahi ölçer."
+            ]
+          }
+        ]
+      }
+    ],
+    faq: [
+      { question: "CFA kazık açılımı nedir?", answer: "CFA, İngilizce 'Continuous Flight Auger' ifadesinin kısaltmasıdır; Türkçede 'Sürekli Burgulu Kazık' olarak adlandırılır." },
+      { question: "CFA kazıkta neden Dmax 16 mm ve S4/S5 beton zorunludur?", answer: "Beton hem içi boş merkez şafttan pompalandığı hem de sonradan daldırılan donatı kafesinin etriye aralıklarından serbestçe geçmesi gerektiği için iri agrega (20–32 mm) tıkanma yapar; Dmax ≤ 16 mm ve 180–220 mm slump zorunludur." },
+      { question: "CFA kazıkta Data Logger kaydında basınç sıfıra düşerse ne yapılır?", answer: "ICE SPERW ve TS EN 1536 gereği beton priz almadan derhal burgu kusurlu kotun en az 1,0–1,5 metre altına kadar tekrar indirilir ve o kottan yukarı pozitif basınçla yeniden betonlanır." },
+      { question: "CFA kazık 2026 maliyeti nasıl hesaplanır?", answer: "Çap, boy, zemin overbreak'i, zorunlu pompa ve donatı tipine göre anlık bütçeyi [CFA Kazık Maliyet Hesaplama Aracı](/hesaplama/cfa-kazik-maliyet-hesaplama/) ve [2026 CFA Kazık Fiyatları](/knowledge/cfa-kazik-maliyeti/) sayfalarımızda görebilirsiniz." }
+    ],
+    relatedSlugs: ["cfa-kazik-maliyeti", "cfa-kazik-ve-fore-kazik-farki", "kesisen-cfa-kazik-iksa-duvari", "fore-kazik-nedir"],
+    keywords: ["cfa kazık nedir", "sürekli burgulu kazık", "cfa kazık nasıl yapılır", "ts en 1536 cfa", "cfa data logger", "cfa beton reçetesi"],
+    published: true
+  },
+  {
+    slug: "kesisen-cfa-kazik-iksa-duvari",
+    title: "Kesişen CFA Kazık (Secant Pile) İksa Duvarı ve Plastik Beton Uygulaması",
+    seoTitle: "Kesişen CFA Kazık İksa ve Plastik Beton | YER6",
+    description: "Kesişen (secant) CFA kazık iksa duvarı ve plastik beton uygulaması: yüksek yeraltı sulu derin kazılarda sızdırmaz primer/sekonder perde ve CCFA.",
+    excerpt: "Yüksek yeraltı sulu kent içi derin bodrum kazılarında kesişen (secant) CFA kazık iksa duvarı, primer plastik beton karışımı (ICE SPERW), çift döner başlıklı CCFA düşeyliği ve maliyet avantajı.",
+    category: "Ankraj & İksa",
+    readingTime: "9 dk",
+    publishedAt: "2026-11-27",
+    updatedAt: "2026-11-27",
+    heroLabel: "Secant CFA İksa & Plastik Beton",
+    introduction: "Yüksek yeraltı su seviyesine sahip sahil şeritlerinde, alüvyon ovalarında ve 2–4 bodrumlu kent içi derin kazılarda klasik aralıklı fore kazık perdeleri su sızdırarak çevre binalarda oturmaya yol açabilir. **Kesişen CFA kazık iksa duvarı (Secant CFA Pile Wall)**; diyafram duvar mobilizasyon maliyetine girmeden, bir **donatısız plastik beton (primer)** ve bir **tam donatılı yapısal C30/37 (sekonder)** kazığın birbirini keserek kilitlenmesiyle tam sızdırmaz ve yüksek rijitlikte iksa perdesi oluşturur. Kesişen CFA iksanızın ön metrajını hemen [CFA Kazık Maliyet Hesaplayıcısı](/hesaplama/cfa-kazik-maliyet-hesaplama/) üzerinde 'Kesişen CFA + Plastik Beton' seçeneğiyle hesaplayabilirsiniz.",
+    sections: [
+      {
+        id: "primer-sekonder-kesisim-mantigi",
+        title: "1. Primer (Dişi / Plastik Beton) ve Sekonder (Erkek / Donatılı) Kazık Kilidi",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Kesişen CFA duvarı iki fazlı sırayla imal edilir: Önce aks aralığı kazık çapından 15–20 cm daha dar olacak şekilde 1–3–5 numaralı **primer (dişi) kazıklar** donatısız düşük dayanımlı veya plastik betonla dökülür. Primer beton kontrollü kesilebilir kıvamdayken (genellikle 24–72 saat içinde veya düşük mukavemetli plastik betonda daha esnek zaman penceresinde) 2–4–6 numaralı **sekonder (erkek) kazıklar**, iki yanındaki primer kazıkların kenarından 7,5–10 cm keserek delinir, C30/37 S4/S5 betonla doldurulur ve tam boy eğilme donatısı (veya H-profil) yerleştirilir."
+          }
+        ]
+      },
+      {
+        id: "plastik-beton-recetesi-ice-sperw",
+        title: "2. Plastik Beton Reçetesi ve Sızdırmazlık Mekaniği (ICE SPERW B11 / B21)",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Plastik beton (çimento-bentonit esaslı düşük elastisite modüllü beton), standart betondan farklı olarak yüksek mukavemet değil; sekonder kazık keserken burguyu kırmayacak kontrollü dayanım, yüksek deformasyon kabiliyeti ve çok düşük geçirimsizlik (k ≤ 10⁻⁸ cm/sn) hedefler."
+          },
+          {
+            type: "list",
+            title: "1 m³ Plastik Beton Tipik Bileşimi ve 2026 Piyasa Maliyeti",
+            items: [
+              "Çimento (CEM I / CEM II): 50 – 150 kg/m³ (28 günlük dayanım yumuşak perdede 1–5 MPa, sert primerde 5–15 MPa).",
+              "Sodyum Bentonit: 30 – 50 kg/m³ (önceden suyla hidratlanarak geçirimsizlik ve süneklik sağlar).",
+              "İnce ve Kaba Agrega: 1.500 – 1.750 kg/m³ · Su: 200 – 280 kg/m³.",
+              "2026 Malzeme Bandı: Özel harmanlı plastik beton 2026 Türkiye piyasasında ~3.500 – 4.800 ₺/m³ + KDV bandındadır; primer kazıklarda donatı demiri olmadığı için toplam perde demir tonajı klasik bitişik fore kazığa göre yarı yarıya azalır."
+            ]
+          }
+        ]
+      },
+      {
+        id: "ccfa-duseylik-ve-ankraj-entegrasyonu",
+        title: "3. Kesişen Duvarlarda Düşeylik (1:150 – 1:200), CCFA ve Ankraj Entegrasyonu",
+        blocks: [
+          {
+            type: "paragraph",
+            content: "Kesişen bir iksa duvarında en büyük risk, kazıklardan birinin derinde eksenden saparak (eğiklik > %1) iki kazık arasında su sızdıran 'pencere' (window) bırakmasıdır. Bu nedenle 14–16 m üzeri derin sızdırmaz kazılarda kılavuz kiriş (guide wall) zorunlu tutulur; hassas bitişik yapılarda ve artezyen riskli kumlarda çift döner başlıklı **Cased CFA (CCFA / CSP)** ile %0,5–%0,7 düşeylik garantisi sağlanır. Kazı kademeleri ilerledikçe kuşak kirişi ve TS EN 1537 öngermeli ankraj veya çelik boru payanda ile yanal deplasmanlar milimetrik kontrol altında tutulur."
+          },
+          {
+            type: "note",
+            title: "Hangi Şehirlerde Kesişen CFA İksa Öne Çıkar?",
+            content: "İstanbul sahil ve dere yatağı parselleri (Bakırköy, Kadıköy, Kartal, Pendik, Tuzla, Zeytinburnu), İzmir Bayraklı/Bornova/Karşıyaka körfez alüvyonları, Bursa Nilüfer ovası, Antalya kıyı bandı ve Adana/Mersin yüksek yeraltı sulu bodrum kazılarında kesişen CFA iksa yüksek hız ve su kontrolü sağlar. Uygulama için [CFA Kazık Yapan Firmalar](/services/cfa-kazik/) ve [CFA Kazık Maliyeti 2026](/knowledge/cfa-kazik-maliyeti/) sayfalarımızı inceleyebilirsiniz."
+          }
+        ]
+      }
+    ],
+    faq: [
+      { question: "Kesişen CFA kazık iksa duvarı tamamen su geçirimsiz midir?", answer: "Kılavuz kiriş, 1:150–1:200 düşeylik kontrolü ve plastik betonlu primer-sekonder kilitlenme ile yüksek yeraltı sulu kazılarda etkin su yalıtımı sağlar; kazı tabanındaki taban kabarması ayrıca alttan kil tabakasına soket veya jet grout taban tapası ile kontrol edilir." },
+      { question: "Kesişen CFA iksada tüm kazıklara demir donatı konur mu?", answer: "Hayır. Yalnızca her iki kazıktan biri olan sekonder (erkek) kazıklara tam boy yapısal donatı kafesi veya çelik H-profil konur; primer (dişi) kazıklar donatısız plastik beton veya düşük dayanımlı betondan yapılır." },
+      { question: "Kesişen CFA iksa mı diyafram duvar mı daha ekonomiktir?", answer: "8–20 metre derinlikteki kent içi bodrum kazılarında kesişen CFA iksa; diyafram duvarın yüksek bentonit tesisi ve kepçe mobilizasyon maliyetine girmeden çok daha hızlı ve ekonomik çözüm sunar. 25–40 m çok derin metro/kule kazılarında ise diyafram duvar öne çıkar." }
+    ],
+    relatedSlugs: ["cfa-kazik-nedir", "cfa-kazik-maliyeti", "cfa-kazik-ve-fore-kazik-farki", "iksa-sistemi-nasil-secilir"],
+    keywords: ["kesişen cfa kazık", "cfa iksa", "secant cfa kazık", "plastik beton kazık", "sızdırmaz iksa perdesi", "ccfa kazık"],
     published: true
   }
 ];

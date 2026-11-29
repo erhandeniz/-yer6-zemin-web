@@ -53,9 +53,9 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
     slug: "jet-grout-maliyet-hesaplama",
     mode: "jet-grout",
     h1: "Jet Grout Hesaplama ve Metraj Maliyeti 2026",
-    seoTitle: "Jet Grout Hesaplama ve Maliyet Hesabı 2026 | Metraj & Çimento | YER6",
+    seoTitle: "Jet Grout Metraj ve Maliyet Hesaplama 2026 | YER6",
     metaDescription:
-      "Jet grout hesaplama aracı ile kolon çapı, boyu ve adedine göre metraj, çimento tüketimi, makine günü ve metre fiyatı hesabı yapın. Ücretsiz mühendislik aracı.",
+      "Ücretsiz jet grout hesaplama aracı: kolon çapı, boyu ve adedine göre metraj, çimento tonajı, makine günü ve 2026 yaklaşık metre maliyetini anında görün.",
     keywords: [
       "jet grout hesaplama",
       "jet grout maliyet hesaplama",
@@ -129,9 +129,9 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
     slug: "fore-kazik-maliyet-hesaplama",
     mode: "fore-kazik",
     h1: "Fore Kazık Hesaplama ve Metraj Maliyeti 2026",
-    seoTitle: "Fore Kazık Hesaplama ve Maliyet Hesabı 2026 | Delgi & Beton | YER6",
+    seoTitle: "Fore Kazık Metraj ve Maliyet Hesaplama 2026 | YER6",
     metaDescription:
-      "Fore kazık hesaplama aracı ile kazık çapı, boyu ve adedine göre toplam delgi metresi, beton hacmi, donatı tonajı ve metre fiyatı hesabı yapın.",
+      "Ücretsiz fore kazık hesaplama aracı: çap, boy ve adede göre toplam delgi metresi, beton m³, donatı tonajı ve 2026 ön maliyet bandını anında hesaplayın.",
     keywords: [
       "fore kazık hesaplama",
       "fore kazık maliyet hesaplama",
@@ -205,11 +205,18 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
     slug: "dsm-maliyet-hesaplama",
     mode: "dsm",
     h1: "DSM (Derin Zemin Karıştırma) Hesaplama ve Maliyeti 2026",
-    seoTitle: "DSM Hesaplama ve Maliyet Hesabı 2026 | Deep Soil Mixing | YER6",
+    seoTitle: "DSM Metraj ve Maliyet Hesaplama 2026 | YER6",
     metaDescription:
-      "DSM hesaplama aracı ile kolon çapı, boyu ve adedine göre toplam metraj, bağlayıcı tüketimi, üretim süresi ve maliyet hesabı yapın.",
+      "Ücretsiz DSM (Deep Soil Mixing) hesaplama aracı: kolon çapı, boyu ve adedine göre toplam metraj, bağlayıcı tüketimi, süre ve 2026 ön maliyet analizi yapın.",
     keywords: [
       "dsm hesaplama",
+      "dsm yapan firmalar",
+      "dsm firmaları",
+      "dsm zemin iyileştirme firmaları",
+      "deep soil mixing firmaları",
+      "deep soil mixing birim fiyat",
+      "dsm birim fiyat",
+      "dsm metre fiyatı 2026",
       "dsm maliyet hesaplama",
       "deep soil mixing hesaplama",
       "deep soil mixing zemin iyileştirme",
@@ -218,7 +225,7 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
       "dsm metraj hesabı 2026"
     ],
     directAnswer:
-      "Deep soil mixing zemin iyileştirme ve DSM maliyeti; kolon çapı, boyu, adedi, bağlayıcı dozajı ve zeminin su muhtevasına göre değişir. Bu araç girdiğiniz değerlerden toplam kolon metresini, teorik hacmi, bağlayıcı tüketimini, tahmini üretim süresini ve düşük–olası–yüksek bandında ön maliyeti hesaplar. Geniş alanlı platformlarda DSM genellikle metre başına daha ekonomiktir; kesin değerler karışım tasarımı ve deneme kolonu sonrası netleşir.",
+      "Deep soil mixing (DSM) zemin iyileştirme ve 2026 DSM birim maliyeti; kolon çapı (Ø60–Ø100 cm), boyu, adedi ve çimento dozajına göre değişir. Fabrika, lojistik depo ve organize sanayi bölgelerinde (OSB) DSM, fore kazığa göre %40-50 daha ekonomik olup şantiyede hafriyat ve çamur atığı oluşturmaz. Bu interaktif araç girdiğiniz değerlerden toplam kolon metresini, teorik hacmi, çimento tüketimini, tahmini üretim süresini ve düşük–olası–yüksek bandında ön maliyeti hesaplar.",
     labels: {
       count: "Kolon adedi",
       depth: "Kolon boyu (m)",
@@ -268,16 +275,16 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
           "Zemin türü, su muhtevası, bağlayıcı tipi/dozajı ve karıştırma enerjisine bağlıdır. Tek bir genel değer verilemez; hedef dayanım projede tanımlanır ve karot/UCS ile doğrulanır."
       }
     ],
-    relatedServices: ["dsm", "deep-soil-mixing", "zemin-iyilestirme"],
+    relatedServices: ["dsm", "zemin-iyilestirme"],
     relatedArticles: ["dsm-uygulama-ve-kalite-kontrol", "dsm-nedir", "jet-grout-ve-dsm-farki"]
   },
   {
     slug: "ankraj-maliyet-hesaplama",
     mode: "ankraj",
     h1: "Ankraj Hesaplama ve Metraj Maliyeti 2026",
-    seoTitle: "Ankraj Hesaplama ve Maliyet Hesabı 2026 | Öngermeli İksa | YER6",
+    seoTitle: "Ankraj Metraj ve Maliyet Hesaplama 2026 | YER6",
     metaDescription:
-      "Ankraj hesaplama aracı ile ankraj adedi, boyu ve delgi çapına göre delgi metresi, halat metrajı, enjeksiyon hacmi ve metre fiyatı hesabı yapın.",
+      "Ücretsiz öngermeli ankraj hesaplama aracı: adet, boy ve çapa göre toplam delgi metresi, çelik halat metrajı, kök enjeksiyonu ve 2026 ön maliyet bandı.",
     keywords: [
       "ankraj hesaplama",
       "ankraj maliyet hesaplama",
@@ -344,9 +351,9 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
     slug: "mini-kazik-maliyet-hesaplama",
     mode: "mini-kazik",
     h1: "Mini Kazık (Mikro Kazık) Hesaplama ve Maliyeti 2026",
-    seoTitle: "Mini Kazık Hesaplama ve Maliyet Hesabı 2026 | YER6 Geoteknik",
+    seoTitle: "Mini Kazık Metraj ve Maliyet Hesaplama 2026 | YER6",
     metaDescription:
-      "Mini kazık hesaplama aracı ile kazık çapı, boyu ve adedine göre toplam delgi metresi, enjeksiyon hacmi, donatı metrajı ve maliyet hesabı yapın.",
+      "Ücretsiz mini kazık hesaplama aracı: çap, boy ve adede göre toplam delgi metresi, enjeksiyon hacmi, donatı metrajı ve 2026 ön bütçe bandını hesaplayın.",
     keywords: [
       "mini kazık hesaplama",
       "mini kazık maliyet hesaplama",
@@ -413,9 +420,9 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
     slug: "palplans-maliyet-hesaplama",
     mode: "palplans",
     h1: "Palplanş (Çelik İksa) Hesaplama ve m2 Maliyeti 2026",
-    seoTitle: "Palplanş Hesaplama ve m2 Maliyet Hesabı 2026 | YER6 Geoteknik",
+    seoTitle: "Palplanş Metraj ve m² Maliyet Hesaplama 2026 | YER6",
     metaDescription:
-      "Palplanş hesaplama aracı ile perde metrajı, profil uzunluğu ve adedine göre toplam m², tonaj, vibro çakım süresi ve m² fiyatı hesabı yapın.",
+      "Ücretsiz palplanş hesaplama aracı: profil adedi, boyu ve genişliğine göre toplam perde m² alanı, çelik tonajı, vibro çakım süresi ve 2026 ön m² maliyeti.",
     keywords: [
       "palplanş hesaplama",
       "palplanş maliyet hesaplama",
@@ -467,6 +474,87 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
     ],
     relatedServices: ["palplans", "iksa-sistemleri", "diafram-duvar"],
     relatedArticles: ["iksa-sistemi-nasil-secilir", "kazi-destek-sistemleri-nedir"]
+  },
+  {
+    slug: "cfa-kazik-maliyet-hesaplama",
+    mode: "cfa-kazik",
+    seoTitle: "CFA Kazık Metraj ve Maliyet Hesaplama 2026 | YER6",
+    metaDescription:
+      "Ücretsiz CFA kazık hesaplama aracı: Ø40-Ø120 cm çap, zemin overbreak, S4/S5 beton, donatı, pompa, makine günü ve CFA vs fore kazık kıyaslamasını görün.",
+    h1: "CFA Kazık Metraj, Beton ve Maliyet Hesaplama 2026",
+    directAnswer:
+      "CFA kazık (sürekli burgulu kazık) metraj ve ön maliyeti; çap (Ø40–Ø120 cm), boy (6–32 m), zemin sınıfına bağlı %10–%25 beton overbreak'i, teorik çaptan hesaplanan donatı tonajı, zorunlu beton pompası ve çapa/boya göre değişen işçilik üzerinden hesaplanır. Aşağıda projeniz için aynı anda CFA ve Fore Kazık süre/maliyet kıyaslamasını görebilirsiniz.",
+    keywords: [
+      "cfa kazık hesaplama",
+      "cfa kazık maliyet hesaplama",
+      "cfa kazık maliyeti 2026",
+      "cfa kazık beton hesabı",
+      "cfa kazık metraj",
+      "cfa vs fore kazık maliyet"
+    ],
+    defaults: { count: 100, depth: 15, diameter: 65 },
+    labels: {
+      diameter: "Kazık çapı (cm)",
+      diameterHelp: "Standart CFA aralığı: Ø40 – Ø120 cm (en verimli aralık Ø60 – Ø100 cm)",
+      depth: "Kazık boyu (m)",
+      depthHelp: "Standart 18–22 m, Kelly uzatmayla 32 m'ye kadar (>32 m için Fore Kazık önerilir)",
+      count: "Kazık adedi",
+      countHelp: "Projedeki toplam CFA kazık sayısı (kesişen iksada primer + sekonder toplamı)"
+    },
+    methodology: [
+      "Toplam delgi metrajı = kazık boyu × adet; beton döküm boyuna TS EN 1536 gereği +0,45 m baş kırımı ve taşma payı eklenir",
+      "Gerçek beton hacmi = π × (çap/2)² × (boy + 0,45) × adet × zemin overbreak katsayısı (%10–%28; FHWA GEC-8)",
+      "Donatı tonajı overbreak ile çarpılmaz; teorik tasarım çapından, kısmi boy / tam boy / kesişen (secant %50) oranına göre hesaplanır",
+      "Zorunlu beton pompası, m³ bazlı bedel ile asgari günlük pompa kirasının büyük olanı alınarak eklenir (işveren teminli seçilirse hariç tutulur)",
+      "CFA işçilik ve günlük hızı çapa, boya (>18 m Kelly uzatma), zemin sertliğine ve >14 m kafes vibratörü ihtiyacına göre kademeli ölçeklenir; hazır beton ve demir üstüne +%35 kâr bindirilmez"
+    ],
+    costFactors: [
+      "Kazık çapı (Ø40–Ø120 cm) ve boyu (>18 m Kelly uzatma, >24 m ağır makine sınıfı)",
+      "Zemin sertliği ve yeraltı suyu seviyesi (yumuşak/gevşek zeminde %15–%25 beton overbreak artışı; sert kayada CFA uygulanmaz)",
+      "Beton reçetesi: EFFC/DFI ve TS EN 1536 gereği C30/37 S4/S5 (180–220 mm slump), Dmax ≤ 16 mm ve priz geciktirici farkı",
+      "Kesişen (Secant) CFA iksada primer kazıkların donatısız plastik betonla yapılması",
+      "Toplam metraj ve mobilizasyon amortismanı (400 m altı işlerde mobilizasyon ve sabit pompa metreye yüksek yansır)"
+    ],
+    limitations: [
+      "Fiyatlar KDV hariç (%20 KDV ayrı satırda gösterilir) ön bütçe bandıdır; kesin fiyat zemin etüdü ve statik projeyle belirlenir",
+      "Kazık başı kırımı, pasa/hafriyat saha dışı döküm nakliyesi, PIT/statik yükleme testleri ve çalışma platformu (grobeton/stabilize) hariçtir",
+      "Sert kaya (qu > 15–25 MPa), iri bloklu zemin, >32 m derinlik veya >24 m tam boy ağır deprem kafesinde CFA uygulanmaz — Rotary Fore Kazık zorunludur",
+      "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı 15.140 poz serisi resmi Fore Kazık pozlarıdır; CFA için ayrıca özel birim fiyat analizi uygulanır"
+    ],
+    faq: [
+      {
+        question: "CFA kazık metre fiyatı 2026 yılında ne kadardır?",
+        answer:
+          "2026 yılında sadece CFA delgi ve uygulama işçiliği çapa, boya ve zemin sertliğine bağlı olarak yaklaşık 500–1.500 ₺/m (mobilizasyon hariç) bandında değişir. Beton, zorunlu pompa ve donatı dahil malzemeli bütçe ise Ø50–Ø65 cm temel kazıklarında ~2.000–4.200 ₺/m, Ø80–Ø100 cm deprem/iksa kazıklarında ~5.400–9.200 ₺/m + KDV aralığında şekillenebilir."
+      },
+      {
+        question: "CFA kazık gerçekten fore kazıktan ucuz mu?",
+        answer:
+          "Uygun alüvyon, kil ve yüksek yeraltı sulu kum zeminlerde CFA işçiliği muhafaza borusu ve bentonit çamuru gerektirmediği için fore kazıktan ~%15–25 daha ekonomik ve 2–2,5 kat daha hızlıdır. Ancak büyük çaplarda bütçenin %75+ payı beton ve demir olduğu için toplam malzemeli fark %3–10 bandında kalabilir; asıl büyük tasarruf 15–25 iş günü süre kazancından ve bentonit bertarafının olmamasından gelir."
+      },
+      {
+        question: "CFA kazıkta neden beton pompası zorunludur?",
+        answer:
+          "CFA kazıkta taze S4/S5 beton, içi boş helezon burgunun merkez şaftından pozitif basınçla (1–3 bar) kuyu tabanına basılır. Bu nedenle şantiyede çalışma boyunca sabit veya mobil beton pompası zorunludur; işveren pompayı kendi temin ederse hesaplayıcıda 'İşveren Teminli' seçeneğiyle pompa kalemi düşülebilir."
+      },
+      {
+        question: "CFA kazık sert kayada veya çok derin projelerde yapılabilir mi?",
+        answer:
+          "Hayır. Sert kaya, iri bloklu zeminler, 32 metreden derin kazıklar ve 24 metreyi aşan yoğun tam boy deprem donatıları CFA sınırını aşar. Hesaplayıcı bu değerler girildiğinde otomatik kırmızı uyarı vererek Rotary Fore Kazık önerir."
+      },
+      {
+        question: "Kesişen (Secant) CFA iksa duvarında plastik beton nasıl hesaplanır?",
+        answer:
+          "Kesişen CFA iksa duvarında her iki kazıktan biri donatısız, çimento-bentonit esaslı düşük dayanımlı plastik betonla (primer), diğeri tam donatılı C30/37 betonla (sekonder) imal edilir. Hesaplayıcı 'Kesişen CFA + Plastik Beton' seçildiğinde demiri yalnızca sekonder kazıklara (%50) uygular."
+      }
+    ],
+    relatedServices: ["cfa-kazik", "fore-kazik", "iksa-sistemleri"],
+    relatedArticles: [
+      "cfa-kazik-maliyeti",
+      "cfa-kazik-ve-fore-kazik-farki",
+      "cfa-kazik-nedir",
+      "kesisen-cfa-kazik-iksa-duvari"
+    ]
   }
 ];
 
@@ -483,7 +571,7 @@ const SERVICE_TO_TOOL: Record<string, string> = {
   "jet-grout": "jet-grout-maliyet-hesaplama",
   "bina-alti-jet-grout": "jet-grout-maliyet-hesaplama",
   "fore-kazik": "fore-kazik-maliyet-hesaplama",
-  "cfa-kazik": "fore-kazik-maliyet-hesaplama",
+  "cfa-kazik": "cfa-kazik-maliyet-hesaplama",
   dsm: "dsm-maliyet-hesaplama",
   "deep-soil-mixing": "dsm-maliyet-hesaplama",
   ankraj: "ankraj-maliyet-hesaplama",
@@ -492,12 +580,19 @@ const SERVICE_TO_TOOL: Record<string, string> = {
   pamplas: "palplans-maliyet-hesaplama",
   "zemin-iyilestirme": "jet-grout-maliyet-hesaplama",
   "zemin-guclendirme": "jet-grout-maliyet-hesaplama",
-  "tas-kolon": "dsm-maliyet-hesaplama"
+  "tas-kolon": "dsm-maliyet-hesaplama",
+  "mini-kazik": "mini-kazik-maliyet-hesaplama",
+  "diafram-duvar": "ankraj-maliyet-hesaplama",
+  "zemin-civisi": "ankraj-maliyet-hesaplama",
+  "puskurtme-beton": "ankraj-maliyet-hesaplama",
+  "kazik-yukleme-testleri": "fore-kazik-maliyet-hesaplama",
+  "zemin-etudu": "jet-grout-maliyet-hesaplama",
+  "geoteknik-danismanlik": "jet-grout-maliyet-hesaplama"
 };
 
 export function getToolForService(serviceSlug: string): CalculatorTool | undefined {
   const toolSlug = SERVICE_TO_TOOL[serviceSlug];
-  return toolSlug ? getCalculatorTool(toolSlug) : undefined;
+  return toolSlug ? getCalculatorTool(toolSlug) : getCalculatorTool("jet-grout-maliyet-hesaplama");
 }
 
 /**
@@ -513,19 +608,51 @@ const ARTICLE_TO_TOOL: Record<string, string> = {
   "jet-grout-makineleri": "jet-grout-maliyet-hesaplama",
   "jet-grout-uygulama-asamalari": "jet-grout-maliyet-hesaplama",
   "jet-grout-ve-fore-kazik-farki": "jet-grout-maliyet-hesaplama",
+  "jet-grout-ve-dsm-farki": "dsm-maliyet-hesaplama",
   "fore-kazik-maliyeti": "fore-kazik-maliyet-hesaplama",
   "fore-kazik-nedir": "fore-kazik-maliyet-hesaplama",
   "turkiye-fore-kazik-rehberi-tbdy-2018-standartlari-ve-derin-temel-uygulamalari": "fore-kazik-maliyet-hesaplama",
   "dsm-nedir": "dsm-maliyet-hesaplama",
+  "dsm-zemin-iyilestirme-firmalari-ve-birim-fiyatlari": "dsm-maliyet-hesaplama",
   "dsm-derin-karistirma-hesap-esaslari": "dsm-maliyet-hesaplama",
+  "dsm-nasil-uygulanir": "dsm-maliyet-hesaplama",
+  "dsm-uygulama-ve-kalite-kontrol": "dsm-maliyet-hesaplama",
+  "dsm-malzeme-secinimi": "dsm-maliyet-hesaplama",
+  "dsm-karistirma-enerjisi-ve-dayanim-iliskisi": "dsm-maliyet-hesaplama",
+  "yesil-geoteknik-dsm-jet-grout-surdurulebilirlik": "dsm-maliyet-hesaplama",
   "ankraj-nedir": "ankraj-maliyet-hesaplama",
   "ankraj-uygulama-asamalari": "ankraj-maliyet-hesaplama",
-  "iksa-sistemi-nasil-secilir": "ankraj-maliyet-hesaplama"
+  "iksa-sistemi-nasil-secilir": "ankraj-maliyet-hesaplama",
+  "cfa-kazik-maliyeti": "cfa-kazik-maliyet-hesaplama",
+  "cfa-kazik-ve-fore-kazik-farki": "cfa-kazik-maliyet-hesaplama",
+  "cfa-kazik-nedir": "cfa-kazik-maliyet-hesaplama",
+  "kesisen-cfa-kazik-iksa-duvari": "cfa-kazik-maliyet-hesaplama"
 };
 
-export function getToolForArticle(articleSlug: string): CalculatorTool | undefined {
-  const toolSlug = ARTICLE_TO_TOOL[articleSlug];
-  return toolSlug ? getCalculatorTool(toolSlug) : undefined;
+export function getToolForArticle(articleSlug: string): CalculatorTool {
+  const direct = ARTICLE_TO_TOOL[articleSlug];
+  if (direct) {
+    const tool = getCalculatorTool(direct);
+    if (tool) return tool;
+  }
+
+  const s = articleSlug.toLowerCase();
+  if (s.includes("cfa")) {
+    return getCalculatorTool("cfa-kazik-maliyet-hesaplama") || CALCULATOR_TOOLS[0];
+  }
+  if (s.includes("fore-kazik") || s.includes("derin-temel") || s.includes("kazik")) {
+    return getCalculatorTool("fore-kazik-maliyet-hesaplama") || CALCULATOR_TOOLS[0];
+  }
+  if (s.includes("dsm") || s.includes("karistirma") || s.includes("deep-soil")) {
+    return getCalculatorTool("dsm-maliyet-hesaplama") || CALCULATOR_TOOLS[0];
+  }
+  if (s.includes("ankraj") || s.includes("iksa") || s.includes("zemin-civisi") || s.includes("diafram") || s.includes("istinat")) {
+    return getCalculatorTool("ankraj-maliyet-hesaplama") || CALCULATOR_TOOLS[0];
+  }
+  if (s.includes("palplans") || s.includes("celik")) {
+    return getCalculatorTool("palplans-maliyet-hesaplama") || CALCULATOR_TOOLS[0];
+  }
+  return getCalculatorTool("jet-grout-maliyet-hesaplama") || CALCULATOR_TOOLS[0];
 }
 
 export function getCalculatorPaths() {

@@ -9,7 +9,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 import { getCityPageBySlug, getCityPaths, featuredCityPages } from "@/lib/cityContent";
-import { services } from "@/lib/content";
+import { allServices } from "@/lib/content";
 import { siteConfig } from "@/lib/siteConfig";
 import { publishedKnowledgeArticles } from "@/data/knowledge";
 import { parseMarkdownLinks } from "@/components/LinkParser";
@@ -60,6 +60,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const CITY_SIDEBAR_SERVICE_LABELS: Record<string, string> = {
+  "zemin-iyilestirme": "Zemin İyileştirme Firmaları & Yöntemleri",
+  "zemin-guclendirme": "Zemin Güçlendirme Firmaları & Uygulamaları",
+  "fore-kazik": "Fore Kazık Firmaları & Derin Temel",
+  "jet-grout": "Jet Grout Firmaları & Jet Beton",
+  dsm: "DSM Yapan Firmalar (Deep Soil Mixing)",
+  ankraj: "Öngermeli Ankraj Firmaları & İksa",
+  "mini-kazik": "Mini Kazık Firmaları & Temel Güçlendirme",
+  "iksa-sistemleri": "İksa Sistemleri & Derin Kazı Firmaları",
+  "tas-kolon": "Taş Kolon Firmaları & Vibroflota",
+  "diafram-duvar": "Diyafram Duvar Firmaları & Su Perdesi",
+  "zemin-civisi": "Zemin Çivisi (Soil Nailing) Firmaları",
+  "puskurtme-beton": "Püskürtme Beton (Shotcrete) Firmaları",
+  "cfa-kazik": "CFA Kazık Firmaları & Sürekli Burgu",
+  palplans: "Palplanş Firmaları & Çelik İksa Perdesi",
+  "bina-alti-jet-grout": "Bina Altı Jet Grout & Temel Güçlendirme",
+  "kazik-yukleme-testleri": "Kazık Yükleme & PIT Bütünlük Testi",
+  "zemin-etudu": "Zemin Etüdü & Geoteknik Rapor",
+  "geoteknik-danismanlik": "Geoteknik Danışmanlık & Proje Tasarımı"
+};
+
 export default async function CityPage({ params }: Props) {
   const { slug } = await params;
   const cityPage = getCityPageBySlug(slug);
@@ -68,9 +89,12 @@ export default async function CityPage({ params }: Props) {
   }
 
   const pageUrl = `${siteConfig.siteUrl}/sehirler/${cityPage.slug}/`;
-  const linkedServices = cityPage.serviceSlugs
-    .map((serviceSlug) => services.find((service) => service.slug === serviceSlug))
-    .filter((service): service is (typeof services)[number] => Boolean(service));
+  const coreContractorSlugs = ["zemin-iyilestirme", "fore-kazik", "cfa-kazik", "jet-grout", "dsm", "ankraj", "mini-kazik"];
+  const allServiceSlugs = Array.from(new Set([...coreContractorSlugs, ...cityPage.serviceSlugs]));
+  const linkedServices = allServiceSlugs
+    .map((serviceSlug) => allServices.find((service) => service.slug === serviceSlug))
+    .filter((service): service is (typeof allServices)[number] => Boolean(service));
+  const sidebarServices = linkedServices.filter((service) => service.slug !== "zemin-iyilestirme");
   const linkedArticles = cityPage.articleSlugs
     .map((articleSlug) => publishedKnowledgeArticles.find((article) => article.slug === articleSlug))
     .filter((article): article is (typeof publishedKnowledgeArticles)[number] => Boolean(article));
@@ -208,6 +232,126 @@ export default async function CityPage({ params }: Props) {
               </article>
             ))}
 
+            <article className="rounded-[2rem] border border-gold-300/25 bg-white/[0.04] p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-200">
+                {cityPage.city} Doğrudan Uygulayıcı Geoteknik Müteahhitlik
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">
+                {cityPage.city} Zemin İyileştirme, Fore Kazık, Jet Grout, DSM, Ankraj ve Mini Kazık Firmaları
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-white/75">
+                YER6 Geoteknik; <strong>{cityPage.city}</strong> sanayi bölgeleri (OSB), kentsel dönüşüm parselleri, derin kazı iksa çukurları ve altyapı projelerinde komisyoncu taşeron zinciri olmadan kendi makine parkuruyla anahtar teslim zemin taahhüdü yürütür. TBDY 2018 Bölüm 16 sıvılaşma analizleri, TS EN 1536 fore kazık, TS EN 12716 jet grout, TS EN 14679 DSM, TS EN 1537 öngermeli ankraj ve TS EN 14199 mini kazık standartlarında doğrudan saha mühendisliği ve 2026 birim fiyat teklifi sunuyoruz:
+              </p>
+              <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                <Link
+                  href="/services/zemin-iyilestirme/"
+                  className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-gold-300/40 hover:bg-white/[0.05]"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">Sıvılaşma & Oturma</p>
+                  <p className="mt-1 text-sm font-semibold text-white group-hover:text-gold-200">
+                    Zemin İyileştirme Firmaları →
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+                    {cityPage.city} ZE/ZF zeminlerde ISSMGE karar matrisi, hücre tipi ızgara ve kompozit temel ıslahı.
+                  </p>
+                </Link>
+                <Link
+                  href="/services/fore-kazik/"
+                  className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-gold-300/40 hover:bg-white/[0.05]"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">TS EN 1536 • Ø65–Ø150 cm</p>
+                  <p className="mt-1 text-sm font-semibold text-white group-hover:text-gold-200">
+                    Fore Kazık Firmaları →
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+                    {cityPage.city} derin temel ve iksa projelerinde kılıflı rotary delgi, tremi beton ve PIT/CSL testleri.
+                  </p>
+                </Link>
+                <Link
+                  href="/services/jet-grout/"
+                  className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-gold-300/40 hover:bg-white/[0.05]"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">TS EN 12716 • 400–450 Bar</p>
+                  <p className="mt-1 text-sm font-semibold text-white group-hover:text-gold-200">
+                    Jet Grout Firmaları →
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+                    {cityPage.city} alüvyon ve dolgu sahalarda Jet1/Jet2 yüksek basınçlı çimento enjeksiyonu ve UCS kontrolü.
+                  </p>
+                </Link>
+                <Link
+                  href="/services/dsm/"
+                  className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-gold-300/40 hover:bg-white/[0.05]"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">TS EN 14679 • Çift Milli</p>
+                  <p className="mt-1 text-sm font-semibold text-white group-hover:text-gold-200">
+                    DSM Yapan Firmalar →
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+                    {cityPage.city} yumuşak kil ve sıvılaşabilir sahalarda hafriyatsız derin zemin karıştırma (Deep Soil Mixing).
+                  </p>
+                </Link>
+                <Link
+                  href="/services/ankraj/"
+                  className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-gold-300/40 hover:bg-white/[0.05]"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">TS EN 1537 • 3–6 Halatlı</p>
+                  <p className="mt-1 text-sm font-semibold text-white group-hover:text-gold-200">
+                    Öngermeli Ankraj Firmaları →
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+                    {cityPage.city} derin kazı iksa perdelerinde kademeli enjeksiyon, hidrolik kriko germe ve kabul testleri.
+                  </p>
+                </Link>
+                <Link
+                  href="/services/mini-kazik/"
+                  className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-gold-300/40 hover:bg-white/[0.05]"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">TS EN 14199 • Ø150–Ø300 mm</p>
+                  <p className="mt-1 text-sm font-semibold text-white group-hover:text-gold-200">
+                    Mini Kazık Firmaları →
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+                    {cityPage.city} dar sokak, bitişik nizam iksa ve bina altı temel güçlendirme (underpinning) imalatı.
+                  </p>
+                </Link>
+                <Link
+                  href="/services/cfa-kazik/"
+                  className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-gold-300/40 hover:bg-white/[0.05]"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">TS EN 1536 • Ø40–Ø120 cm</p>
+                  <p className="mt-1 text-sm font-semibold text-white group-hover:text-gold-200">
+                    CFA Kazık Firmaları →
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+                    {cityPage.city} alüvyon ve yüksek YASS sahalarında muhafaza borusuz, bentonitsiz sürekli burgu (CFA) kazık ve kesişen iksa.
+                  </p>
+                </Link>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4 text-xs text-white/65">
+                <span className="font-semibold text-gold-200">2026 Canlı Maliyet Hesaplayıcılar:</span>
+                <Link href="/hesaplama/fore-kazik-maliyet-hesaplama/" className="underline decoration-gold-300/40 hover:text-gold-200">
+                  Fore Kazık Hesaplama
+                </Link>
+                <span>•</span>
+                <Link href="/hesaplama/cfa-kazik-maliyet-hesaplama/" className="underline decoration-gold-300/40 hover:text-gold-200">
+                  CFA Kazık Hesaplama
+                </Link>
+                <span>•</span>
+                <Link href="/hesaplama/jet-grout-maliyet-hesaplama/" className="underline decoration-gold-300/40 hover:text-gold-200">
+                  Jet Grout Hesaplama
+                </Link>
+                <span>•</span>
+                <Link href="/hesaplama/dsm-maliyet-hesaplama/" className="underline decoration-gold-300/40 hover:text-gold-200">
+                  DSM Maliyet Hesaplama
+                </Link>
+                <span>•</span>
+                <Link href="/hesaplama/ankraj-maliyet-hesaplama/" className="underline decoration-gold-300/40 hover:text-gold-200">
+                  Ankraj & İksa Hesaplama
+                </Link>
+              </div>
+            </article>
+
             {cityPage.faq && cityPage.faq.length > 0 && (
               <article className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8">
                 <h2 className="text-3xl font-semibold text-white">Sık Sorulan Sorular</h2>
@@ -228,11 +372,11 @@ export default async function CityPage({ params }: Props) {
               <h2 className="text-xs uppercase tracking-[0.3em] text-gold-200">İlgili Hizmetler & Otorite Merkezi</h2>
               <div className="mt-4 space-y-3">
                 <Link href="/services/zemin-iyilestirme/" className="block font-semibold text-gold-200 hover:text-gold-100 transition">
-                  → Zemin İyileştirme Hizmeti & Uygulamaları
+                  → Zemin İyileştirme Firmaları & Yöntemleri
                 </Link>
-                {linkedServices.map((service) => (
-                  <Link key={service.slug} href={`/services/${service.slug}/`} className="block text-white/70 hover:text-white transition">
-                    {service.title}
+                {sidebarServices.map((service) => (
+                  <Link key={service.slug} href={`/services/${service.slug}/`} className="block text-white/75 hover:text-white transition">
+                    → {CITY_SIDEBAR_SERVICE_LABELS[service.slug] ?? service.title}
                   </Link>
                 ))}
               </div>

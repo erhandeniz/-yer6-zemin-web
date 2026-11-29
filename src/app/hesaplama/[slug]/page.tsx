@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalculatorTool } from "@/components/CalculatorTool";
+import { GeotechAiEngineer } from "@/components/GeotechAiEngineer";
 import { CALCULATOR_TOOLS, getCalculatorTool, getCalculatorPaths } from "@/lib/calculators";
 import { getServiceBySlug } from "@/lib/content";
 import { publishedKnowledgeArticles } from "@/data/knowledge";
@@ -137,6 +138,10 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
         <section className="px-5 pb-14">
           <div className="mx-auto max-w-7xl">
             <CalculatorTool tool={tool} />
+
+            <div className="mt-8">
+              <GeotechAiEngineer />
+            </div>
 
             {/* Birincil Teknik Kılavuz & Saha Analiz Köprüsü (Topic Cluster) */}
             {articles.length > 0 && (

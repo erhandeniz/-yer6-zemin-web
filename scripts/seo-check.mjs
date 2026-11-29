@@ -16,7 +16,7 @@ const EXPECT = [
   {
     file: "index.html",
     url: `${SITE}/`,
-    title: "YER6 Geoteknik — Zemin İyileştirme & Güçlendirme | Jet Grout, DSM, Fore Kazık",
+    title: "Zemin İyileştirme, Fore Kazık, Jet Grout ve DSM | YER6",
     descriptionIncludes: "zemin iyileştirme, zemin güçlendirme",
     xDefault: true,
     collection: false
@@ -42,7 +42,7 @@ const EXPECT = [
   {
     file: "services/zemin-iyilestirme/index.html",
     url: `${SITE}/services/zemin-iyilestirme/`,
-    title: "Zemin İyileştirme | Yöntemler, Firma ve Maliyet 2026 | YER6",
+    title: "Zemin İyileştirme | Yöntemler, Firma, Fiyat 2026 | YER6",
     descriptionIncludes: "Zemin iyileştirme yöntemleri, maliyet etkenleri ve uygulama süreci",
     xDefault: false,
     collection: false
@@ -50,8 +50,8 @@ const EXPECT = [
   {
     file: "knowledge/zemin-iyilestirme-yontemleri/index.html",
     url: `${SITE}/knowledge/zemin-iyilestirme-yontemleri/`,
-    title: "Zemin İyileştirme Teknikleri ve Yöntemleri Nelerdir? | YER6",
-    descriptionIncludes: "Zemin iyileştirme nedir, ne zaman gerekir",
+    title: "Zemin İyileştirme Yöntemleri Nelerdir? 2026 | YER6",
+    descriptionIncludes: "Zemin iyileştirme yöntemleri nelerdir",
     xDefault: false,
     collection: false
   }

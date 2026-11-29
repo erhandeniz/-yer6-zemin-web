@@ -30,7 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function buildMetadata(article: KnowledgeArticle): Metadata {
-  const canonical = `${siteConfig.siteUrl}/knowledge/${article.slug}/`;
+  const canonical =
+    article.slug === "yer-alti-zemin-iyilestirme"
+      ? `${siteConfig.siteUrl}/knowledge/zemin-iyilestirme-yontemleri/`
+      : `${siteConfig.siteUrl}/knowledge/${article.slug}/`;
   return {
     title: {
       absolute: article.seoTitle
@@ -66,16 +69,50 @@ export default async function KnowledgeArticlePage({ params }: Props) {
     notFound();
   }
 
-  const canonical = `${siteConfig.siteUrl}/knowledge/${article.slug}/`;
-  const articleSchema = generateArticleSchema({
-    headline: article.title,
-    description: article.description,
-    datePublished: article.publishedAt,
-    dateModified: article.updatedAt,
-    articleSection: article.category,
-    keywords: article.keywords,
-    url: canonical
-  });
+  const canonical =
+    article.slug === "yer-alti-zemin-iyilestirme"
+      ? `${siteConfig.siteUrl}/knowledge/zemin-iyilestirme-yontemleri/`
+      : `${siteConfig.siteUrl}/knowledge/${article.slug}/`;
+  const articleSchema = {
+    ...generateArticleSchema({
+      headline: article.title,
+      description: article.description,
+      datePublished: article.publishedAt,
+      dateModified: article.updatedAt,
+      articleSection: article.category,
+      keywords: article.keywords,
+      url: canonical
+    }),
+    ...(article.slug === "zemin-iyilestirme-yontemleri"
+      ? {
+          about: {
+            "@type": "Thing",
+            name: "Zemin İyileştirme",
+            alternateName: ["Zemin İyileştirme Yöntemleri", "Ground Improvement"],
+            sameAs: [
+              "https://tr.wikipedia.org/wiki/Zemin_iyile%C5%9Ftirme",
+              "https://en.wikipedia.org/wiki/Ground_improvement"
+            ]
+          },
+          mentions: [
+            { "@type": "Thing", name: "Jet Grout", url: `${siteConfig.siteUrl}/services/jet-grout/` },
+            {
+              "@type": "Thing",
+              name: "Deep Soil Mixing (DSM)",
+              sameAs: "https://en.wikipedia.org/wiki/Deep_soil_mixing",
+              url: `${siteConfig.siteUrl}/services/dsm/`
+            },
+            { "@type": "Thing", name: "Taş Kolon", url: `${siteConfig.siteUrl}/services/tas-kolon/` },
+            { "@type": "Thing", name: "Fore Kazık", url: `${siteConfig.siteUrl}/services/fore-kazik/` },
+            {
+              "@type": "Thing",
+              name: "Zemin Sıvılaşması",
+              sameAs: "https://tr.wikipedia.org/wiki/Zemin_s%C4%B1v%C4%B1la%C5%9Fmas%C4%B1"
+            }
+          ]
+        }
+      : {})
+  };
 
   const faqSchema = generateFAQSchema(article.faq);
 

@@ -33,9 +33,9 @@ export const cityPages: CityPage[] = [
   {
     slug: "bursa-zemin-guclendirme",
     city: "Bursa",
-    title: "Bursa Zemin Güçlendirme ve Zemin İyileştirme",
+    title: "Bursa Zemin Güçlendirme, Fore Kazık ve Jet Grout Firmaları | YER6",
     description:
-      "Bursa'da endüstriyel tesis, lojistik alan ve konut projeleri için jet grout, DSM zemin iyileştirme, fore kazık ve enjeksiyon çözümleri.",
+      "Bursa'da fore kazık firmaları, jet grout ve DSM zemin iyileştirme yapan firmalar arasında YER6; endüstriyel tesis ve konutlarda anahtar teslim geoteknik müteahhitlik sunar.",
     heroLead:
       "Bursa'da zemin güçlendirme kararları; ova alüvyonları, sanayi parsellerindeki dolgu tabakaları ve yüksek işletme yükleri birlikte değerlendirilerek verilmelidir.",
     soilContext:
@@ -45,14 +45,14 @@ export const cityPages: CityPage[] = [
     qualityFocus:
       "Bursa sahalarında karot, kolon sürekliliği, bağlayıcı dozajı ve üretim kayıtları yatırımın işletme yüklerine uygun performans vermesi için izlenir.",
     serviceSlugs: ["dsm", "jet-grout", "fore-kazik", "zemin-iyilestirme"],
-    articleSlugs: ["dsm-nasil-uygulanir", "jet-grout-nedir", "zemin-iyilestirme-yontemleri", "yer-alti-zemin-iyilestirme"]
+    articleSlugs: ["dsm-nasil-uygulanir", "jet-grout-nedir", "zemin-iyilestirme-yontemleri", "sivilasma-riskine-karsi-zemin-guclendirme"]
   },
   {
     slug: "izmir-zemin-guclendirme",
     city: "İzmir",
-    title: "İzmir Zemin Güçlendirme, Jet Grout ve Enjeksiyon",
+    title: "İzmir Zemin Güçlendirme, Jet Grout ve Fore Kazık Firmaları | YER6",
     description:
-      "İzmir'de kıyı, liman ve kentsel dönüşüm projeleri için zemin iyileştirme, jet grout, enjeksiyon ve fore kazık mühendisliği.",
+      "İzmir'de jet grout firmaları ve fore kazık yapan firmalar arasında YER6; kıyı dolgusu ve sıvılaşma riskine karşı özmal makine filosuyla anahtar teslim müteahhitlik sunar.",
     heroLead:
       "İzmir'de zemin iyileştirme projeleri çoğu zaman kıyı etkisi, yeraltı suyu, sıvılaşma riski ve dar şehir içi şantiye koşullarıyla birlikte ele alınır.",
     soilContext:
@@ -62,14 +62,14 @@ export const cityPages: CityPage[] = [
     qualityFocus:
       "İzmir sahalarında basins kayıtları, kolon çapı doğrulaması ve yeraltı suyu davranışı kalite kabul sürecinin ana parçalarıdır.",
     serviceSlugs: ["jet-grout", "dsm", "fore-kazik", "zemin-iyilestirme"],
-    articleSlugs: ["jet-grout-hangi-zeminlerde-uygulanir", "jet-grout-kalite-kontrol", "dsm-nasil-uygulanir", "yer-alti-zemin-iyilestirme"]
+    articleSlugs: ["jet-grout-hangi-zeminlerde-uygulanir", "jet-grout-kalite-kontrol", "dsm-nasil-uygulanir", "sivilasma-riskine-karsi-zemin-guclendirme"]
   },
   {
     slug: "istanbul-zemin-guclendirme",
     city: "İstanbul",
-    title: "İstanbul Zemin Güçlendirme, Fore Kazık ve Jet Grout Uygulamaları",
+    title: "İstanbul Zemin Güçlendirme, Fore Kazık ve Jet Grout Firmaları | YER6",
     description:
-      "İstanbul'da fore kazık, jet grout, bina altı jet grout, DSM, CFA kazık, mini kazık, ankraj ve iksa sistemleri projeleri için YER6 geoteknik mühendislik çözümleri.",
+      "İstanbul'da fore kazık firmaları, jet grout ve zemin iyileştirme yapan firmalar arasında YER6; kentsel dönüşüm, iksa ve derin temelde rotary delgi filosuyla anahtar teslim çalışır.",
     heroLead:
       "İstanbul'da zemin güçlendirme; komşu yapı etkisi, yoğun kentsel dönüşüm, deprem riski ve altyapı hatları nedeniyle yüksek disiplin gerektirir.",
     soilContext:
@@ -84,9 +84,9 @@ export const cityPages: CityPage[] = [
   {
     slug: "ankara-zemin-guclendirme",
     city: "Ankara",
-    title: "Ankara Zemin Güçlendirme, Fore Kazık ve Jet Grout Uygulamaları",
+    title: "Ankara Zemin Güçlendirme, Fore Kazık ve Jet Grout Firmaları | YER6",
     description:
-      "Ankara'da fore kazık, jet grout, DSM zemin iyileştirme, CFA kazık, ankraj ve iksa sistemleri için YER6 İvedik OSB merkezli geoteknik mühendislik çözümleri.",
+      "Ankara'da fore kazık firmaları ve jet grout yapan firmalar arasında YER6; İvedik OSB merkezli ağır makine filosuyla anahtar teslim fore kazık, jet grout ve iksa taahhüdü sunar.",
     heroLead:
       "Ankara'da zemin güçlendirme; killi zemin yapısı, derin kazı iksa sistemleri, kamu projeleri ve kot farkı yüksek parsellerde ölçülebilir kabul kriterlerine dayalı imalat disiplini gerektirir.",
     soilContext:
@@ -96,7 +96,7 @@ export const cityPages: CityPage[] = [
     qualityFocus:
       "Ankara sahalarında kazı kademeleri, ankraj kabul testleri, karot UCS testleri ve dijital data logger takibi kesintisiz yapılır.",
     serviceSlugs: ["fore-kazik", "jet-grout", "dsm", "cfa-kazik", "ankraj", "iksa-sistemleri", "mini-kazik", "zemin-iyilestirme"],
-    articleSlugs: ["fore-kazik-avantajlari", "zemin-iyilestirme-planlama", "saha-denetimi-numune-testleri", "yer-alti-zemin-iyilestirme"]
+    articleSlugs: ["fore-kazik-avantajlari", "zemin-iyilestirme-planlama", "saha-denetimi-numune-testleri", "sivilasma-riskine-karsi-zemin-guclendirme"]
   },
   {
     slug: "hatay-zemin-guclendirme",
@@ -985,9 +985,9 @@ export const cityPages: CityPage[] = [
   {
     slug: "kocaeli-zemin-guclendirme",
     city: "Kocaeli",
-    title: "Kocaeli Endüstriyel Zemin Güçlendirme ve Jet Grout",
+    title: "Kocaeli Zemin Güçlendirme, Fore Kazık ve Jet Grout Firmaları | YER6",
     description:
-      "Kocaeli'de ağır sanayi tesisleri, liman yapıları ve sıvılaşma riskli dolgu sahaları için jet grout, DSM zemin iyileştirme, fore kazık ve iksa sistemleri.",
+      "Kocaeli ve Gebze sanayisinde fore kazık firmaları ve jet grout yapan firmalar arasında YER6; fabrika ve depo temellerinde yüksek taşıma gücü ve iksa çözümleri sunar.",
     heroLead:
       "Kocaeli'de zemin güçlendirme projeleri; Körfez kıyısındaki suya doygun alüvyonlar, ağır endüstriyel fırın/depo yükleri ve Kuzey Anadolu Fayı sismik riskleri dikkate alınarak projelendirilir.",
     soilContext:
@@ -4476,7 +4476,33 @@ export function getCityPageBySlug(slug: string) {
     return undefined;
   }
   const enrichment = cityEnrichment[slug];
-  return enrichment ? { ...page, ...enrichment } : page;
+  const merged = enrichment ? { ...page, ...enrichment } : page;
+  const fullCityTitle = `${merged.city} Zemin İyileştirme, Fore Kazık, Jet Grout ve DSM Firmaları | YER6`;
+  const fullCityDescription = `${merged.city} fore kazık, jet grout ve DSM (Deep Soil Mixing) zemin iyileştirme yapan firmalar arasında YER6; OSB sanayi ve konutlarda anahtar teslim taahhüt sunar.`;
+  const normalizedServiceSlugs = Array.from(
+    new Set([
+      "zemin-iyilestirme",
+      "fore-kazik",
+      "jet-grout",
+      "dsm",
+      "ankraj",
+      "mini-kazik",
+      ...merged.serviceSlugs
+    ])
+  );
+  const normalizedArticleSlugs = Array.from(
+    new Set([
+      "zemin-iyilestirme-yontemleri",
+      ...merged.articleSlugs.filter((a) => a !== "yer-alti-zemin-iyilestirme")
+    ])
+  );
+  return {
+    ...merged,
+    title: fullCityTitle,
+    description: fullCityDescription,
+    serviceSlugs: normalizedServiceSlugs,
+    articleSlugs: normalizedArticleSlugs
+  };
 }
 
 export function getCityPaths() {

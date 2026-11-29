@@ -54,12 +54,13 @@ function locative(name: string): string {
 function buildDistrict(s: DistrictSeed): CityPage {
   const primary = methodLabel(s.methods[0]);
   const secondary = s.methods[1] ? methodLabel(s.methods[1]) : null;
+  const methods = Array.from(new Set([...s.methods, "dsm", "fore-kazik", "jet-grout", "zemin-iyilestirme"]));
   return {
     slug: s.slug,
     city: `${s.district} (${s.province})`,
-    title: `${s.district} Zemin Güçlendirme ve Zemin İyileştirme | ${s.province}`,
+    title: `${s.district} Zemin İyileştirme, Fore Kazık, Jet Grout ve DSM Firmaları | ${s.province}`,
     description:
-      `${s.district}, ${s.province}: ${s.fault} etkisindeki sahalarda jet grout, DSM zemin iyileştirme, fore kazık ve enjeksiyon ile ${s.risk} ` +
+      `${s.district}, ${s.province}: ${s.fault} etkisindeki sahalarda fore kazık, jet grout ve DSM (Deep Soil Mixing) zemin iyileştirme ile ${s.risk} ` +
       `karşısında taşıma gücü ve deprem güvenliği. YER6 saha uygulaması.`.slice(0, 300),
     heroLead:
       `${locative(s.district)} zemin güçlendirme ve iyileştirme kararı; ${s.fault} kaynaklı sismik etkiler, ${s.soil} yapısı ile ${s.risk} ` +
@@ -68,12 +69,12 @@ function buildDistrict(s: DistrictSeed): CityPage {
       `${s.district} ve çevresinde ${s.soil} koşulları öne çıkar. ${cap(s.risk)}; ` +
       `zemin iyileştirme yöntemleri ve saha/laboratuvar parametreleriyle birlikte oturma ve taşıma gücü açısından değerlendirilir.`,
     recommendedApproach:
-      `Bu koşullarda ${primary}${secondary ? `, tamamlayıcı olarak ${secondary}` : ""} kurgulanır; ` +
+      `Bu koşullarda ${primary}${secondary ? `, tamamlayıcı olarak ${secondary}` : ""} ve çift milli DSM derin zemin karıştırma kurgulanır; ` +
       `çözüm zemin profiline, yeraltı suyuna ve yapı yüklerine göre projelendirilir.`,
     qualityFocus:
       `${s.district} sahalarında karot/UCS, kolon sürekliliği, bağlayıcı dozajı ve üretim kayıtları; ` +
       `deprem güvenliği ve işletme yüklerine uygun performans için izlenir.`,
-    serviceSlugs: s.methods,
+    serviceSlugs: methods,
     articleSlugs: s.articles
   };
 }
@@ -83,9 +84,9 @@ function cap(text: string) {
 }
 
 const A = {
-  liq: ["yer-alti-zemin-iyilestirme", "zemin-iyilestirme-yontemleri", "jet-grout-hangi-zeminlerde-uygulanir"],
-  jet: ["jet-grout-nedir", "jet-grout-hangi-zeminlerde-uygulanir", "yer-alti-zemin-iyilestirme"],
-  dsm: ["dsm-nasil-uygulanir", "zemin-iyilestirme-yontemleri", "yer-alti-zemin-iyilestirme"]
+  liq: ["zemin-iyilestirme-yontemleri", "sivilasma-riskine-karsi-zemin-guclendirme", "jet-grout-hangi-zeminlerde-uygulanir"],
+  jet: ["zemin-iyilestirme-yontemleri", "jet-grout-nedir", "jet-grout-hangi-zeminlerde-uygulanir"],
+  dsm: ["zemin-iyilestirme-yontemleri", "dsm-nasil-uygulanir", "dsm-nedir"]
 };
 
 const districtSeeds: DistrictSeed[] = [

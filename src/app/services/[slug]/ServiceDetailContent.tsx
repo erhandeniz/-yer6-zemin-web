@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Calculator, CheckCircle2, ChevronDown, ChevronUp, Phone } from "lucide-react";
+import { Calculator, CheckCircle2, ChevronDown, ChevronUp, MessageCircle, Phone } from "lucide-react";
+import { trackLeadEvent } from "@/lib/analytics";
 import { getToolForService, getCalculatorTool } from "@/lib/calculators";
 import { CalculatorTool } from "@/components/CalculatorTool";
 import { useState } from "react";
@@ -15,6 +16,8 @@ import { siteConfig } from "@/lib/siteConfig";
 import { parseMarkdownLinks } from "@/components/LinkParser";
 import { YouTubeVideoPlayer } from "@/components/YouTubeVideoPlayer";
 import { ZeminIyilestirmeAuthoritySections } from "@/components/ZeminIyilestirmeAuthoritySections";
+import { ContractorAuthoritySections } from "@/components/ContractorAuthoritySections";
+import { GeotechAiEngineer } from "@/components/GeotechAiEngineer";
 
 const serviceArticleMap: Record<string, string[]> = {
   "jet-grout": ["zemin-iyilestirme-yontemleri", "jet-grout-nedir", "jet-grout-hangi-zeminlerde-uygulanir", "jet-grout-kalite-kontrol"],
@@ -23,7 +26,7 @@ const serviceArticleMap: Record<string, string[]> = {
   "mini-kazik": ["mini-kazik-nedir", "mini-kazik-tercih-nedenleri", "mini-kazik-mi-fore-kazik-mi", "saha-denetimi-numune-testleri"],
   ankraj: ["ankraj-nedir", "ongermeli-ankraj-firmalari-ve-uygulama-rehberi", "ankraj-uygulama-asamalari", "zemin-iyilestirme-risk-yonetimi"],
   "iksa-sistemleri": ["zemin-iyilestirme-risk-yonetimi", "saha-denetimi-numune-testleri", "zemin-kalite-kontrol-standartlari"],
-  "zemin-iyilestirme": ["zemin-iyilestirme-yontemleri", "yer-alti-zemin-iyilestirme", "zemin-iyilestirme-planlama", "zemin-iyilestirme-risk-yonetimi"],
+  "zemin-iyilestirme": ["zemin-iyilestirme-yontemleri", "sivilasma-riskine-karsi-zemin-guclendirme", "zemin-iyilestirme-planlama", "zemin-iyilestirme-risk-yonetimi"],
   "zemin-guclendirme": ["temel-alti-zemin-guclendirme", "zemin-iyilestirme-yontemleri", "sivilasma-riskine-karsi-zemin-guclendirme", "zemin-kalite-kontrol-standartlari"],
   "geoteknik-danismanlik": ["zemin-iyilestirme-planlama", "zemin-kalite-kontrol-standartlari", "saha-denetimi-numune-testleri"],
   "zemin-civisi": ["kazi-destek-sistemleri-nedir", "zemin-iyilestirme-risk-yonetimi", "saha-denetimi-numune-testleri"],
@@ -33,19 +36,22 @@ const serviceArticleMap: Record<string, string[]> = {
   "tas-kolon": ["zemin-iyilestirme-yontemleri", "sivilasma-riskine-karsi-zemin-guclendirme", "zemin-iyilestirme-planlama"],
   "diafram-duvar": ["kazi-destek-sistemleri-nedir", "zemin-iyilestirme-risk-yonetimi", "fore-kazik-nedir"],
   "bina-alti-jet-grout": ["temel-alti-zemin-guclendirme", "binalari-yikmadan-zemin-guclendirme", "jet-grout-nedir"],
-  "cfa-kazik": ["fore-kazik-nedir", "fore-kazik-sureklilik-ve-yukleme-testleri", "zemin-iyilestirme-risk-yonetimi"],
+  "cfa-kazik": ["cfa-kazik-nedir", "cfa-kazik-maliyeti", "cfa-kazik-ve-fore-kazik-farki", "kesisen-cfa-kazik-iksa-duvari"],
   "deep-soil-mixing": ["zemin-iyilestirme-yontemleri", "dsm-nasil-uygulanir", "dsm-malzeme-secinimi", "jet-grout-ve-dsm-farki"]
 };
 
 const serviceHubLinks: Partial<Record<string, { href: string; label: string }[]>> = {
   "zemin-iyilestirme": [
+    { href: "/knowledge/zemin-iyilestirme-yontemleri/", label: "2026 Zemin İyileştirme Yöntemleri, Karar Ağacı ve Sıvılaşma Rehberi (Resmi Standart)" },
     { href: "/knowledge/deprem/", label: "Deprem, sıvılaşma ve zemin güvenliği bilgi merkezi" }
   ],
   "deep-soil-mixing": [
     { href: "/services/dsm/", label: "Ana DSM zemin iyileştirme hizmet sayfası" }
   ],
   "cfa-kazik": [
-    { href: "/services/zemin-guclendirme/", label: "Zemin güçlendirme yöntemleri ana hizmet sayfası" }
+    { href: "/hesaplama/cfa-kazik-maliyet-hesaplama/", label: "Canlı 2026 CFA Kazık Metraj, Maliyet ve Fore Kazık Kıyaslama Aracı" },
+    { href: "/knowledge/cfa-kazik-maliyeti/", label: "2026 CFA Kazık Metre Fiyatları ve İşçilik/Malzeme Analizi" },
+    { href: "/services/fore-kazik/", label: "Sert kaya ve >32 m derinlikler için Fore Kazık Uygulaması" }
   ]
 };
 
@@ -53,6 +59,10 @@ const serviceGuideMap: Partial<Record<string, { href: string; label: string }>> 
   "fore-kazik": {
     href: "/knowledge/fore-kazik-nedir/",
     label: "Ayrıntılı Teknik Rehber: Fore kazık nedir, nasıl yapılır ve çap standartları nelerdir?"
+  },
+  "cfa-kazik": {
+    href: "/knowledge/cfa-kazik-nedir/",
+    label: "Ayrıntılı Teknik Rehber: CFA kazık nedir, nasıl yapılır, TS EN 1536 ve Data Logger kriterleri"
   },
   dsm: {
     href: "/knowledge/dsm-nedir/",
@@ -80,7 +90,7 @@ const serviceGuideMap: Partial<Record<string, { href: string; label: string }>> 
   },
   "zemin-iyilestirme": {
     href: "/knowledge/zemin-iyilestirme-yontemleri/",
-    label: "Ayrıntılı Teknik Rehber: Zemin iyileştirme nedir, yöntemler ve TBDY 2018 seçim kriterleri nelerdir?"
+    label: "Ayrıntılı Karar Rehberi: Zemin iyileştirme yöntemleri nelerdir, nasıl seçilir ve 2026 maliyetleri nelerdir?"
   },
   "zemin-guclendirme": {
     href: "/knowledge/temel-alti-zemin-guclendirme/",
@@ -108,11 +118,11 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 }
 
 const serviceHeroH1s: Record<string, string> = {
-  "jet-grout": "Jet Grout Zemin İyileştirme ve Güçlendirme",
-  dsm: "DSM Zemin İyileştirme (Deep Soil Mixing)",
-  "fore-kazik": "Fore Kazık Zemin İyileştirme ve Derin Temel Sistemleri",
-  "mini-kazik": "Mini Kazık ve Temel Güçlendirme Çözümleri",
-  ankraj: "Öngermeli Ankraj ve İksa Destek Sistemleri",
+  "jet-grout": "Jet Grout Zemin İyileştirme ve Yüksek Basınçlı Enjeksiyon",
+  dsm: "DSM Zemin İyileştirme ve Derin Zemin Karıştırma (Deep Soil Mixing)",
+  "fore-kazik": "Fore Kazık Zemin İyileştirme, Derin Temel ve İksa Sistemleri",
+  "mini-kazik": "Mini Kazık Uygulaması ve Bina Altı Temel Güçlendirme",
+  ankraj: "Öngermeli Zemin Ankrajı ve Derin Kazı İksa Uygulaması",
   "iksa-sistemleri": "Derin Kazı İksa Sistemleri ve Çözümleri",
   "zemin-iyilestirme": "Zemin İyileştirme Firmaları, Yöntemleri ve Uygulamaları",
   "zemin-guclendirme": "Zemin Güçlendirme ve Taşıma Kapasitesi Çözümleri",
@@ -124,15 +134,37 @@ const serviceHeroH1s: Record<string, string> = {
   "tas-kolon": "Taş Kolon (Stone Column) Zemin İyileştirme",
   "diafram-duvar": "Diyafram Duvar ve Derin Kazı İksa Perdesi",
   "bina-alti-jet-grout": "Bina Altı Jet Grout ile Temel Güçlendirme",
-  "cfa-kazik": "CFA Kazık (Sürekli Burgulu Kazık) Sistemleri",
+  "cfa-kazik": "CFA Kazık Yapan Firmalar ve Sürekli Burgu Uygulaması",
   "deep-soil-mixing": "Deep Soil Mixing (DSM) Zemin Karıştırma",
   palplans: "Palplanş ve Çelik İksa Perdesi Sistemleri"
+};
+
+const SIDEBAR_SERVICE_LABELS: Record<string, string> = {
+  "zemin-iyilestirme": "Zemin İyileştirme ve Yöntemleri",
+  "fore-kazik": "Fore Kazık Firmaları ve Derin Temel",
+  "jet-grout": "Jet Grout Firmaları ve Enjeksiyon",
+  dsm: "DSM Yapan Firmalar (Deep Soil Mixing)",
+  ankraj: "Öngermeli Ankraj Firmaları ve İksa",
+  "mini-kazik": "Mini Kazık Firmaları ve Güçlendirme",
+  "iksa-sistemleri": "Derin Kazı İksa Sistemleri",
+  "zemin-guclendirme": "Zemin Güçlendirme Uygulamaları",
+  "tas-kolon": "Taş Kolon Zemin İyileştirme",
+  "diafram-duvar": "Diyafram Duvar ve İksa Perdesi",
+  "bina-alti-jet-grout": "Bina Altı Jet Grout Güçlendirme",
+  "cfa-kazik": "CFA Kazık (Sürekli Burgulu Kazık)",
+  palplans: "Çelik Palplanş İksa Perdesi",
+  "zemin-civisi": "Zemin Çivisi ve Şev Stabilitesi",
+  "puskurtme-beton": "Püskürtme Beton (Shotcrete)",
+  "kazik-yukleme-testleri": "Kazık Yükleme ve PIT Testleri",
+  "zemin-etudu": "Zemin Etüdü ve Geoteknik Rapor",
+  "geoteknik-danismanlik": "Geoteknik Proje ve Danışmanlık"
 };
 
 const METHOD_TABS = [
   { slug: "jet-grout-maliyet-hesaplama", name: "Jet Grout", tag: "Enjeksiyon", icon: "⚡" },
   { slug: "fore-kazik-maliyet-hesaplama", name: "Fore Kazık", tag: "Derin Temel", icon: "🏗️" },
-  { slug: "dsm-maliyet-hesaplama", name: "DSM", tag: "Karıştırma", icon: "🌀" },
+  { slug: "cfa-kazik-maliyet-hesaplama", name: "CFA Kazık", tag: "Sürekli Burgu", icon: "🌀" },
+  { slug: "dsm-maliyet-hesaplama", name: "DSM", tag: "Karıştırma", icon: "⚙️" },
   { slug: "ankraj-maliyet-hesaplama", name: "Öngermeli Ankraj", tag: "İksa & Kazı", icon: "🔩" },
   { slug: "palplans-maliyet-hesaplama", name: "Palplanş", tag: "Çelik İksa", icon: "🧱" }
 ];
@@ -149,6 +181,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
 
   // Bu hizmete karşılık gelen hesaplama aracı (yoksa kart gösterilmez).
   const calculatorTool = initialTool ? (getCalculatorTool(activeToolSlug) || initialTool) : undefined;
+  const deferToolsForSeo = service.slug === "zemin-iyilestirme";
   const relatedArticles = (serviceArticleMap[service.slug] ?? [])
     .map((articleSlug) => publishedKnowledgeArticles.find((article) => article.slug === articleSlug))
     .filter((article): article is (typeof publishedKnowledgeArticles)[number] => Boolean(article));
@@ -158,6 +191,76 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
     if (!("relatedServiceSlugs" in project)) return false;
     return (project.relatedServiceSlugs as string[]).includes(service.slug);
   });
+
+  const calculatorCard = calculatorTool ? (
+    <div
+      id="maliyet-hesaplayici"
+      className="scroll-mt-28 rounded-[2rem] border border-gold-300/30 bg-gold-300/[0.04] p-6 sm:p-8"
+    >
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-300">
+            İnteraktif Saha Aracı
+          </span>
+          <h2 className="mt-1 text-2xl font-bold text-white">
+            {deferToolsForSeo
+              ? "2026 Zemin İyileştirme Metraj ve Ön Maliyet Hesaplayıcı"
+              : "2026 Metraj ve Ön Maliyet Hesaplayıcı"}
+          </h2>
+          <p className="mt-1 text-sm text-white/70">
+            Projenizde hangi yöntemi hesaplamak istiyorsanız butondan seçin; çap, boy ve adet verilerini girerek anlık maliyeti hesaplayın.
+          </p>
+        </div>
+        <Link
+          href={`/hesaplama/${calculatorTool.slug}/`}
+          className="inline-flex items-center gap-2 rounded-xl border border-gold-300/40 bg-gold-300/10 px-4 py-2 text-xs font-semibold text-gold-200 transition hover:bg-gold-300/20"
+        >
+          Tam Ekran Sayfası →
+        </Link>
+      </div>
+
+      {/* Narin Metot Seçim Butonları */}
+      <div className="mb-6 flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-xs font-medium text-white/50">Hesaplama Metodu:</span>
+        {METHOD_TABS.map((tab) => {
+          const isActive = calculatorTool.slug === tab.slug;
+          return (
+            <button
+              key={tab.slug}
+              type="button"
+              onClick={() => setActiveToolSlug(tab.slug)}
+              className={`group relative flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                isActive
+                  ? "border border-gold-300 bg-gold-400/20 text-gold-100 shadow-[0_0_15px_rgba(226,181,76,0.3)] ring-1 ring-gold-300/40"
+                  : "border border-white/10 bg-white/[0.03] text-white/70 hover:border-gold-300/30 hover:bg-white/[0.06] hover:text-white"
+              }`}
+            >
+              <span>{tab.icon}</span>
+              <span>{tab.name}</span>
+              <span
+                className={`rounded px-1.5 py-0.5 text-[10px] font-normal ${
+                  isActive
+                    ? "bg-gold-300/30 text-gold-200"
+                    : "bg-white/5 text-white/40 group-hover:text-white/60"
+                }`}
+              >
+                {tab.tag}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <CalculatorTool
+        key={calculatorTool.slug}
+        tool={calculatorTool}
+        headingTag={deferToolsForSeo ? "h3" : "h2"}
+      />
+      <div className="mt-8">
+        <GeotechAiEngineer />
+      </div>
+    </div>
+  ) : null;
 
   return (
     <main>
@@ -170,63 +273,9 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
       />
 
       {/* ── Canlı Hesaplama Aracı (Doğrudan Başta - Ön Metraj ve Maliyet) ── */}
-      {calculatorTool && (
+      {calculatorCard && !deferToolsForSeo && (
         <section className="px-5 pt-8 pb-4">
-          <div className="mx-auto max-w-7xl rounded-[2rem] border border-gold-300/30 bg-gold-300/[0.04] p-6 sm:p-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-300">
-                  İnteraktif Saha Aracı
-                </span>
-                <h2 className="mt-1 text-2xl font-bold text-white">
-                  2026 Metraj ve Ön Maliyet Hesaplayıcı
-                </h2>
-                <p className="mt-1 text-sm text-white/70">
-                  Projenizde hangi yöntemi hesaplamak istiyorsanız butondan seçin; çap, boy ve adet verilerini girerek anlık maliyeti hesaplayın.
-                </p>
-              </div>
-              <Link
-                href={`/hesaplama/${calculatorTool.slug}/`}
-                className="inline-flex items-center gap-2 rounded-xl border border-gold-300/40 bg-gold-300/10 px-4 py-2 text-xs font-semibold text-gold-200 transition hover:bg-gold-300/20"
-              >
-                Tam Ekran Sayfası →
-              </Link>
-            </div>
-
-            {/* Narin Metot Seçim Butonları */}
-            <div className="mb-6 flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-medium text-white/50">Hesaplama Metodu:</span>
-              {METHOD_TABS.map((tab) => {
-                const isActive = calculatorTool.slug === tab.slug;
-                return (
-                  <button
-                    key={tab.slug}
-                    type="button"
-                    onClick={() => setActiveToolSlug(tab.slug)}
-                    className={`group relative flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? "border border-gold-300 bg-gold-400/20 text-gold-100 shadow-[0_0_15px_rgba(226,181,76,0.3)] ring-1 ring-gold-300/40"
-                        : "border border-white/10 bg-white/[0.03] text-white/70 hover:border-gold-300/30 hover:bg-white/[0.06] hover:text-white"
-                    }`}
-                  >
-                    <span>{tab.icon}</span>
-                    <span>{tab.name}</span>
-                    <span
-                      className={`rounded px-1.5 py-0.5 text-[10px] font-normal ${
-                        isActive
-                          ? "bg-gold-300/30 text-gold-200"
-                          : "bg-white/5 text-white/40 group-hover:text-white/60"
-                      }`}
-                    >
-                      {tab.tag}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <CalculatorTool key={calculatorTool.slug} tool={calculatorTool} />
-          </div>
+          <div className="mx-auto max-w-7xl">{calculatorCard}</div>
         </section>
       )}
 
@@ -248,8 +297,38 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                 <p className="mt-4 text-base leading-7 text-white/65">
                   {parseMarkdownLinks(locale === "tr" && service.detail ? service.detail : t(`${service.key}_detail`))}
                 </p>
+                {service.slug === "zemin-iyilestirme" && (
+                  <div className="mt-6 rounded-2xl border border-gold-300/20 bg-white/[0.03] p-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
+                      YER6 Geoteknik Doğrudan Uygulayıcı Müteahhitlik Birimleri
+                    </p>
+                    <p className="mt-2 text-xs leading-6 text-white/70">
+                      Türkiye genelinde <strong>zemin iyileştirme firmaları</strong> arasında kendi özmal Bauer, Soilmec, Casagrande ve XCMG makine parkuruyla aracısız taahhüt veren YER6 Geoteknik; projenizin zemin sınıfına (ZD, ZE, ZF) göre aşağıdaki 6 ana disiplini tek merkezden projelendirir ve sahada uygular:
+                    </p>
+                    <div className="mt-4 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 text-xs font-semibold">
+                      <Link href="/services/fore-kazik/" className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-gold-200 hover:border-gold-300/40 hover:bg-white/10 transition">
+                        &rarr; Fore Kazık Firmaları &amp; Derin Temel
+                      </Link>
+                      <Link href="/services/jet-grout/" className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-gold-200 hover:border-gold-300/40 hover:bg-white/10 transition">
+                        &rarr; Jet Grout Firmaları &amp; Enjeksiyon
+                      </Link>
+                      <Link href="/services/dsm/" className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-gold-200 hover:border-gold-300/40 hover:bg-white/10 transition">
+                        &rarr; DSM Yapan Firmalar (Deep Soil Mixing)
+                      </Link>
+                      <Link href="/services/ankraj/" className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-gold-200 hover:border-gold-300/40 hover:bg-white/10 transition">
+                        &rarr; Öngermeli Ankraj Firmaları &amp; İksa
+                      </Link>
+                      <Link href="/services/mini-kazik/" className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-gold-200 hover:border-gold-300/40 hover:bg-white/10 transition">
+                        &rarr; Mini Kazık Firmaları &amp; Underpinning
+                      </Link>
+                      <Link href="/services/tas-kolon/" className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-gold-200 hover:border-gold-300/40 hover:bg-white/10 transition">
+                        &rarr; Taş Kolon &amp; Sıvılaşma Önleme
+                      </Link>
+                    </div>
+                  </div>
+                )}
                 {serviceGuideMap[service.slug] && (
-                  <div className="mt-6 border-t border-white/10 pt-5">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
                     <Link
                       href={serviceGuideMap[service.slug]!.href}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-gold-200 transition hover:text-gold-100"
@@ -257,8 +336,53 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                       <span>{serviceGuideMap[service.slug]!.label}</span>
                       <span aria-hidden="true">&rarr;</span>
                     </Link>
+                    {deferToolsForSeo && calculatorCard && (
+                      <a
+                        href="#maliyet-hesaplayici"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-gold-300/40 bg-gold-300/10 px-3.5 py-2 text-xs font-semibold text-gold-200 transition hover:bg-gold-300/20"
+                      >
+                        <Calculator className="h-3.5 w-3.5" />
+                        <span>2026 Metraj &amp; Maliyet Hesaplayıcıya Atla ↓</span>
+                      </a>
+                    )}
                   </div>
                 )}
+              </div>
+
+              {/* Mobil / Tablet Hızlı Teklif & Arama Kutusu */}
+              <div className="rounded-[2rem] border border-emerald-500/40 bg-emerald-500/[0.08] p-6 shadow-[0_0_20px_rgba(16,185,129,0.12)] lg:hidden">
+                <div className="flex items-center gap-2">
+                  <span className="size-2 rounded-full bg-emerald-400 animate-ping" />
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-300">
+                    15 Dakikada Resmi Teklif
+                  </p>
+                </div>
+                <p className="mt-2.5 text-sm font-semibold text-white leading-snug">
+                  Özmal Makine İskontosu &amp; Ücretsiz Zemin Etüdü İncelemesi
+                </p>
+                <p className="mt-1.5 text-xs leading-5 text-white/70">
+                  Zemin etüt raporunuzu (PDF) veya proje metrajınızı WhatsApp&apos;tan paylaşın; doğrudan taahhüt birim fiyatımızı sunalım.
+                </p>
+                <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                  <a
+                    href={`${siteConfig.whatsapp.url}?text=${encodeURIComponent(`Merhaba YER6, ${service.title} hizmeti için teknik değerlendirme ve birim fiyat teklifi almak istiyorum.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackLeadEvent({ channel: "whatsapp", source: "service_inline_mobile", label: service.slug })}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-xs font-bold text-white shadow-md transition hover:bg-emerald-500 text-center"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <span>WhatsApp ile Hızlı Teklif</span>
+                  </a>
+                  <a
+                    href={siteConfig.phone.href}
+                    onClick={() => trackLeadEvent({ channel: "phone", source: "service_inline_mobile", label: service.slug })}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold-300/50 bg-gold-300/15 px-4 py-3 text-xs font-bold text-gold-200 transition hover:bg-gold-300/25 text-center"
+                  >
+                    <Phone className="h-4 w-4 shrink-0" />
+                    <span>Hemen Ara: {siteConfig.phone.display}</span>
+                  </a>
+                </div>
               </div>
 
               {/* Uygulama Alanları */}
@@ -347,6 +471,9 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                 </ul>
               </div>
 
+              {/* Zemin İyileştirme sayfasında hesaplayıcı ve AI danışmanı teknik girişten hemen sonra yerleşir */}
+              {calculatorCard && deferToolsForSeo && calculatorCard}
+
               {/* Fore Kazık & Ağır Geoteknik Makine Parkuru İndeksleme Kartı (Yandex & Google #1 Engine) */}
               {service.slug === "fore-kazik" && (
                 <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8">
@@ -371,7 +498,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                     </div>
                   </div>
                   <div className="mt-5 text-right">
-                    <Link href="/equipment-fleet" className="inline-flex items-center gap-2 text-xs font-semibold text-gold-200 hover:text-gold-100">
+                    <Link href="/equipment-fleet/" className="inline-flex items-center gap-2 text-xs font-semibold text-gold-200 hover:text-gold-100">
                       Tüm Makine Parkurunu İncele &rarr;
                     </Link>
                   </div>
@@ -402,12 +529,15 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                     </div>
                   </div>
                   <div className="mt-5 text-right">
-                    <Link href="/equipment-fleet" className="inline-flex items-center gap-2 text-xs font-semibold text-gold-200 hover:text-gold-100">
+                    <Link href="/equipment-fleet/" className="inline-flex items-center gap-2 text-xs font-semibold text-gold-200 hover:text-gold-100">
                       Tüm Makine Parkurunu İncele &rarr;
                     </Link>
                   </div>
                 </div>
               )}
+
+              {/* Fore Kazık, Jet Grout, DSM, Ankraj ve Mini Kazık Yapan Firmalar Otorite Modülü */}
+              <ContractorAuthoritySections slug={service.slug} />
 
               {/* ZEMİN İYİLEŞTİRME KÜRESEL GEOTEKNİK MEGA-HUB (Google #1 Dominance Section) */}
               {service.slug === "zemin-iyilestirme" && (
@@ -467,7 +597,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                             <td className="p-3.5 font-bold text-gold-200">
                               <Link href="/services/fore-kazik/" className="hover:underline">Fore Kazık (Derin Temel)</Link>
                             </td>
-                            <td className="p-3.5">Rotary Delgi + Beton + Donatı Kalesi</td>
+                            <td className="p-3.5">Rotary Delgi + Beton + Donatı Kafesi</td>
                             <td className="p-3.5">Her Türlü Zemin ve Kaya Katmanı</td>
                             <td className="p-3.5">Yüksek Ağır Yapı Yükü Transferi</td>
                             <td className="p-3.5">60-100 m/gün</td>
@@ -533,7 +663,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
 
                     <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
                       <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                        <h3 className="font-semibold text-gold-200 text-base">1. Ince Taneli Killi ve Siltli Zeminler</h3>
+                        <h3 className="font-semibold text-gold-200 text-base">1. İnce Taneli Killi ve Siltli Zeminler</h3>
                         <p className="mt-2 text-xs leading-5 text-white/70">
                           Yüksek plastisite ve düşük geçirgenliğe sahip killi sahalarda <Link href="/services/dsm/" className="text-gold-200 hover:underline font-medium">DSM (Derin Karıştırma)</Link> ve <Link href="/services/jet-grout/" className="text-gold-200 hover:underline font-medium">Jet Grout</Link> birincil tercihtir. Çimento bağlayıcı mekanik olarak zeminle karıştırılarak serbest basınç dayanımı (UCS) 1.5 - 4.0 MPa seviyesine çıkarılır.
                         </p>
@@ -666,29 +796,53 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                       Ankara merkezli makine parkımız ve uzman mühendis kadromuzla 81 ilde zemin iyileştirme uygulamaları gerçekleştiriyoruz:
                     </p>
                     <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 text-xs text-white/70">
-                      <Link href="/sehirler/istanbul-zemin-guclendirme" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                      <Link href="/sehirler/istanbul-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
                         → İstanbul Zemin İyileştirme
                       </Link>
-                      <Link href="/sehirler/izmir-zemin-guclendirme" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                      <Link href="/sehirler/izmir-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
                         → İzmir Zemin İyileştirme
                       </Link>
-                      <Link href="/sehirler/ankara-zemin-guclendirme" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                      <Link href="/sehirler/ankara-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
                         → Ankara Zemin İyileştirme
                       </Link>
-                      <Link href="/sehirler/bursa-zemin-guclendirme" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                      <Link href="/sehirler/bursa-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
                         → Bursa Zemin İyileştirme
                       </Link>
-                      <Link href="/sehirler/kocaeli-zemin-guclendirme" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                      <Link href="/sehirler/kocaeli-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
                         → Kocaeli Zemin İyileştirme
                       </Link>
-                      <Link href="/sehirler/duzce-zemin-guclendirme" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
-                        → Düzce Zemin İyileştirme
+                      <Link href="/sehirler/adana-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Adana Zemin İyileştirme
                       </Link>
-                      <Link href="/sehirler/hatay-zemin-guclendirme" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                      <Link href="/sehirler/hatay-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
                         → Hatay Zemin İyileştirme
                       </Link>
-                      <Link href="/sehirler/gaziantep-zemin-guclendirme" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                      <Link href="/sehirler/gaziantep-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
                         → Gaziantep Zemin İyileştirme
+                      </Link>
+                      <Link href="/sehirler/balikesir-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Balıkesir Zemin İyileştirme
+                      </Link>
+                      <Link href="/sehirler/manisa-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Manisa Zemin İyileştirme
+                      </Link>
+                      <Link href="/sehirler/afyonkarahisar-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Afyonkarahisar Zemin İyileştirme
+                      </Link>
+                      <Link href="/sehirler/usak-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Uşak Zemin İyileştirme
+                      </Link>
+                      <Link href="/sehirler/kahramanmaras-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Kahramanmaraş Zemin İyileştirme
+                      </Link>
+                      <Link href="/sehirler/malatya-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Malatya Zemin İyileştirme
+                      </Link>
+                      <Link href="/sehirler/duzce-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Düzce Zemin İyileştirme
+                      </Link>
+                      <Link href="/sehirler/corum-zemin-guclendirme/" className="rounded-xl bg-white/5 p-2.5 hover:bg-white/10 hover:text-gold-200 transition">
+                        → Çorum Zemin İyileştirme
                       </Link>
                     </div>
                   </div>
@@ -818,7 +972,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                     {relatedArticles.map((article) => (
                       <Link
                         key={article.slug}
-                        href={`/knowledge/${article.slug}`}
+                        href={`/knowledge/${article.slug}/`}
                         className="rounded-2xl bg-white/5 px-4 py-3 transition hover:bg-white/10 hover:text-white"
                       >
                         → {article.title}
@@ -842,7 +996,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                       return (
                         <Link
                           key={project.slug}
-                          href={`/projects/${project.slug}`}
+                          href={`/projects/${project.slug}/`}
                           className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition hover:border-gold-300/40 hover:bg-white/[0.07]"
                         >
                           <div className="grid gap-0 md:grid-cols-[220px_minmax(0,1fr)]">
@@ -905,16 +1059,26 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/contact"
+                    href="/contact/"
                     className="inline-flex w-full justify-center rounded-2xl bg-obsidian px-6 py-3 text-sm font-semibold text-white transition hover:bg-graphite sm:w-auto"
                   >
                     Teklif İste
                   </Link>
                   <a
                     href={siteConfig.phone.href}
+                    onClick={() => trackLeadEvent({ channel: "phone", source: "service_bottom_cta", label: service.slug })}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-obsidian/20 bg-obsidian/8 px-6 py-3 text-sm font-semibold transition hover:bg-obsidian/15 sm:w-auto"
                   >
                     <Phone className="h-4 w-4" /> {siteConfig.phone.display}
+                  </a>
+                  <a
+                    href={`${siteConfig.whatsapp.url}?text=${encodeURIComponent(`Merhaba YER6, ${service.title} hizmeti için teklif almak istiyorum.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackLeadEvent({ channel: "whatsapp", source: "service_bottom_cta", label: service.slug })}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-obsidian/20 bg-obsidian/8 px-6 py-3 text-sm font-semibold transition hover:bg-obsidian/15 sm:w-auto"
+                  >
+                    <MessageCircle className="h-4 w-4" /> WhatsApp ile Teklif Al
                   </a>
                 </div>
               </div>
@@ -923,6 +1087,42 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
             {/* ── Sidebar ── */}
             <aside className="space-y-6 self-start">
               <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 text-sm text-white/75 space-y-6">
+                {/* Üst Hızlı Teklif & Arama Kutusu */}
+                <div className="rounded-[2rem] border border-emerald-500/40 bg-emerald-500/[0.08] p-6 shadow-[0_0_20px_rgba(16,185,129,0.12)]">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-emerald-400 animate-ping" />
+                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-300">
+                      15 Dakikada Resmi Teklif
+                    </p>
+                  </div>
+                  <p className="mt-2.5 text-sm font-semibold text-white leading-snug">
+                    Özmal Makine İskontosu &amp; Ücretsiz Zemin Etüdü İncelemesi
+                  </p>
+                  <p className="mt-1.5 text-xs leading-5 text-white/70">
+                    Zemin etüt raporunuzu (PDF) veya projenizi WhatsApp&apos;tan gönderin; doğrudan taahhüt fiyatımızı sunalım.
+                  </p>
+                  <div className="mt-4 flex flex-col gap-2">
+                    <a
+                      href={`${siteConfig.whatsapp.url}?text=${encodeURIComponent(`Merhaba YER6, ${service.title} hizmeti için teknik değerlendirme ve birim fiyat teklifi almak istiyorum.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackLeadEvent({ channel: "whatsapp", source: "service_sidebar_top", label: service.slug })}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-emerald-500 text-center"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>WhatsApp ile Hızlı Teklif</span>
+                    </a>
+                    <a
+                      href={siteConfig.phone.href}
+                      onClick={() => trackLeadEvent({ channel: "phone", source: "service_sidebar_top", label: service.slug })}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold-300/50 bg-gold-300/15 px-4 py-2 text-xs font-bold text-gold-200 transition hover:bg-gold-300/25 text-center"
+                    >
+                      <Phone className="h-4 w-4 shrink-0" />
+                      <span>Hemen Ara: {siteConfig.phone.display}</span>
+                    </a>
+                  </div>
+                </div>
+
                 <div className="space-y-4">
                   <p className="text-xs uppercase tracking-[0.3em] text-gold-200">{t("serviceSidebarTitle")}</p>
                   <p className="text-white/70 leading-6">{t("serviceSidebarText")}</p>
@@ -940,11 +1140,11 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                 <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
                   <h3 className="text-sm uppercase tracking-[0.32em] text-gold-200">Diğer Hizmetler</h3>
                   <div className="mt-4 space-y-2 text-sm text-white/65">
-                    {["zemin-guclendirme", "jet-grout", "dsm", "deep-soil-mixing", "fore-kazik", "cfa-kazik", "mini-kazik", "ankraj", "iksa-sistemleri", "zemin-iyilestirme", "geoteknik-danismanlik", "zemin-civisi", "puskurtme-beton", "kazik-yukleme-testleri", "zemin-etudu", "tas-kolon", "diafram-duvar"]
+                    {["zemin-iyilestirme", "fore-kazik", "jet-grout", "dsm", "ankraj", "mini-kazik", "iksa-sistemleri", "zemin-guclendirme", "tas-kolon", "diafram-duvar", "bina-alti-jet-grout", "cfa-kazik", "palplans", "zemin-civisi", "puskurtme-beton", "kazik-yukleme-testleri", "zemin-etudu", "geoteknik-danismanlik"]
                       .filter((s) => s !== service.slug)
                       .map((s) => (
                         <Link key={s} href={`/services/${s}/`} className="block py-1 hover:text-white transition">
-                          → {s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")}
+                          → {SIDEBAR_SERVICE_LABELS[s] || s}
                         </Link>
                       ))}
                   </div>
@@ -956,7 +1156,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                     <h3 className="text-sm uppercase tracking-[0.32em] text-gold-200">Şehir Bazlı Hizmetler</h3>
                     <div className="mt-4 space-y-2 text-sm text-white/65">
                       {serviceCities.map((page) => (
-                        <Link key={page.slug} href={`/sehirler/${page.slug}`} className="block py-1 hover:text-white transition">
+                        <Link key={page.slug} href={`/sehirler/${page.slug}/`} className="block py-1 hover:text-white transition">
                           {page.city} {service.title}
                         </Link>
                       ))}
@@ -972,6 +1172,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                   href={`${siteConfig.whatsapp.url}?text=${encodeURIComponent(`Merhaba YER6, ${service.title} hizmeti için bilgi almak istiyorum.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackLeadEvent({ channel: "whatsapp", source: "service_sidebar_bottom", label: service.slug })}
                   className="block rounded-2xl border border-gold-300/30 bg-gold-300/10 px-5 py-3.5 text-center text-[13px] font-medium tracking-wide text-gold-300 transition hover:bg-gold-300/20"
                 >
                   WhatsApp ile Hızlı Teklif

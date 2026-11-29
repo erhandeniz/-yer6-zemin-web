@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { Send, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/components/LanguageProvider";
+import { trackLeadEvent } from "@/lib/analytics";
 
 export function ContactForms() {
   const { t } = useLanguage();
@@ -30,20 +31,27 @@ export function ContactForms() {
       .filter(Boolean)
       .join("\n");
 
+    trackLeadEvent({ channel: "whatsapp_form", source: "contact_form" });
     openWhatsApp(message);
   };
 
   const handleQuoteSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const selectedService = String(data.get("service") ?? "").trim();
     const message = [
       t("quoteWhatsAppIntro"),
-      `${t("quoteService")}: ${String(data.get("service") ?? "").trim()}`,
+      `${t("quoteService")}: ${selectedService}`,
       `${t("quoteLocation")}: ${String(data.get("location") ?? "").trim()}`,
       `${t("quoteSizeArea")}: ${String(data.get("size") ?? "").trim()}`,
       `${t("quoteSiteConstraints")}: ${String(data.get("constraints") ?? "").trim()}`
     ].join("\n");
 
+    trackLeadEvent({
+      channel: "whatsapp_quote_form",
+      source: "quote_form",
+      label: selectedService
+    });
     openWhatsApp(message);
   };
 

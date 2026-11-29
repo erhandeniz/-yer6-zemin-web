@@ -5,17 +5,24 @@ import { ContactForms } from "@/components/ContactForms";
 import { PageHero } from "@/components/PageHero";
 import { siteConfig } from "@/lib/siteConfig";
 import { useLanguage } from "@/components/LanguageProvider";
+import { trackLeadEvent } from "@/lib/analytics";
 
 export function ContactContent() {
   const { t } = useLanguage();
   const { phone, email, emailHref, address, whatsapp } = siteConfig;
   const waHref = `${whatsapp.url}?text=${encodeURIComponent(whatsapp.message)}`;
 
-  const contactItems: { label: string; value: string; Icon: typeof Phone; href: string | null }[] = [
-    { label: t("contactPhone"), value: phone.display, Icon: Phone, href: phone.href },
-    { label: t("contactEmail"), value: email, Icon: Mail, href: emailHref },
+  const contactItems: {
+    label: string;
+    value: string;
+    Icon: typeof Phone;
+    href: string | null;
+    channel?: "phone" | "email" | "whatsapp";
+  }[] = [
+    { label: t("contactPhone"), value: phone.display, Icon: Phone, href: phone.href, channel: "phone" },
+    { label: t("contactEmail"), value: email, Icon: Mail, href: emailHref, channel: "email" },
     { label: t("contactAddress"), value: `${address.streetAddress}, ${address.postalLine}`, Icon: MapPin, href: null },
-    { label: t("contactWhatsApp"), value: phone.display, Icon: MessageCircle, href: waHref }
+    { label: t("contactWhatsApp"), value: phone.display, Icon: MessageCircle, href: waHref, channel: "whatsapp" }
   ];
 
   return (
@@ -27,7 +34,7 @@ export function ContactContent() {
       />
       <section className="px-5 py-20">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-4">
-          {contactItems.map(({ label, value, Icon, href }) => (
+          {contactItems.map(({ label, value, Icon, href, channel }) => (
             <div key={label} className="gsap-reveal rounded-[2rem] border border-white/10 bg-white/[0.045] p-6">
               <Icon className="h-7 w-7 text-gold-200" />
               <div className="mt-5 text-xs uppercase tracking-[0.28em] text-white/42">{label}</div>
@@ -35,6 +42,11 @@ export function ContactContent() {
                 <a
                   href={href}
                   {...(href.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}
+                  onClick={() => {
+                    if (channel) {
+                      trackLeadEvent({ channel, source: "contact_card" });
+                    }
+                  }}
                   className="mt-3 block text-lg font-semibold text-white"
                 >
                   {value}

@@ -3,9 +3,9 @@ import { siteConfig } from "@/lib/siteConfig";
 import { HomeContent } from "./HomeContent";
 
 const pageUrl = `${siteConfig.siteUrl}/`;
-const homeTitle = "YER6 Geoteknik — Zemin İyileştirme & Güçlendirme | Jet Grout, DSM, Fore Kazık";
+const homeTitle = "Zemin İyileştirme, Fore Kazık, Jet Grout ve DSM | YER6";
 const homeDescription =
-  "YER6 Geoteknik (Yer 6 Zemin); zemin iyileştirme, zemin güçlendirme, jet grout (jet beton), DSM ve fore kazık projelerinde Türkiye geneli mühendislik, makine ve saha uygulaması sunar.";
+  "Zemin iyileştirme, zemin güçlendirme, jet grout, DSM ve fore kazıkta Türkiye geneli özmal makine parkı ve saha uygulaması. YER6 Geoteknik'ten teklif alın.";
 
 export const metadata: Metadata = {
   title: {
@@ -24,8 +24,7 @@ export const metadata: Metadata = {
     // (yer6zemin.com.tr) türetir. Bu satır silinmemelidir.
     siteName: "YER6 Geoteknik",
     title: homeTitle,
-    description:
-      "Zemin güçlendirme, zemin iyileştirme, jet grout, DSM, fore kazık, enjeksiyon ve temel güçlendirme projelerinde mühendislik odaklı saha uygulaması.",
+    description: homeDescription,
     url: pageUrl,
     type: "website",
     locale: "tr_TR"
@@ -33,11 +32,47 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: homeTitle,
-    description:
-      "Zemin güçlendirme, zemin iyileştirme, jet grout, DSM, fore kazık, enjeksiyon ve temel güçlendirme projelerinde mühendislik odaklı saha uygulaması."
+    description: homeDescription
   }
 };
 
+const homeWebPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: homeTitle,
+  description: homeDescription,
+  inLanguage: "tr-TR",
+  isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
+  publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
+  about: {
+    "@type": "Thing",
+    name: "Zemin İyileştirme",
+    alternateName: ["Zemin İyileştirme Yöntemleri", "Zemin Güçlendirme", "Ground Improvement"],
+    sameAs: [
+      "https://tr.wikipedia.org/wiki/Zemin_iyile%C5%9Ftirme",
+      "https://en.wikipedia.org/wiki/Ground_improvement"
+    ]
+  },
+  significantLink: [
+    `${siteConfig.siteUrl}/services/zemin-iyilestirme/`,
+    `${siteConfig.siteUrl}/knowledge/zemin-iyilestirme-yontemleri/`,
+    `${siteConfig.siteUrl}/services/fore-kazik/`,
+    `${siteConfig.siteUrl}/services/jet-grout/`,
+    `${siteConfig.siteUrl}/services/dsm/`
+  ]
+};
+
 export default function HomePage() {
-  return <HomeContent />;
+  return (
+    <>
+      <script
+        id="home-webpage-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebPageSchema) }}
+      />
+      <HomeContent />
+    </>
+  );
 }

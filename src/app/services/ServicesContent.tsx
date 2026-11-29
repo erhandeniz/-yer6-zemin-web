@@ -4,11 +4,12 @@ import { PageHero } from "@/components/PageHero";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ServiceCard } from "@/components/ServiceCard";
 import { WorkflowDiagram } from "@/components/WorkflowDiagram";
-import { services } from "@/lib/content";
+import { allServices } from "@/lib/content";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function ServicesContent() {
   const { t } = useLanguage();
+  const visibleServices = allServices.filter((service) => service.slug !== "deep-soil-mixing");
 
   return (
     <main>
@@ -20,7 +21,7 @@ export function ServicesContent() {
       <section className="px-5 py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {services.map((service, index) => (
+            {visibleServices.map((service, index) => (
               <ServiceCard key={service.slug} service={service} index={index} />
             ))}
           </div>

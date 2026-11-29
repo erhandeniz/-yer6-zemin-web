@@ -21,6 +21,7 @@ export const localSeoServices = [
   "Zemin İyileştirme",
   "Zemin Güçlendirme",
   "Fore Kazık",
+  "CFA Kazık",
   "Ankraj",
   "İksa Sistemleri",
   "Temel Mühendisliği"
@@ -342,6 +343,7 @@ export function localBusinessSchema() {
       "Jet Beton",
       "Graut Beton",
       "Fore Kazık",
+      "CFA Kazık (Sürekli Burgulu Kazık)",
       "Deep Soil Mixing (DSM)",
       "Zemin İyileştirme",
       "Zemin Güçlendirme",
