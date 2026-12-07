@@ -29,11 +29,120 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata(article);
 }
 
+type ArticleMediaConfig = {
+  ogImage: string;
+  width: number;
+  height: number;
+  alt: string;
+  schemaImages: string[];
+};
+
+function getArticleMedia(article: KnowledgeArticle): ArticleMediaConfig {
+  const s = article.slug;
+  const aydinCalisma = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
+  const aydinTest = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-test-alma.jpg`;
+  const aydinKolon = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-aciga-cikarilan-kolon.jpg`;
+  const bursaJet = `${siteConfig.siteUrl}/images/projects/bursa-yunuseli-nida-evleri/bursa-yunuseli-nida-evleri-jet-grout-hero.webp`;
+  const bauer45 = `${siteConfig.siteUrl}/images/equipment/bauer-bg-45.jpg`;
+  const bauer28 = `${siteConfig.siteUrl}/images/equipment/bauer-bg-28.jpg`;
+  const xcmg220 = `${siteConfig.siteUrl}/images/equipment/xcmg-xr220d.jpg`;
+  const ankaraIksa = `${siteConfig.siteUrl}/images/projects/ankara-rayli-sistem-iksa.jpg`;
+  const casagrande = `${siteConfig.siteUrl}/images/equipment/casagrande-c6-xp-2.jpg`;
+
+  if (s === "zemin-iyilestirme-yontemleri") {
+    return {
+      ogImage: aydinCalisma,
+      width: 1600,
+      height: 1200,
+      alt: "YER6 Geoteknik Aydın İncirliova şantiyesinde jet grout zemin iyileştirme uygulaması",
+      schemaImages: [aydinCalisma, aydinKolon, bursaJet, bauer45]
+    };
+  }
+
+  if (s === "fore-kazik-maliyeti") {
+    return {
+      ogImage: bauer45,
+      width: 1600,
+      height: 1200,
+      alt: "YER6 Geoteknik Bauer BG 45 fore kazık delgi makinesi şantiye uygulaması",
+      schemaImages: [bauer45, bauer28, xcmg220, ankaraIksa]
+    };
+  }
+
+  if (s.includes("fore-kazik") || s.includes("cfa-kazik") || s.includes("kazik-yukleme")) {
+    return {
+      ogImage: bauer45,
+      width: 1600,
+      height: 1200,
+      alt: `${article.title} — YER6 Geoteknik Bauer BG 45 fore kazık uygulaması`,
+      schemaImages: [bauer45, bauer28]
+    };
+  }
+
+  if (s.includes("dsm") || s.includes("deep-soil")) {
+    return {
+      ogImage: bursaJet,
+      width: 1320,
+      height: 742,
+      alt: `${article.title} — YER6 Geoteknik Bursa şantiyesi zemin iyileştirme santrali`,
+      schemaImages: [bursaJet, aydinCalisma]
+    };
+  }
+
+  if (
+    s.includes("ankraj") ||
+    s.includes("iksa") ||
+    s.includes("kazi-destek") ||
+    s.includes("diafram") ||
+    s.includes("diyafram") ||
+    s.includes("palplans") ||
+    s.includes("zemin-civisi") ||
+    s.includes("puskurtme")
+  ) {
+    return {
+      ogImage: ankaraIksa,
+      width: 1086,
+      height: 1448,
+      alt: `${article.title} — YER6 Geoteknik Ankara derin kazı ankrajlı iksa perdesi`,
+      schemaImages: [ankaraIksa, bauer45]
+    };
+  }
+
+  if (s.includes("mini-kazik")) {
+    return {
+      ogImage: casagrande,
+      width: 843,
+      height: 1500,
+      alt: `${article.title} — YER6 Geoteknik Casagrande C6 XP-2 mini kazık ve ankraj makinesi`,
+      schemaImages: [casagrande, aydinCalisma]
+    };
+  }
+
+  if (s.includes("jet-grout")) {
+    return {
+      ogImage: aydinCalisma,
+      width: 1600,
+      height: 1200,
+      alt: `${article.title} — YER6 Geoteknik Aydın İncirliova jet grout şantiyesi`,
+      schemaImages: [aydinCalisma, aydinTest, aydinKolon]
+    };
+  }
+
+  return {
+    ogImage: aydinCalisma,
+    width: 1600,
+    height: 1200,
+    alt: `${article.title} — YER6 Geoteknik saha uygulaması`,
+    schemaImages: [aydinCalisma, bursaJet]
+  };
+}
+
 function buildMetadata(article: KnowledgeArticle): Metadata {
   const canonical =
     article.slug === "yer-alti-zemin-iyilestirme"
       ? `${siteConfig.siteUrl}/knowledge/zemin-iyilestirme-yontemleri/`
       : `${siteConfig.siteUrl}/knowledge/${article.slug}/`;
+  const media = getArticleMedia(article);
   return {
     title: {
       absolute: article.seoTitle
@@ -45,6 +154,7 @@ function buildMetadata(article: KnowledgeArticle): Metadata {
       languages: { "tr-TR": canonical }
     },
     openGraph: {
+      siteName: "YER6 Geoteknik",
       title: article.seoTitle,
       description: article.description,
       url: canonical,
@@ -52,12 +162,21 @@ function buildMetadata(article: KnowledgeArticle): Metadata {
       locale: "tr_TR",
       publishedTime: `${article.publishedAt}T00:00:00+03:00`,
       modifiedTime: `${article.updatedAt}T00:00:00+03:00`,
-      authors: [siteConfig.companyName]
+      authors: [siteConfig.companyName],
+      images: [
+        {
+          url: media.ogImage,
+          width: media.width,
+          height: media.height,
+          alt: media.alt
+        }
+      ]
     },
     twitter: {
       card: "summary_large_image",
       title: article.seoTitle,
-      description: article.description
+      description: article.description,
+      images: [media.ogImage]
     }
   };
 }
@@ -73,10 +192,12 @@ export default async function KnowledgeArticlePage({ params }: Props) {
     article.slug === "yer-alti-zemin-iyilestirme"
       ? `${siteConfig.siteUrl}/knowledge/zemin-iyilestirme-yontemleri/`
       : `${siteConfig.siteUrl}/knowledge/${article.slug}/`;
+  const media = getArticleMedia(article);
   const articleSchema = {
     ...generateArticleSchema({
       headline: article.title,
       description: article.description,
+      image: media.schemaImages,
       datePublished: article.publishedAt,
       dateModified: article.updatedAt,
       articleSection: article.category,

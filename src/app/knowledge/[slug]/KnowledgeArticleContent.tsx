@@ -41,6 +41,8 @@ export function KnowledgeArticleContent({ article }: { article: KnowledgeArticle
   );
   const currentTool = getCalculatorTool(activeToolSlug) || initialTool;
   const isPillarOrder = article.slug === "zemin-iyilestirme-yontemleri";
+  const isCostPillar = article.slug === "fore-kazik-maliyeti";
+  const deferToolsInArticle = isPillarOrder || isCostPillar;
 
   const interactiveTools = (
     <>
@@ -58,7 +60,9 @@ export function KnowledgeArticleContent({ article }: { article: KnowledgeArticle
               <h2 className="mt-1 text-2xl font-bold text-white">
                 {isPillarOrder
                   ? "2026 Zemin İyileştirme Metraj ve Ön Maliyet Hesaplayıcı"
-                  : "2026 Metraj ve Ön Maliyet Hesaplayıcı"}
+                  : isCostPillar
+                    ? "2026 Fore Kazık Metraj ve Ön Maliyet Hesaplayıcı"
+                    : "2026 Metraj ve Ön Maliyet Hesaplayıcı"}
               </h2>
               <p className="mt-1 text-sm text-white/70">
                 Projenizde hangi yöntemi hesaplamak istiyorsanız butondan seçin; çap, boy ve adet verilerini girerek anlık maliyeti hesaplayın.
@@ -108,7 +112,7 @@ export function KnowledgeArticleContent({ article }: { article: KnowledgeArticle
           <CalculatorTool
             key={currentTool.slug}
             tool={currentTool}
-            headingTag={isPillarOrder ? "h3" : "h2"}
+            headingTag={deferToolsInArticle ? "h3" : "h2"}
           />
         </section>
       )}
@@ -127,18 +131,25 @@ export function KnowledgeArticleContent({ article }: { article: KnowledgeArticle
             Geoteknik Mühendislik Çerçevesi
           </span>
         </div>
-        {isPillarOrder && currentTool && (
+        {deferToolsInArticle && currentTool && (
           <a
             href="#maliyet-hesaplayici"
             className="inline-flex items-center gap-1.5 rounded-full border border-gold-300/35 bg-gold-300/10 px-3.5 py-1.5 text-xs font-semibold text-gold-200 transition hover:bg-gold-300/20"
           >
-            2026 Metraj &amp; Maliyet Hesaplayıcıya Atla ↓
+            {isCostPillar
+              ? "2026 Canlı Fore Kazık Hesaplayıcıya Atla ↓"
+              : "2026 Metraj & Maliyet Hesaplayıcıya Atla ↓"}
           </a>
         )}
       </div>
       {isPillarOrder && (
         <h2 className="mt-3 text-2xl font-semibold text-white">
           Zemin İyileştirme Nedir ve Hangi Yöntemler Uygulanır?
+        </h2>
+      )}
+      {isCostPillar && (
+        <h2 className="mt-3 text-2xl font-semibold text-white">
+          2026 Fore Kazık Metre Fiyatları ve Maliyet Bileşenleri
         </h2>
       )}
       <div className="mt-4 text-base leading-8 text-white/80 sm:text-lg">
@@ -252,11 +263,316 @@ export function KnowledgeArticleContent({ article }: { article: KnowledgeArticle
               {isPillarOrder ? (
                 <>
                   {introBlock}
+                  {/* Gerçek YER6 Şantiye ve Makine Parkuru Fotoğraf Galerisi */}
+                  <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-300">
+                          Gerçek Saha Uygulamaları
+                        </p>
+                        <h2 className="mt-1.5 text-2xl font-semibold text-white">
+                          YER6 Geoteknik Şantiye ve Zemin İyileştirme Galerisi
+                        </h2>
+                      </div>
+                      <Link
+                        href="/projects/"
+                        className="text-xs font-semibold text-gold-200 hover:text-gold-100"
+                      >
+                        Tüm Referans Projeler →
+                      </Link>
+                    </div>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg"
+                          alt="Aydın İncirliova Meydan ve Yeraltı Otoparkı şantiyesinde YER6 jet grout zemin iyileştirme uygulaması"
+                          width={1600}
+                          height={1200}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-xs leading-5 text-white/70">
+                          <strong className="text-white">Aydın İncirliova Meydan &amp; Otopark:</strong> 12 m derinlikte Ø60 cm jet grout zemin iyileştirme delgisi.
+                        </figcaption>
+                      </figure>
+                      <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/projects/aydin-incirliova/aydin-meydan-otopark-aciga-cikarilan-kolon.jpg"
+                          alt="Aydın İncirliova şantiyesinde kazı ile açığa çıkarılan jet grout zemin iyileştirme deneme kolonu"
+                          width={1024}
+                          height={768}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-xs leading-5 text-white/70">
+                          <strong className="text-white">Saha Kalite Doğrulaması:</strong> Kazılarak açığa çıkarılan jet grout kolon gövdesi ve çap kontrolü.
+                        </figcaption>
+                      </figure>
+                      <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/projects/bursa-yunuseli-nida-evleri/bursa-yunuseli-nida-evleri-jet-grout-hero.webp"
+                          alt="Bursa Yunuseli Nida Evleri şantiyesinde YER6 Soilmec 5T-400J pompa, çimento silosu ve jet grout makinesi"
+                          width={1320}
+                          height={742}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-xs leading-5 text-white/70">
+                          <strong className="text-white">Bursa Yunuseli Nida Evleri:</strong> 6.200 m jet grout, Soilmec 5T-400J pompa ve 60 ton çimento silosu.
+                        </figcaption>
+                      </figure>
+                      <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/equipment/bauer-bg-45.jpg"
+                          alt="YER6 Geoteknik özmal Bauer BG 45 fore kazık delgi makinesi şantiyede çalışırken"
+                          width={1600}
+                          height={1200}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-xs leading-5 text-white/70">
+                          <strong className="text-white">YER6 Özmal Filo — Bauer BG 45:</strong> 461 kNm tork ile ağır zeminlerde derin temel ve fore kazık.
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </section>
+
+                  {/* Zemin Sınıfına Göre 2026 Yöntem Seçim Tablosu */}
+                  <section className="rounded-[2rem] border border-gold-300/25 bg-white/[0.04] p-6 sm:p-8">
+                    <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-300">
+                      TBDY 2018 &amp; Eurocode 7 Karşılaştırma
+                    </p>
+                    <h2 className="mt-1.5 text-2xl font-semibold text-white">
+                      Zemin Türüne Göre Zemin İyileştirme Yöntemleri Tablosu (2026)
+                    </h2>
+                    <div className="mt-5 overflow-x-auto rounded-xl border border-white/10 bg-black/35">
+                      <table className="w-full text-left text-xs text-white/80 border-collapse">
+                        <thead className="border-b border-white/15 bg-white/10 text-gold-200 font-semibold">
+                          <tr>
+                            <th className="p-3.5">Yöntem</th>
+                            <th className="p-3.5">Uygun Zemin Sınıfı</th>
+                            <th className="p-3.5">Temel Hedef</th>
+                            <th className="p-3.5">Tipik Çap / Derinlik</th>
+                            <th className="p-3.5">Saha Kabul Testi</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10">
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">
+                              <Link href="/services/jet-grout/" className="hover:underline">Jet Grout (JG1 / JG2)</Link>
+                            </td>
+                            <td className="p-3.5">Kil, silt, gevşek kum, dolgu</td>
+                            <td className="p-3.5">Taşıma gücü + sıvılaşma &amp; su perdesi</td>
+                            <td className="p-3.5">Ø60–Ø120 cm · 6–25 m</td>
+                            <td className="p-3.5">Karot UCS, çap açma, data logger</td>
+                          </tr>
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">
+                              <Link href="/services/dsm/" className="hover:underline">DSM (Derin Karıştırma)</Link>
+                            </td>
+                            <td className="p-3.5">Yumuşak kil, alüvyon, silt</td>
+                            <td className="p-3.5">Geniş OSB/depo oturma kontrolü</td>
+                            <td className="p-3.5">Ø60–Ø100 cm · 8–22 m</td>
+                            <td className="p-3.5">Tam boy karot UCS, BRN kaydı</td>
+                          </tr>
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">
+                              <Link href="/services/tas-kolon/" className="hover:underline">Taş Kolon (Vibro)</Link>
+                            </td>
+                            <td className="p-3.5">Doygun gevşek kum, siltli kum</td>
+                            <td className="p-3.5">Sıvılaşma önleme + hızlı drenaj</td>
+                            <td className="p-3.5">Ø80–Ø100 cm · 6–18 m</td>
+                            <td className="p-3.5">Plaka yükleme, CPT/SPT kontrolü</td>
+                          </tr>
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">
+                              <Link href="/services/fore-kazik/" className="hover:underline">Fore Kazık</Link>
+                            </td>
+                            <td className="p-3.5">Tüm zeminler &amp; kaya soketi</td>
+                            <td className="p-3.5">Yüksek yapı yükü &amp; derin iksa</td>
+                            <td className="p-3.5">Ø65–Ø150 cm · 12–65 m</td>
+                            <td className="p-3.5">PIT, CSL, statik yükleme testi</td>
+                          </tr>
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">
+                              <Link href="/services/cfa-kazik/" className="hover:underline">CFA Kazık</Link>
+                            </td>
+                            <td className="p-3.5">Alüvyon, kum-kil, yüksek YASS</td>
+                            <td className="p-3.5">Hızlı, titreşimsiz kazık &amp; iksa</td>
+                            <td className="p-3.5">Ø40–Ø120 cm · 10–30 m</td>
+                            <td className="p-3.5">20 cm dijital beton basınç kaydı + PIT</td>
+                          </tr>
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">
+                              <Link href="/services/mini-kazik/" className="hover:underline">Mini Kazık</Link>
+                            </td>
+                            <td className="p-3.5">Dar parsel, mevcut bina altı</td>
+                            <td className="p-3.5">Underpinning &amp; temel güçlendirme</td>
+                            <td className="p-3.5">Ø15–Ø30 cm · 8–20 m</td>
+                            <td className="p-3.5">Enjeksiyon basıncı &amp; çekme testi</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+
                   {article.sections.slice(0, 2).map((section, idx) => renderSection(section, idx))}
                   <EncyclopediaHub sections={article.sections} />
                   {article.sections.slice(2, 11).map((section, i) => renderSection(section, i + 2))}
                   {interactiveTools}
                   {article.sections.slice(11).map((section, i) => renderSection(section, i + 11))}
+                </>
+              ) : isCostPillar ? (
+                <>
+                  {introBlock}
+
+                  {/* 2026 Güncel Fore Kazık Metre Fiyatları Tablosu */}
+                  <section className="rounded-[2rem] border border-gold-300/35 bg-gradient-to-br from-gold-500/[0.08] via-white/[0.04] to-transparent p-6 sm:p-8 shadow-xl">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-300">
+                          2026 Piyasa &amp; Özmal Makine Referansı
+                        </p>
+                        <h2 className="mt-1.5 text-2xl font-semibold text-white">
+                          Çaplarına Göre 2026 Fore Kazık Metre Fiyatları Tablosu (Ø65 – Ø120 cm)
+                        </h2>
+                      </div>
+                      <Link
+                        href="/services/fore-kazik/"
+                        className="text-xs font-semibold text-gold-200 hover:text-gold-100"
+                      >
+                        Fore Kazık Uygulama Hizmeti →
+                      </Link>
+                    </div>
+                    <div className="mt-5 overflow-x-auto rounded-xl border border-white/10 bg-black/35">
+                      <table className="w-full text-left text-xs text-white/80 border-collapse">
+                        <thead className="border-b border-white/15 bg-white/10 text-gold-200 font-semibold">
+                          <tr>
+                            <th className="p-3.5">Kazık Çapı</th>
+                            <th className="p-3.5">Sadece Delgi İşçiliği (2026)</th>
+                            <th className="p-3.5">Malzemeli Anahtar Teslim (C30 + Demir)</th>
+                            <th className="p-3.5">Tipik Kullanım Alanı</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10">
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">Ø65 cm Fore Kazık</td>
+                            <td className="p-3.5">500 – 850 ₺ / m</td>
+                            <td className="p-3.5">3.200 – 4.200 ₺ / m</td>
+                            <td className="p-3.5">Konut, kentsel dönüşüm, hafif iksa perdesi</td>
+                          </tr>
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">Ø80 cm Fore Kazık</td>
+                            <td className="p-3.5">700 – 1.250 ₺ / m</td>
+                            <td className="p-3.5">4.500 – 5.500 ₺ / m</td>
+                            <td className="p-3.5">Çok katlı bina temeli, ankrajlı derin iksa</td>
+                          </tr>
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">Ø100 cm Fore Kazık</td>
+                            <td className="p-3.5">1.000 – 2.400 ₺ / m</td>
+                            <td className="p-3.5">6.800 – 8.500 ₺ / m</td>
+                            <td className="p-3.5">Ağır sanayi, yüksek katlı kule, derin bodrum</td>
+                          </tr>
+                          <tr>
+                            <td className="p-3.5 font-bold text-gold-200">Ø120 cm Fore Kazık</td>
+                            <td className="p-3.5">1.800 – 3.500 ₺ / m</td>
+                            <td className="p-3.5">9.500 – 13.500 ₺ / m</td>
+                            <td className="p-3.5">Köprü, viyadük, RES, liman rıhtımı</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="mt-3 text-xs leading-5 text-white/60">
+                      * Fiyatlar 2026 yılı ortalama saha bütçe aralığıdır. Zemin sertliği, kaya soketi, kılıf borusu (casing), toplam metraj ve mobilizasyon mesafesine göre kesin teklif hazırlanır.
+                    </p>
+                  </section>
+
+                  {/* Gerçek YER6 Fore Kazık Makine & Şantiye Galerisi */}
+                  <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-300">
+                          Özmal Makine Parkuru &amp; Gerçek Şantiye
+                        </p>
+                        <h2 className="mt-1.5 text-2xl font-semibold text-white">
+                          YER6 Fore Kazık Delgi Makineleri ve İksa Sahaları
+                        </h2>
+                      </div>
+                      <Link
+                        href="/equipment-fleet/"
+                        className="text-xs font-semibold text-gold-200 hover:text-gold-100"
+                      >
+                        Tüm Makine Parkuru →
+                      </Link>
+                    </div>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/equipment/bauer-bg-45.jpg"
+                          alt="YER6 Geoteknik Bauer BG 45 BS 95 fore kazık delgi makinesi şantiyede çalışırken"
+                          width={1600}
+                          height={1200}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-xs leading-5 text-white/70">
+                          <strong className="text-white">Bauer BG 45 BS 95:</strong> 461 kNm tork ile Ø100–Ø150 cm ağır fore kazık ve kaya soketi.
+                        </figcaption>
+                      </figure>
+                      <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/equipment/bauer-bg-28.jpg"
+                          alt="YER6 Geoteknik Bauer BG 28 H PremiumLine fore kazık makinesi"
+                          width={3474}
+                          height={1544}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-xs leading-5 text-white/70">
+                          <strong className="text-white">Bauer BG 28 H PremiumLine:</strong> 277 kNm tork, kılıflı (casing) ve CFA kazık imalatı.
+                        </figcaption>
+                      </figure>
+                      <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/equipment/xcmg-xr220d.jpg"
+                          alt="XCMG XR220D rotary fore kazık makinesi şantiyede kuyu delgisi yaparken"
+                          width={750}
+                          height={562}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-xs leading-5 text-white/70">
+                          <strong className="text-white">XCMG XR220D Rotary Rig:</strong> Yüksek vardiya metrajlı Ø65–Ø100 cm konut ve iksa kazıkları.
+                        </figcaption>
+                      </figure>
+                      <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/projects/ankara-rayli-sistem-iksa.jpg"
+                          alt="Ankara derin kazı sahasında tamamlanmış fore kazık ve 4 sıralı öngermeli ankraj iksa perdesi"
+                          width={1086}
+                          height={1448}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-52 w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-xs leading-5 text-white/70">
+                          <strong className="text-white">Ankara Derin Kazı İksa Perdesi:</strong> Fore kazık, kuşak kirişi ve çok sıralı ankraj sistemi.
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </section>
+
+                  {article.sections.slice(0, 2).map((section, idx) => renderSection(section, idx))}
+                  {interactiveTools}
+                  <EncyclopediaHub sections={article.sections} />
+                  {article.sections.slice(2).map((section, i) => renderSection(section, i + 2))}
                 </>
               ) : (
                 <>

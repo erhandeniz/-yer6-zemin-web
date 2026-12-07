@@ -55,6 +55,7 @@ function buildDistrict(s: DistrictSeed): CityPage {
   const primary = methodLabel(s.methods[0]);
   const secondary = s.methods[1] ? methodLabel(s.methods[1]) : null;
   const methods = Array.from(new Set([...s.methods, "dsm", "fore-kazik", "jet-grout", "zemin-iyilestirme"]));
+  const districtLoc = locative(s.district);
   return {
     slug: s.slug,
     city: `${s.district} (${s.province})`,
@@ -63,7 +64,7 @@ function buildDistrict(s: DistrictSeed): CityPage {
       `${s.district}, ${s.province}: ${s.fault} etkisindeki sahalarda fore kazık, jet grout ve DSM (Deep Soil Mixing) zemin iyileştirme ile ${s.risk} ` +
       `karşısında taşıma gücü ve deprem güvenliği. YER6 saha uygulaması.`.slice(0, 300),
     heroLead:
-      `${locative(s.district)} zemin güçlendirme ve iyileştirme kararı; ${s.fault} kaynaklı sismik etkiler, ${s.soil} yapısı ile ${s.risk} ` +
+      `${districtLoc} zemin güçlendirme ve iyileştirme kararı; ${s.fault} kaynaklı sismik etkiler, ${s.soil} yapısı ile ${s.risk} ` +
       `parametreleri bir arada değerlendirilerek verilmelidir.`,
     soilContext:
       `${s.district} ve çevresinde ${s.soil} koşulları öne çıkar. ${cap(s.risk)}; ` +
@@ -75,7 +76,24 @@ function buildDistrict(s: DistrictSeed): CityPage {
       `${s.district} sahalarında karot/UCS, kolon sürekliliği, bağlayıcı dozajı ve üretim kayıtları; ` +
       `deprem güvenliği ve işletme yüklerine uygun performans için izlenir.`,
     serviceSlugs: methods,
-    articleSlugs: s.articles
+    articleSlugs: s.articles,
+    faq: [
+      {
+        question: `${s.district} (${s.province}) bölgesinde hangi zemin iyileştirme ve fore kazık yöntemi tercih edilir?`,
+        answer:
+          `${districtLoc} öne çıkan ${s.soil} profili ve ${s.risk} nedeniyle projelerde ${primary}${secondary ? ` ile ${secondary}` : ""} ve gerektiğinde DSM veya fore kazık birlikte değerlendirilir. Nihai yöntem, parsel bazlı zemin etüdü (SPT/CPT) ve TBDY 2018 analizine göre belirlenir.`
+      },
+      {
+        question: `${s.district} sahalarında ${s.fault} etkisine karşı hangi kalite kontrol testleri yapılır?`,
+        answer:
+          `YER6 Geoteknik, ${s.district} uygulamalarında jet grout ve DSM kolonlarından tam boy karot ve UCS serbest basınç testi, fore kazıklarda ise ASTM D5882 bütünlük (PIT) ve ultrasonik CSL testleriyle dijital data logger kayıtlarını teslim dosyasında sunar.`
+      },
+      {
+        question: `YER6 Geoteknik ${s.district}, ${s.province} şantiyelerine özmal makine ile doğrudan hizmet veriyor mu?`,
+        answer:
+          `Evet. Ankara merkezli özmal Bauer, Soilmec, Casagrande ve XCMG makine filomuzla ${s.province} ili ve ${s.district} ilçesindeki sanayi, konut ve altyapı projelerine aracı komisyonu olmadan doğrudan mobilizasyon ve 2026 birim fiyat teklifi sunuyoruz.`
+      }
+    ]
   };
 }
 
@@ -303,9 +321,31 @@ const districtSeeds: DistrictSeed[] = [
 
 // Aynı slug'a ait tekrar eden veri satırları tek bir rota üretmelidir. İlk kayıt
 // korunur; böylece içerik/URL değişmeden sitemap ve static params tekilleşir.
-export const districtPages: CityPage[] = Array.from(
-  new Map(districtSeeds.map((seed) => [seed.slug, seed])).values(),
-  buildDistrict
+const uniqueDistrictSeeds: DistrictSeed[] = Array.from(
+  new Map(districtSeeds.map((seed) => [seed.slug, seed])).values()
 );
+
+export const districtPages: CityPage[] = uniqueDistrictSeeds.map(buildDistrict);
 export const districtPaths = districtPages.map((page) => ({ slug: page.slug }));
 export const districtSlugSet = new Set(districtPages.map((page) => page.slug));
+
+const districtProvinceBySlug = new Map<string, string>(
+  uniqueDistrictSeeds.map((seed) => [seed.slug, seed.province])
+);
+
+const districtsByProvinceName = new Map<string, { slug: string; district: string; province: string }[]>();
+for (const seed of uniqueDistrictSeeds) {
+  const list = districtsByProvinceName.get(seed.province) ?? [];
+  list.push({ slug: seed.slug, district: seed.district, province: seed.province });
+  districtsByProvinceName.set(seed.province, list);
+}
+
+export function getParentProvinceNameForDistrict(slug: string): string | undefined {
+  return districtProvinceBySlug.get(slug);
+}
+
+export function getDistrictLinksForProvince(
+  provinceName: string
+): { slug: string; district: string; province: string }[] {
+  return districtsByProvinceName.get(provinceName) ?? [];
+}

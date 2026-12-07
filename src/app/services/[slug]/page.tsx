@@ -19,6 +19,93 @@ export function generateStaticParams() {
   return getServicePaths();
 }
 
+type ServiceMediaConfig = {
+  ogImage: string;
+  width: number;
+  height: number;
+  alt: string;
+  schemaImages: string[];
+};
+
+function getServiceMedia(slug: string, title: string): ServiceMediaConfig {
+  const aydinCalisma = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
+  const aydinTest = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-test-alma.jpg`;
+  const aydinKolon = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-aciga-cikarilan-kolon.jpg`;
+  const bursaJet = `${siteConfig.siteUrl}/images/projects/bursa-yunuseli-nida-evleri/bursa-yunuseli-nida-evleri-jet-grout-hero.webp`;
+  const bauer45 = `${siteConfig.siteUrl}/images/equipment/bauer-bg-45.jpg`;
+  const bauer28 = `${siteConfig.siteUrl}/images/equipment/bauer-bg-28.jpg`;
+  const xcmg220 = `${siteConfig.siteUrl}/images/equipment/xcmg-xr220d.jpg`;
+  const ankaraIksa = `${siteConfig.siteUrl}/images/projects/ankara-rayli-sistem-iksa.jpg`;
+  const casagrande = `${siteConfig.siteUrl}/images/equipment/casagrande-c6-xp-2.jpg`;
+  const soilmecPump = `${siteConfig.siteUrl}/images/equipment/soilmec-5t-400j-pump.jpg`;
+  const soilmecPlant = `${siteConfig.siteUrl}/images/equipment/soilmec-gm-25-mixing-plant.jpg`;
+
+  if (slug === "fore-kazik" || slug === "cfa-kazik" || slug === "kazik-yukleme-testleri") {
+    return {
+      ogImage: bauer45,
+      width: 1600,
+      height: 1200,
+      alt: `${title} — YER6 Geoteknik Bauer BG 45 fore kazık delgi makinesi şantiye uygulaması`,
+      schemaImages: [bauer45, bauer28, xcmg220, ankaraIksa]
+    };
+  }
+
+  if (slug === "dsm" || slug === "deep-soil-mixing") {
+    return {
+      ogImage: bursaJet,
+      width: 1320,
+      height: 742,
+      alt: `${title} — YER6 Geoteknik Bursa şantiyesinde çimento silosu ve zemin iyileştirme santrali`,
+      schemaImages: [bursaJet, aydinCalisma, soilmecPump, soilmecPlant]
+    };
+  }
+
+  if (
+    slug === "ankraj" ||
+    slug === "iksa-sistemleri" ||
+    slug === "diafram-duvar" ||
+    slug === "palplans" ||
+    slug === "zemin-civisi" ||
+    slug === "puskurtme-beton"
+  ) {
+    return {
+      ogImage: ankaraIksa,
+      width: 1086,
+      height: 1448,
+      alt: `${title} — YER6 Geoteknik Ankara derin kazı ankrajlı iksa perdesi uygulaması`,
+      schemaImages: [ankaraIksa, bauer45, casagrande, aydinCalisma]
+    };
+  }
+
+  if (slug === "mini-kazik") {
+    return {
+      ogImage: casagrande,
+      width: 843,
+      height: 1500,
+      alt: `${title} — YER6 Geoteknik Casagrande C6 XP-2 mini kazık ve ankraj makinesi`,
+      schemaImages: [casagrande, aydinCalisma, ankaraIksa, bauer28]
+    };
+  }
+
+  if (slug === "zemin-etudu" || slug === "geoteknik-danismanlik") {
+    return {
+      ogImage: aydinTest,
+      width: 1600,
+      height: 1200,
+      alt: `${title} — YER6 Geoteknik Aydın İncirliova sahasında zemin iyileştirme ve saha kalite kontrolü`,
+      schemaImages: [aydinTest, aydinCalisma, aydinKolon, bursaJet]
+    };
+  }
+
+  return {
+    ogImage: aydinCalisma,
+    width: 1600,
+    height: 1200,
+    alt: `${title} — YER6 Geoteknik Aydın İncirliova şantiyesinde zemin iyileştirme uygulaması`,
+    schemaImages: [aydinCalisma, aydinTest, aydinKolon, bursaJet]
+  };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
@@ -97,6 +184,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "Palplanş firmaları arasında YER6; Larssen çelik palplanş profilleri, vibro çakıcı ve hidrolik presleme ile su geçirimsiz çelik iksa perdesi ve derin kazı destek sistemleri imalatı yapar."
   };
   const description = serviceMetaDescriptions[service.slug] ?? schemaDescription;
+  const media = getServiceMedia(service.slug, service.title);
 
   return {
     title: {
@@ -108,16 +196,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: { "tr-TR": canonical }
     },
     openGraph: {
+      siteName: "YER6 Geoteknik",
       title: seoTitle,
       description,
       url: canonical,
       locale: "tr_TR",
-      type: "website"
+      type: "website",
+      images: [
+        {
+          url: media.ogImage,
+          width: media.width,
+          height: media.height,
+          alt: media.alt
+        }
+      ]
     },
     twitter: {
       card: "summary_large_image",
       title: seoTitle,
-      description
+      description,
+      images: [media.ogImage]
     }
   };
 }
@@ -134,12 +232,14 @@ export default async function ServiceDetailPage({ params }: Props) {
     service.slug,
     `${service.summary} ${service.title}, zemin güçlendirme ve zemin iyileştirme projelerinde saha verisi, kalite kontrol ve teknik raporlama ile uygulanır.`
   );
+  const media = getServiceMedia(service.slug, service.title);
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${canonical}#service`,
     name: service.title,
     description,
+    image: media.schemaImages,
     url: canonical,
     serviceType: service.title,
     category: "Zemin Güçlendirme ve Geoteknik Mühendislik",

@@ -130,7 +130,7 @@ export function ContractorAuthoritySections({ slug }: { slug: string }) {
             </h2>
           </div>
           <p className="mt-3 text-sm leading-7 text-white/70">
-            Türkiye genelinde <strong>fore kazık firmaları</strong> ve <strong>fore kazık yapan firmalar</strong> araştırılırken, yalnızca birim metre fiyatına odaklanmak şantiyede kuyu göçmesi, soğuk derz, yetersiz kaya soketi ve makine arıza duruşları gibi ağır maliyet riskleri doğurur. YER6 Geoteknik; özmal <strong>Bauer BG 45 BS 95 (461 kNm tork)</strong>, <strong>Bauer BG 28 H PremiumLine (277 kNm tork)</strong>, <strong>Bauer BG 18 H</strong> ve <strong>XCMG XR220D</strong> rotary delgi filosuyla aracı taşeron komisyonu olmaksızın doğrudan ana yüklenici ve yatırımcılara anahtar teslim derin temel ve iksa taahhüdü sunar.
+            Türkiye genelinde <strong>fore kazık firmaları</strong>, kurumsal bir <strong>fore kazık firması</strong> veya <strong>fore kazık yapan firmalar</strong> araştırılırken, yalnızca birim metre fiyatına odaklanmak şantiyede kuyu göçmesi, soğuk derz, yetersiz kaya soketi ve makine arıza duruşları gibi ağır maliyet riskleri doğurur. YER6 Geoteknik; özmal <strong>Bauer BG 45 BS 95 (461 kNm tork)</strong>, <strong>Bauer BG 28 H PremiumLine (277 kNm tork)</strong>, <strong>Bauer BG 18 H</strong> ve <strong>XCMG XR220D</strong> rotary delgi filosuyla aracı taşeron komisyonu olmaksızın doğrudan ana yüklenici ve yatırımcılara anahtar teslim derin temel ve iksa taahhüdü sunar.
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">

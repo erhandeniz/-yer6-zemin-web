@@ -13,7 +13,7 @@
  *                            altyapı ve toplu konut hacmi
  *  - soilRisk          0-15  Alüvyon havza, yüksek yeraltı suyu, sıvılaşma
  *                            potansiyeli, kıyı dolgusu
- *  - mobilization      0-10  YER6'nın Gölbaşı/Ankara üssünden ekip ve makine
+ *  - mobilization      0-10  YER6'nın İvedik OSB / Yenimahalle, Ankara üssünden ekip ve makine
  *                            mobilizasyon kolaylığı (mesafe + karayolu ekseni)
  *
  * NOT: Bu puanlar ticari önceliklendirme içindir; bir sahanın zemin sınıfını

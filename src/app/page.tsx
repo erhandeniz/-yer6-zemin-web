@@ -6,6 +6,7 @@ const pageUrl = `${siteConfig.siteUrl}/`;
 const homeTitle = "Zemin İyileştirme, Fore Kazık, Jet Grout ve DSM | YER6";
 const homeDescription =
   "Zemin iyileştirme, zemin güçlendirme, jet grout, DSM ve fore kazıkta Türkiye geneli özmal makine parkı ve saha uygulaması. YER6 Geoteknik'ten teklif alın.";
+const homeShareImage = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
 
 export const metadata: Metadata = {
   title: {
@@ -27,12 +28,21 @@ export const metadata: Metadata = {
     description: homeDescription,
     url: pageUrl,
     type: "website",
-    locale: "tr_TR"
+    locale: "tr_TR",
+    images: [
+      {
+        url: homeShareImage,
+        width: 1600,
+        height: 1200,
+        alt: "YER6 Geoteknik Aydın İncirliova şantiyesinde jet grout zemin iyileştirme uygulaması"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: homeTitle,
-    description: homeDescription
+    description: homeDescription,
+    images: [homeShareImage]
   }
 };
 
@@ -44,6 +54,13 @@ const homeWebPageSchema = {
   name: homeTitle,
   description: homeDescription,
   inLanguage: "tr-TR",
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: homeShareImage,
+    width: 1600,
+    height: 1200,
+    caption: "YER6 Geoteknik Aydın İncirliova şantiyesinde jet grout zemin iyileştirme uygulaması"
+  },
   isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
   publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
   about: {

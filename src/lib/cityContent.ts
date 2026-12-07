@@ -60,9 +60,9 @@ export const cityPages: CityPage[] = [
     recommendedApproach:
       "Su kontrolü gereken alanlarda jet grout ve enjeksiyon; oturma kontrolü gereken geniş parsellerde ise zemine uygun iyileştirme yöntemi seçimi kriterlerine göre DSM zemin iyileştirme tercih edilebilir.",
     qualityFocus:
-      "İzmir sahalarında basins kayıtları, kolon çapı doğrulaması ve yeraltı suyu davranışı kalite kabul sürecinin ana parçalarıdır.",
+      "İzmir sahalarında basınç kayıtları, kolon çapı doğrulaması ve yeraltı suyu davranışı kalite kabul sürecinin ana parçalarıdır.",
     serviceSlugs: ["jet-grout", "dsm", "fore-kazik", "zemin-iyilestirme"],
-    articleSlugs: ["jet-grout-hangi-zeminlerde-uygulanir", "jet-grout-kalite-kontrol", "dsm-nasil-uygulanir", "sivilasma-riskine-karsi-zemin-guclendirme"]
+    articleSlugs: ["fore-kazik-nedir", "fore-kazik-maliyeti", "jet-grout-hangi-zeminlerde-uygulanir", "jet-grout-kalite-kontrol", "dsm-nasil-uygulanir", "sivilasma-riskine-karsi-zemin-guclendirme"]
   },
   {
     slug: "istanbul-zemin-guclendirme",
@@ -1536,6 +1536,13 @@ const cityEnrichmentList: CityEnrichment[] = [
         ]
       }
       ,{
+        heading: "İzmir Fore Kazık Firması ve Derin Temel Uygulamaları (TS EN 1536)",
+        body: [
+          "İzmir'de Bayraklı, Bornova, Karşıyaka, Çiğli, Aliağa ve Torbalı gibi alüvyon kalınlığının yüksek ve yeraltı su seviyesinin yüzeye yakın olduğu parsellerde güvenilir bir İzmir fore kazık firması seçimi yapı güvenliğinin temel belirleyicisidir. YER6 Geoteknik, İzmir fore kazık firmaları arasında kendi özmal Bauer BG 45 (461 kNm), Bauer BG 28 H (277 kNm) ve XCMG XR220D rotary delgi parkuruyla Ø65 cm'den Ø150 cm'ye kadar kılıflı (casing) ve bentonit/polimer destekli fore kazık imalatını TS EN 1536 ve TBDY 2018 standartlarında gerçekleştirir.",
+          "İzmir derin kazı iksa perdelerinde kesişen/teğet fore kazık ve öngermeli ankraj kombinasyonları; konut kuleleri, liman, OSB ve sanayi tesislerinde ise ana kayaya soketli kazıklı radye temeller tremi betonlama disiplini, PIT bütünlük testi ve ultrasonik CSL kontrolleriyle eksiksiz belgelenerek teslim edilir."
+        ]
+      }
+      ,{
         heading: "İzmir jet grout, fore kazık, DSM ve ankraj uygulamaları",
         body: [
           "İzmir genelinde jet grout zemin iyileştirme, fore kazık imalatı, DSM (derin zemin karıştırma) ve ankrajlı iksa sistemleri; zemin etüdü verisine göre projelendirilir. YER6; keşif, geoteknik tasarım ve saha uygulamasını tek elden yürütür.",
@@ -1544,6 +1551,21 @@ const cityEnrichmentList: CityEnrichment[] = [
       }
     ],
     faq: [
+      {
+        question: "İzmir'de fore kazık metre fiyatları ve maliyeti nasıl belirlenir?",
+        answer:
+          "İzmir'de fore kazık birim metre fiyatı; kazık çapı (Ø65–Ø120 cm), delgi derinliği, körfez alüvyonunda tam boy muhafaza borusu (casing) veya bentonit ihtiyacı, kaya soketi sertliği ve toplam metraja göre belirlenir. Zemin etüt raporunuzu paylaşarak 2026 özmal makine birim fiyat teklifimizi alabilirsiniz."
+      },
+      {
+        question: "İzmir Bayraklı, Çiğli ve Aliağa alüvyon zeminlerinde kılıflı fore kazık mı gerekir?",
+        answer:
+          "Yüksek yeraltı suyu ve gevşek kum-silt katmanlarının bulunduğu Bayraklı, Çiğli, Karşıyaka ve Aliağa sahalarında kuyu cidarının göçmesini önlemek için tam boy çelik muhafaza borusu (casing) veya kontrollü polimer/bentonit sirkülasyonu ile tremi betonlama uygulanır."
+      },
+      {
+        question: "İzmir fore kazık firması seçerken hangi kalite kontrol belgeleri istenmelidir?",
+        answer:
+          "Makine tork kapasitesi, beton slump/basınç küp sonuçları, tremi betonlama kayıtları ve imalat sonrası her kazık için ASTM D5882 Düşük Gerinimli Bütünlük Testi (PIT) ile büyük çaplı kazıklarda CSL ultrasonik raporları mutlaka teslim dosyasında yer almalıdır."
+      },
       {
         question: "İzmir'de sıvılaşma riski nasıl azaltılır?",
         answer:
@@ -4212,6 +4234,13 @@ const cityEnrichmentList: CityEnrichment[] = [
         ]
       }
       ,{
+        heading: "İzmir Fore Kazık Firması ve Derin Temel Uygulamaları (TS EN 1536)",
+        body: [
+          "İzmir'de Bayraklı, Bornova, Karşıyaka, Çiğli, Aliağa ve Torbalı gibi alüvyon kalınlığının yüksek ve yeraltı su seviyesinin yüzeye yakın olduğu parsellerde güvenilir bir İzmir fore kazık firması seçimi yapı güvenliğinin temel belirleyicisidir. YER6 Geoteknik, İzmir fore kazık firmaları arasında kendi özmal Bauer BG 45 (461 kNm), Bauer BG 28 H (277 kNm) ve XCMG XR220D rotary delgi parkuruyla Ø65 cm'den Ø150 cm'ye kadar kılıflı (casing) ve bentonit/polimer destekli fore kazık imalatını TS EN 1536 ve TBDY 2018 standartlarında gerçekleştirir.",
+          "İzmir derin kazı iksa perdelerinde kesişen/teğet fore kazık ve öngermeli ankraj kombinasyonları; konut kuleleri, liman, OSB ve sanayi tesislerinde ise ana kayaya soketli kazıklı radye temeller tremi betonlama disiplini, PIT bütünlük testi ve ultrasonik CSL kontrolleriyle eksiksiz belgelenerek teslim edilir."
+        ]
+      }
+      ,{
         heading: "İzmir jet grout, fore kazık, DSM ve ankraj uygulamaları",
         body: [
           "İzmir genelinde jet grout zemin iyileştirme, fore kazık imalatı, DSM (derin zemin karıştırma) ve ankrajlı iksa sistemleri; zemin etüdü verisine göre projelendirilir. YER6; keşif, geoteknik tasarım ve saha uygulamasını tek elden yürütür.",
@@ -4220,6 +4249,21 @@ const cityEnrichmentList: CityEnrichment[] = [
       }
     ],
     faq: [
+      {
+        question: "İzmir'de fore kazık metre fiyatları ve maliyeti nasıl belirlenir?",
+        answer:
+          "İzmir'de fore kazık birim metre fiyatı; kazık çapı (Ø65–Ø120 cm), delgi derinliği, körfez alüvyonunda tam boy muhafaza borusu (casing) veya bentonit ihtiyacı, kaya soketi sertliği ve toplam metraja göre belirlenir. Zemin etüt raporunuzu paylaşarak 2026 özmal makine birim fiyat teklifimizi alabilirsiniz."
+      },
+      {
+        question: "İzmir Bayraklı, Çiğli ve Aliağa alüvyon zeminlerinde kılıflı fore kazık mı gerekir?",
+        answer:
+          "Yüksek yeraltı suyu ve gevşek kum-silt katmanlarının bulunduğu Bayraklı, Çiğli, Karşıyaka ve Aliağa sahalarında kuyu cidarının göçmesini önlemek için tam boy çelik muhafaza borusu (casing) veya kontrollü polimer/bentonit sirkülasyonu ile tremi betonlama uygulanır."
+      },
+      {
+        question: "İzmir fore kazık firması seçerken hangi kalite kontrol belgeleri istenmelidir?",
+        answer:
+          "Makine tork kapasitesi, beton slump/basınç küp sonuçları, tremi betonlama kayıtları ve imalat sonrası her kazık için ASTM D5882 Düşük Gerinimli Bütünlük Testi (PIT) ile büyük çaplı kazıklarda CSL ultrasonik raporları mutlaka teslim dosyasında yer almalıdır."
+      },
       {
         question: "İzmir'de sıvılaşma riski nasıl azaltılır?",
         answer:
@@ -4478,7 +4522,11 @@ export function getCityPageBySlug(slug: string) {
   const enrichment = cityEnrichment[slug];
   const merged = enrichment ? { ...page, ...enrichment } : page;
   const fullCityTitle = `${merged.city} Zemin İyileştirme, Fore Kazık, Jet Grout ve DSM Firmaları | YER6`;
-  const fullCityDescription = `${merged.city} fore kazık, jet grout ve DSM (Deep Soil Mixing) zemin iyileştirme yapan firmalar arasında YER6; OSB sanayi ve konutlarda anahtar teslim taahhüt sunar.`;
+  const fallbackCityDescription = `${merged.city} fore kazık, jet grout ve DSM (Deep Soil Mixing) zemin iyileştirme yapan firmalar arasında YER6; OSB sanayi ve konutlarda anahtar teslim taahhüt sunar.`;
+  const fullCityDescription =
+    merged.description && merged.description.trim().length > 0
+      ? merged.description
+      : fallbackCityDescription;
   const normalizedServiceSlugs = Array.from(
     new Set([
       "zemin-iyilestirme",

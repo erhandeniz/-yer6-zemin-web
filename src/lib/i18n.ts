@@ -23,7 +23,7 @@ export const dictionary = {
     /* ── HERO ── */
     heroBadge: "Türkiye Geneli Geoteknik Mühendislik ve Saha Uygulaması",
     slogan: "Geleceğin Yapıları Güçlü Zeminlerle Başlar",
-    heroLead: "YER6; jet grout, DSM, fore kazık, ankraj ve iksa sistemlerinde kendi yüksek kapasiteli makine parkı ve uzman mühendislik kadrosuyla uluslararası standartlarda zemin güçlendirme çözümleri sunar.",
+    heroLead: "YER6; zemin iyileştirme, zemin güçlendirme, jet grout, DSM, fore kazık, ankraj ve iksa sistemlerinde kendi yüksek kapasiteli makine parkı ve uzman mühendislik kadrosuyla uluslararası standartlarda saha uygulamaları sunar.",
     explore: "Referans Projeleri İncele",
     calculator: "Ön Maliyet Hesaplama",
     call: "Teknik Ön Değerlendirme Talebi",

@@ -181,7 +181,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
 
   // Bu hizmete karşılık gelen hesaplama aracı (yoksa kart gösterilmez).
   const calculatorTool = initialTool ? (getCalculatorTool(activeToolSlug) || initialTool) : undefined;
-  const deferToolsForSeo = service.slug === "zemin-iyilestirme";
+  const deferToolsForSeo = service.slug === "zemin-iyilestirme" || service.slug === "fore-kazik";
   const relatedArticles = (serviceArticleMap[service.slug] ?? [])
     .map((articleSlug) => publishedKnowledgeArticles.find((article) => article.slug === articleSlug))
     .filter((article): article is (typeof publishedKnowledgeArticles)[number] => Boolean(article));
@@ -203,9 +203,11 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
             İnteraktif Saha Aracı
           </span>
           <h2 className="mt-1 text-2xl font-bold text-white">
-            {deferToolsForSeo
+            {service.slug === "zemin-iyilestirme"
               ? "2026 Zemin İyileştirme Metraj ve Ön Maliyet Hesaplayıcı"
-              : "2026 Metraj ve Ön Maliyet Hesaplayıcı"}
+              : service.slug === "fore-kazik"
+                ? "2026 Fore Kazık Metraj ve Ön Maliyet Hesaplayıcı"
+                : "2026 Metraj ve Ön Maliyet Hesaplayıcı"}
           </h2>
           <p className="mt-1 text-sm text-white/70">
             Projenizde hangi yöntemi hesaplamak istiyorsanız butondan seçin; çap, boy ve adet verilerini girerek anlık maliyeti hesaplayın.
@@ -303,8 +305,38 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                       YER6 Geoteknik Doğrudan Uygulayıcı Müteahhitlik Birimleri
                     </p>
                     <p className="mt-2 text-xs leading-6 text-white/70">
-                      Türkiye genelinde <strong>zemin iyileştirme firmaları</strong> arasında kendi özmal Bauer, Soilmec, Casagrande ve XCMG makine parkuruyla aracısız taahhüt veren YER6 Geoteknik; projenizin zemin sınıfına (ZD, ZE, ZF) göre aşağıdaki 6 ana disiplini tek merkezden projelendirir ve sahada uygular:
+                      Türkiye genelinde <strong>zemin iyileştirme firmaları</strong> ve kurumsal <strong>zemin iyileştirme firması</strong> arayan projelerde kendi özmal Bauer, Soilmec, Casagrande ve XCMG makine parkuruyla aracısız taahhüt veren YER6 Geoteknik; projenizin zemin sınıfına (ZD, ZE, ZF) göre aşağıdaki 6 ana disiplini tek merkezden projelendirir ve sahada uygular:
                     </p>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                      <figure className="overflow-hidden rounded-xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg"
+                          alt="Aydın İncirliova Meydan ve Otopark şantiyesinde YER6 jet grout zemin iyileştirme uygulaması"
+                          width={1600}
+                          height={1200}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-44 w-full object-cover"
+                        />
+                        <figcaption className="px-3.5 py-2 text-[11px] text-white/70">
+                          Aydın İncirliova Meydan &amp; Otopark — Gerçek YER6 jet grout şantiyesi
+                        </figcaption>
+                      </figure>
+                      <figure className="overflow-hidden rounded-xl border border-white/10 bg-black/30">
+                        <img
+                          src="/images/projects/bursa-yunuseli-nida-evleri/bursa-yunuseli-nida-evleri-jet-grout-hero.webp"
+                          alt="Bursa Yunuseli Nida Evleri şantiyesinde YER6 Soilmec 5T-400J pompa ve çimento silosu"
+                          width={1320}
+                          height={742}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-44 w-full object-cover"
+                        />
+                        <figcaption className="px-3.5 py-2 text-[11px] text-white/70">
+                          Bursa Yunuseli Nida Evleri — 6.200 m zemin iyileştirme santrali
+                        </figcaption>
+                      </figure>
+                    </div>
                     <div className="mt-4 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 text-xs font-semibold">
                       <Link href="/services/fore-kazik/" className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-gold-200 hover:border-gold-300/40 hover:bg-white/10 transition">
                         &rarr; Fore Kazık Firmaları &amp; Derin Temel
@@ -325,6 +357,16 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                         &rarr; Taş Kolon &amp; Sıvılaşma Önleme
                       </Link>
                     </div>
+                  </div>
+                )}
+                {service.slug === "fore-kazik" && (
+                  <div className="mt-6 rounded-2xl border border-gold-300/20 bg-white/[0.03] p-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
+                      Türkiye Geneli Doğrudan Uygulayıcı Fore Kazık Firması
+                    </p>
+                    <p className="mt-2 text-xs leading-6 text-white/75">
+                      Türkiye&apos;nin 81 ilinde <strong>fore kazık firmaları</strong> ve güvenilir bir <strong>fore kazık firması</strong> arayan ana yüklenici, sanayi yatırımcısı ve müteahhitlere; aracısız kendi özmal Bauer BG 45, BG 28 H, BG 18 H ve XCMG XR220D filosuyla hizmet veren <strong>fore kazık yapan firmalar</strong> arasında doğrudan saha taahhüdü sunuyoruz.
+                    </p>
                   </div>
                 )}
                 {serviceGuideMap[service.slug] && (
@@ -384,6 +426,9 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                   </a>
                 </div>
               </div>
+
+              {/* Fore Kazık sayfasında 2026 Fiyat Tablosu ve Seçim Rehberi üst vitrinde yer alır */}
+              {service.slug === "fore-kazik" && <ContractorAuthoritySections slug={service.slug} />}
 
               {/* Uygulama Alanları */}
               {"applications" in service && service.applications && service.applications.length > 0 && (
@@ -482,19 +527,41 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                     Derin temel, iksa ve ağır geoteknik projeleriniz için YER6 bünyesindeki yüksek torklu rotary delgi makineleri
                   </p>
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                      <h3 className="font-semibold text-white text-base">Bauer BG 45 BS 95</h3>
-                      <p className="mt-1 text-xs text-gold-200">461 kNm Tork · 100 m Delgi Derinliği</p>
-                      <p className="mt-2 text-xs leading-5 text-white/65">
-                        Büyük çaplı kılıflı/kılıfsız fore kazık, baret kazık ve derin temeller için yüksek kapasiteli Alman mühendisliği.
-                      </p>
+                    <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                      <img
+                        src="/images/equipment/bauer-bg-45.jpg"
+                        alt="YER6 Geoteknik Bauer BG 45 BS 95 fore kazık delgi makinesi şantiyede"
+                        width={1600}
+                        height={1200}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-44 w-full object-cover"
+                      />
+                      <div className="p-5">
+                        <h3 className="font-semibold text-white text-base">Bauer BG 45 BS 95</h3>
+                        <p className="mt-1 text-xs text-gold-200">461 kNm Tork · 100 m Delgi Derinliği</p>
+                        <p className="mt-2 text-xs leading-5 text-white/65">
+                          Büyük çaplı kılıflı/kılıfsız fore kazık, baret kazık ve derin temeller için yüksek kapasiteli Alman mühendisliği.
+                        </p>
+                      </div>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                      <h3 className="font-semibold text-white text-base">Bauer BG 28 H PremiumLine</h3>
-                      <p className="mt-1 text-xs text-gold-200">277 kNm Tork · 65,7 m Delgi Derinliği</p>
-                      <p className="mt-2 text-xs leading-5 text-white/65">
-                        Orta ve ağır zemin koşullarında yüksek imalat hızı ve hassas dikey tolerans sağlayan rotary delgi makinesi.
-                      </p>
+                    <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                      <img
+                        src="/images/equipment/bauer-bg-28.jpg"
+                        alt="YER6 Geoteknik Bauer BG 28 H PremiumLine fore kazık delgi makinesi"
+                        width={3474}
+                        height={1544}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-44 w-full object-cover"
+                      />
+                      <div className="p-5">
+                        <h3 className="font-semibold text-white text-base">Bauer BG 28 H PremiumLine</h3>
+                        <p className="mt-1 text-xs text-gold-200">277 kNm Tork · 65,7 m Delgi Derinliği</p>
+                        <p className="mt-2 text-xs leading-5 text-white/65">
+                          Orta ve ağır zemin koşullarında yüksek imalat hızı ve hassas dikey tolerans sağlayan rotary delgi makinesi.
+                        </p>
+                      </div>
                     </div>
                   </div>
                   <div className="mt-5 text-right">
@@ -513,19 +580,41 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                     TS EN 12716 ve TBDY 2018 standartlarında zemin iyileştirme ve sıvılaşma önleme kolonları teşkili için YER6 makine filosu
                   </p>
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                      <h3 className="font-semibold text-white text-base">Soilmec SM-14 Delgi Makinesi</h3>
-                      <p className="mt-1 text-xs text-gold-200">14 Ton · Modüler Hidrolik Tij Sistemi</p>
-                      <p className="mt-2 text-xs leading-5 text-white/65">
-                        Dar şehir içi şantiyelerde, kentsel dönüşüm alanlarında ve sanayi sahalarında yüksek hızlı jet grout ve mikro kazık delgisi.
-                      </p>
+                    <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                      <img
+                        src="/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg"
+                        alt="Aydın İncirliova Meydan ve Yeraltı Otoparkı şantiyesinde YER6 jet grout delgi makinesi"
+                        width={1600}
+                        height={1200}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-44 w-full object-cover"
+                      />
+                      <div className="p-5">
+                        <h3 className="font-semibold text-white text-base">Soilmec SM-14 Delgi Makinesi</h3>
+                        <p className="mt-1 text-xs text-gold-200">14 Ton · Modüler Hidrolik Tij Sistemi</p>
+                        <p className="mt-2 text-xs leading-5 text-white/65">
+                          Dar şehir içi şantiyelerde, kentsel dönüşüm alanlarında ve sanayi sahalarında yüksek hızlı jet grout ve mikro kazık delgisi.
+                        </p>
+                      </div>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                      <h3 className="font-semibold text-white text-base">Soilmec 5T-400J / Metax Pompa</h3>
-                      <p className="mt-1 text-xs text-gold-200">400-600 Bar Hidrolik Basınç · 450 L/dk Debi</p>
-                      <p className="mt-2 text-xs leading-5 text-white/65">
-                        Zemin matrisini parçalayarak homojen soilcrete kolonları oluşturan dijital basınç ve debi kontrollü yüksek basınç enjeksiyon santrali.
-                      </p>
+                    <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                      <img
+                        src="/images/equipment/soilmec-5t-400j-pump.jpg"
+                        alt="Konteyner içi Soilmec 5T-400J yüksek basınçlı jet grout pompası"
+                        width={1448}
+                        height={1086}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-44 w-full object-cover"
+                      />
+                      <div className="p-5">
+                        <h3 className="font-semibold text-white text-base">Soilmec 5T-400J / Metax Pompa</h3>
+                        <p className="mt-1 text-xs text-gold-200">400-600 Bar Hidrolik Basınç · 450 L/dk Debi</p>
+                        <p className="mt-2 text-xs leading-5 text-white/65">
+                          Zemin matrisini parçalayarak homojen soilcrete kolonları oluşturan dijital basınç ve debi kontrollü yüksek basınç enjeksiyon santrali.
+                        </p>
+                      </div>
                     </div>
                   </div>
                   <div className="mt-5 text-right">
@@ -536,8 +625,8 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                 </div>
               )}
 
-              {/* Fore Kazık, Jet Grout, DSM, Ankraj ve Mini Kazık Yapan Firmalar Otorite Modülü */}
-              <ContractorAuthoritySections slug={service.slug} />
+              {/* Jet Grout, DSM, Ankraj ve Mini Kazık Yapan Firmalar Otorite Modülü (fore-kazik üstte yer alır) */}
+              {service.slug !== "fore-kazik" && <ContractorAuthoritySections slug={service.slug} />}
 
               {/* ZEMİN İYİLEŞTİRME KÜRESEL GEOTEKNİK MEGA-HUB (Google #1 Dominance Section) */}
               {service.slug === "zemin-iyilestirme" && (
@@ -1004,6 +1093,8 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
                               <img
                                 src={project.image}
                                 alt={imageAlt}
+                                width={640}
+                                height={480}
                                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                                 loading="lazy"
                                 decoding="async"

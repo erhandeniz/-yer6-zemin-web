@@ -7,15 +7,31 @@ import { CALCULATOR_TOOLS } from "@/lib/calculators";
 
 const baseUrl = siteConfig.siteUrl;
 const contentReviewDate = new Date("2026-11-08T00:00:00+03:00");
-const homeReviewDate = new Date("2026-11-26T00:00:00+03:00");
+const faz2ReleaseDate = new Date("2026-12-07T00:00:00+03:00");
+const homeReviewDate = faz2ReleaseDate;
 const serviceReviewDates: Partial<Record<string, Date>> = {
-  "zemin-iyilestirme": new Date("2026-11-26T00:00:00+03:00"),
-  "fore-kazik": new Date("2026-11-26T00:00:00+03:00"),
-  "cfa-kazik": new Date("2026-11-27T00:00:00+03:00"),
-  "jet-grout": new Date("2026-11-26T00:00:00+03:00"),
-  dsm: new Date("2026-11-26T00:00:00+03:00"),
-  ankraj: new Date("2026-11-26T00:00:00+03:00"),
-  "mini-kazik": new Date("2026-11-26T00:00:00+03:00")
+  "zemin-iyilestirme": faz2ReleaseDate,
+  "fore-kazik": faz2ReleaseDate,
+  "cfa-kazik": faz2ReleaseDate,
+  "jet-grout": faz2ReleaseDate,
+  dsm: faz2ReleaseDate,
+  ankraj: faz2ReleaseDate,
+  "mini-kazik": faz2ReleaseDate,
+  "iksa-sistemleri": faz2ReleaseDate,
+  "zemin-guclendirme": faz2ReleaseDate,
+  "tas-kolon": faz2ReleaseDate,
+  "diafram-duvar": faz2ReleaseDate,
+  "bina-alti-jet-grout": faz2ReleaseDate,
+  palplans: faz2ReleaseDate,
+  "zemin-civisi": faz2ReleaseDate,
+  "puskurtme-beton": faz2ReleaseDate,
+  "kazik-yukleme-testleri": faz2ReleaseDate,
+  "zemin-etudu": faz2ReleaseDate,
+  "geoteknik-danismanlik": faz2ReleaseDate
+};
+const articleReviewDates: Partial<Record<string, Date>> = {
+  "zemin-iyilestirme-yontemleri": faz2ReleaseDate,
+  "fore-kazik-maliyeti": faz2ReleaseDate
 };
 const calculatorReviewDates: Partial<Record<string, Date>> = {
   "cfa-kazik-maliyet-hesaplama": new Date("2026-11-27T00:00:00+03:00")
@@ -55,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...orderedCityPages.map((page) => ({
       url: withTrailingSlash(`/sehirler/${page.slug}`),
-      lastModified: contentReviewDate,
+      lastModified: faz2ReleaseDate,
       changeFrequency: "monthly" as const,
       // Öncelikli iller daima önde ve daha yüksek öncelikle listelenir.
       priority: featuredCitySlugs.includes(page.slug) ? 0.9 : 0.7
@@ -70,7 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((article) => article.slug !== "yer-alti-zemin-iyilestirme")
       .map((article) => ({
         url: withTrailingSlash(`/knowledge/${article.slug}`),
-        lastModified: new Date(`${article.updatedAt}T00:00:00+03:00`),
+        lastModified: articleReviewDates[article.slug] ?? new Date(`${article.updatedAt}T00:00:00+03:00`),
         changeFrequency: "weekly" as const,
         priority: 0.85
       }))

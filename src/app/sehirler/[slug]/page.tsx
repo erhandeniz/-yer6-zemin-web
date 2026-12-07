@@ -8,7 +8,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
-import { getCityPageBySlug, getCityPaths, featuredCityPages } from "@/lib/cityContent";
+import { getCityPageBySlug, getCityPaths, featuredCityPages, cityPages } from "@/lib/cityContent";
+import {
+  getParentProvinceNameForDistrict,
+  getDistrictLinksForProvince
+} from "@/lib/districtContent";
+import { getCityReferenceMedia, getRegionalNeighborSlugs } from "@/lib/cityMediaAndLinks";
 import { allServices } from "@/lib/content";
 import { siteConfig } from "@/lib/siteConfig";
 import { publishedKnowledgeArticles } from "@/data/knowledge";
@@ -30,6 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const pageUrl = `${siteConfig.siteUrl}/sehirler/${cityPage.slug}/`;
+  const parentProvinceName = getParentProvinceNameForDistrict(cityPage.slug);
+  const parentProvince = parentProvinceName
+    ? cityPages.find((p) => p.city === parentProvinceName)
+    : undefined;
+  const mediaProvinceSlug = parentProvince?.slug ?? cityPage.slug;
+  const refMedia = getCityReferenceMedia(mediaProvinceSlug, cityPage.city);
+  const shareTitle = cityPage.title.includes("YER6") ? cityPage.title : `${cityPage.title} | YER6`;
 
   return {
     // Şehir/ilçe başlıkları kendi içinde zaten şehir adını, "zemin güçlendirme"
@@ -44,18 +56,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: { "tr-TR": pageUrl }
     },
     openGraph: {
-      title: `${cityPage.title} | YER6`,
+      siteName: "YER6 Geoteknik",
+      title: shareTitle,
       description: cityPage.description,
       url: pageUrl,
       type: "website",
-      locale: "tr_TR"
+      locale: "tr_TR",
+      images: [
+        {
+          url: refMedia.ogImageUrl,
+          width: refMedia.ogWidth,
+          height: refMedia.ogHeight,
+          alt: refMedia.imageAlt
+        }
+      ]
     },
     // Şehir sayfaları kök layout'un genel Twitter başlığını devralıyordu;
     // paylaşımda ve bazı tarayıcı önizlemelerinde şehir/hizmet kaybolmasın.
     twitter: {
       card: "summary_large_image",
-      title: `${cityPage.title} | YER6`,
-      description: cityPage.description
+      title: shareTitle,
+      description: cityPage.description,
+      images: [refMedia.ogImageUrl]
     }
   };
 }
@@ -99,12 +121,28 @@ export default async function CityPage({ params }: Props) {
     .map((articleSlug) => publishedKnowledgeArticles.find((article) => article.slug === articleSlug))
     .filter((article): article is (typeof publishedKnowledgeArticles)[number] => Boolean(article));
   const nearbyCities = featuredCityPages.filter((page) => page.slug !== cityPage.slug).slice(0, 4);
+  const parentProvinceName = getParentProvinceNameForDistrict(cityPage.slug);
+  const parentProvince = parentProvinceName
+    ? cityPages.find((p) => p.city === parentProvinceName)
+    : undefined;
+  const childDistricts = parentProvince ? [] : getDistrictLinksForProvince(cityPage.city);
+  const mediaProvinceSlug = parentProvince?.slug ?? cityPage.slug;
+  const refMedia = getCityReferenceMedia(mediaProvinceSlug, cityPage.city);
+  const featuredSlugSet = new Set(nearbyCities.map((p) => p.slug));
+  const regionalNeighborSlugs = getRegionalNeighborSlugs(mediaProvinceSlug, featuredSlugSet, 6);
+  const regionalNeighborCities = regionalNeighborSlugs
+    .map((neighborSlug) => cityPages.find((p) => p.slug === neighborSlug))
+    .filter((p): p is (typeof cityPages)[number] => Boolean(p));
 
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${cityPage.city} zemin güçlendirme ve zemin iyileştirme`,
+    name: `${cityPage.city} Fore Kazık, Jet Grout, DSM, Ankraj ve Mini Kazık`,
     description: cityPage.description,
+    image: [
+      refMedia.ogImageUrl,
+      `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`
+    ],
     url: pageUrl,
     provider: {
       "@type": "LocalBusiness",
@@ -130,26 +168,53 @@ export default async function CityPage({ params }: Props) {
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Ana Sayfa",
-        item: siteConfig.siteUrl
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Şehirler",
-        item: `${siteConfig.siteUrl}/sehirler/`
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: cityPage.title,
-        item: pageUrl
-      }
-    ]
+    itemListElement: parentProvince
+      ? [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Ana Sayfa",
+            item: siteConfig.siteUrl
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Şehirler",
+            item: `${siteConfig.siteUrl}/sehirler/`
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: `${parentProvince.city} Zemin Güçlendirme`,
+            item: `${siteConfig.siteUrl}/sehirler/${parentProvince.slug}/`
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: cityPage.title,
+            item: pageUrl
+          }
+        ]
+      : [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Ana Sayfa",
+            item: siteConfig.siteUrl
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Şehirler",
+            item: `${siteConfig.siteUrl}/sehirler/`
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: cityPage.title,
+            item: pageUrl
+          }
+        ]
   };
 
   const faqSchema =
@@ -201,6 +266,16 @@ export default async function CityPage({ params }: Props) {
             {cityPage.intro && (
               <p className="mt-5 max-w-3xl text-base leading-8 text-white/56">{cityPage.intro}</p>
             )}
+            {parentProvince && (
+              <div className="mt-6">
+                <Link
+                  href={`/sehirler/${parentProvince.slug}/`}
+                  className="inline-flex items-center gap-2 rounded-full border border-gold-300/35 bg-gold-300/10 px-4 py-2 text-xs font-semibold text-gold-200 transition hover:bg-gold-300/20"
+                >
+                  <span>&larr; {parentProvince.city} Zemin Güçlendirme ve Fore Kazık Ana Sayfası</span>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -219,6 +294,58 @@ export default async function CityPage({ params }: Props) {
               <h2 className="mt-6 text-3xl font-semibold text-white">Uygulama yaklaşımı</h2>
               <p className="mt-5 text-sm leading-7 text-white/70">{parseMarkdownLinks(cityPage.recommendedApproach)}</p>
               <p className="mt-5 text-sm leading-7 text-white/70">{parseMarkdownLinks(cityPage.qualityFocus)}</p>
+            </article>
+
+            {/* Gerçek YER6 Saha & Makine Parkuru Referansı */}
+            <article className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04]">
+              <div className="grid gap-0 md:grid-cols-[300px_minmax(0,1fr)]">
+                <div className="h-60 overflow-hidden bg-black/40 md:h-full">
+                  <img
+                    src={refMedia.imagePath}
+                    alt={refMedia.imageAlt}
+                    width={refMedia.imageWidth}
+                    height={refMedia.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold-300">
+                    {refMedia.regionLabel}
+                  </p>
+                  <h2 className="mt-2 text-2xl font-semibold text-white">
+                    {refMedia.projectTitle}
+                  </h2>
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-200">
+                    {refMedia.projectMetric}
+                  </p>
+                  <p className="mt-3 text-sm leading-7 text-white/70">{refMedia.caption}</p>
+                  <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-semibold">
+                    <Link
+                      href={`/projects/${refMedia.projectSlug}/`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold-300/40 bg-gold-300/10 px-4 py-2 text-gold-200 transition hover:bg-gold-300/20"
+                    >
+                      <span>Proje Detayını İncele</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    {refMedia.secondaryProjectSlug && refMedia.secondaryProjectTitle && (
+                      <Link
+                        href={`/projects/${refMedia.secondaryProjectSlug}/`}
+                        className="text-white/75 underline decoration-white/25 hover:text-gold-200"
+                      >
+                        {refMedia.secondaryProjectTitle} →
+                      </Link>
+                    )}
+                    <Link
+                      href="/equipment-fleet/"
+                      className="text-white/75 underline decoration-white/25 hover:text-gold-200"
+                    >
+                      Özmal Makine Parkuru →
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </article>
 
             {cityPage.sections?.map((section) => (
@@ -240,7 +367,7 @@ export default async function CityPage({ params }: Props) {
                 {cityPage.city} Zemin İyileştirme, Fore Kazık, Jet Grout, DSM, Ankraj ve Mini Kazık Firmaları
               </h2>
               <p className="mt-4 text-sm leading-7 text-white/75">
-                YER6 Geoteknik; <strong>{cityPage.city}</strong> sanayi bölgeleri (OSB), kentsel dönüşüm parselleri, derin kazı iksa çukurları ve altyapı projelerinde komisyoncu taşeron zinciri olmadan kendi makine parkuruyla anahtar teslim zemin taahhüdü yürütür. TBDY 2018 Bölüm 16 sıvılaşma analizleri, TS EN 1536 fore kazık, TS EN 12716 jet grout, TS EN 14679 DSM, TS EN 1537 öngermeli ankraj ve TS EN 14199 mini kazık standartlarında doğrudan saha mühendisliği ve 2026 birim fiyat teklifi sunuyoruz:
+                YER6 Geoteknik; <strong>{cityPage.city}</strong> sanayi bölgeleri (OSB), kentsel dönüşüm parselleri, derin kazı iksa çukurları ve altyapı projelerinde komisyoncu taşeron zinciri olmadan kendi makine parkuruyla anahtar teslim zemin taahhüdü yürütür. Bölgede güvenilir bir <strong>{cityPage.city} fore kazık firması</strong>, <strong>{cityPage.city} jet grout firması</strong>, <strong>DSM, ankraj ve mini kazık firması</strong> arayan yatırımcı ve ana yüklenicilere; TBDY 2018 Bölüm 16 sıvılaşma analizleri, TS EN 1536 fore kazık, TS EN 12716 jet grout, TS EN 14679 DSM, TS EN 1537 öngermeli ankraj ve TS EN 14199 mini kazık standartlarında doğrudan saha mühendisliği ve 2026 birim fiyat teklifi sunuyoruz:
               </p>
               <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                 <Link
@@ -352,6 +479,31 @@ export default async function CityPage({ params }: Props) {
               </div>
             </article>
 
+            {childDistricts.length > 0 && (
+              <article className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold-300">
+                  İlçe Bazlı Saha Rehberleri
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold text-white">
+                  {cityPage.city} İlçelerinde Zemin İyileştirme ve Fore Kazık Uygulamaları
+                </h2>
+                <p className="mt-3 text-sm leading-7 text-white/65">
+                  {cityPage.city} genelinde alüvyon, dolgu, sıvılaşma ve derin kazı yoğunluğu yüksek ilçeler için özel zemin değerlendirme sayfalarımız:
+                </p>
+                <div className="mt-5 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+                  {childDistricts.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={`/sehirler/${item.slug}/`}
+                      className="rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-xs font-semibold text-white/80 transition hover:border-gold-300/40 hover:text-gold-200"
+                    >
+                      &rarr; {item.district} Zemin Güçlendirme
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            )}
+
             {cityPage.faq && cityPage.faq.length > 0 && (
               <article className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8">
                 <h2 className="text-3xl font-semibold text-white">Sık Sorulan Sorular</h2>
@@ -396,6 +548,14 @@ export default async function CityPage({ params }: Props) {
             <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
               <h2 className="text-xs uppercase tracking-[0.3em] text-gold-200">Diğer Şehirler</h2>
               <div className="mt-4 space-y-3">
+                {parentProvince && (
+                  <Link
+                    href={`/sehirler/${parentProvince.slug}/`}
+                    className="block font-semibold text-gold-200 hover:text-gold-100"
+                  >
+                    → {parentProvince.city} zemin güçlendirme
+                  </Link>
+                )}
                 {nearbyCities.map((page) => (
                   <Link key={page.slug} href={`/sehirler/${page.slug}/`} className="block text-white/70 hover:text-white">
                     {page.city} zemin güçlendirme
@@ -403,6 +563,19 @@ export default async function CityPage({ params }: Props) {
                 ))}
               </div>
             </div>
+
+            {regionalNeighborCities.length > 0 && (
+              <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
+                <h2 className="text-xs uppercase tracking-[0.3em] text-gold-200">Bölge ve Komşu İller</h2>
+                <div className="mt-4 space-y-3">
+                  {regionalNeighborCities.map((page) => (
+                    <Link key={page.slug} href={`/sehirler/${page.slug}/`} className="block text-white/70 hover:text-white">
+                      {page.city} fore kazık &amp; zemin güçlendirme
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <Link href="/contact/" className="inline-flex items-center gap-2 text-sm font-semibold text-gold-100">
               Teknik ön değerlendirme al <ArrowUpRight className="h-4 w-4" />
