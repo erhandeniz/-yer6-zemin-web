@@ -324,7 +324,7 @@ export function localBusinessSchema() {
       "YER6 Geoteknik",
       "YER6 Geotechnical"
     ],
-    url: siteConfig.siteUrl,
+    url: `${siteConfig.siteUrl}/`,
     foundingDate: "2016",
     foundingLocation: {
       "@type": "Place",
@@ -370,7 +370,11 @@ export function localBusinessSchema() {
         name: "ISO 45001 İş Sağlığı ve Güvenliği"
       }
     ],
-    image: `${siteConfig.siteUrl}/opengraph-image.png`,
+    image: [
+      `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`,
+      `${siteConfig.siteUrl}/images/equipment/bauer-bg-45.jpg`,
+      `${siteConfig.siteUrl}/images/projects/bursa-yunuseli-nida-evleri/bursa-yunuseli-nida-evleri-jet-grout-hero.webp`
+    ],
     logo: {
       "@type": "ImageObject",
       "@id": `${siteConfig.siteUrl}/#logo`,
@@ -456,7 +460,7 @@ export function generateBreadcrumbSchema(items: { name: string; item: string }[]
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.item
+      item: item.item === siteConfig.siteUrl ? `${siteConfig.siteUrl}/` : item.item
     }))
   };
 }

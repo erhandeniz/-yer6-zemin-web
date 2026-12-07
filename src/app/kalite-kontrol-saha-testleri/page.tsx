@@ -24,6 +24,7 @@ import {
 import { siteConfig } from "@/lib/siteConfig";
 
 const pageUrl = `${siteConfig.siteUrl}/kalite-kontrol-saha-testleri/`;
+const shareImage = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-aciga-cikarilan-kolon.jpg`;
 
 export const metadata: Metadata = {
   title: "Saha Testleri ve Kalite Kontrol Protokolü",
@@ -32,9 +33,19 @@ export const metadata: Metadata = {
     canonical: pageUrl
   },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: "Saha Testleri ve Kalite Kontrol Protokolü",
     description: "Zemin güçlendirme ve iyileştirmede şantiye kalite güvencesi: PIT bütünlük testi, merkezden karot alımı, UCS basınç dayanımı ve kolon çapı teyidi.",
-    url: pageUrl
+    url: pageUrl,
+    type: "website",
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1024, height: 768, alt: "YER6 Geoteknik Aydın İncirliova açığa çıkarılan kolon ve kalite kontrol testi" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Saha Testleri ve Kalite Kontrol Protokolü",
+    description: "Zemin güçlendirme ve iyileştirmede şantiye kalite güvencesi: PIT bütünlük testi, merkezden karot alımı, UCS basınç dayanımı ve kolon çapı teyidi.",
+    images: [shareImage]
   }
 };
 
@@ -47,7 +58,7 @@ export default function KaliteKontrolPage() {
         "@type": "ListItem",
         position: 1,
         name: "Ana Sayfa",
-        item: siteConfig.siteUrl
+        item: `${siteConfig.siteUrl}/`
       },
       {
         "@type": "ListItem",
@@ -372,8 +383,11 @@ export default function KaliteKontrolPage() {
                     <img 
                       src={item.img} 
                       alt={item.title}
+                      width={1200}
+                      height={900}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
                     <div className="absolute bottom-3 left-3 right-3 text-xs text-white/80 font-medium">

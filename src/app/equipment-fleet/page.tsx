@@ -12,6 +12,7 @@ import { siteConfig } from "@/lib/siteConfig";
 const pageUrl = `${siteConfig.siteUrl}/equipment-fleet/`;
 const equipmentFleetDescription =
   "YER6 Geoteknik; fore kazık, jet grout, ankraj, zemin iyileştirme, zemin güçlendirme, derin temel ve iksa uygulamalarında kendi makine parkuru ile sahada hızlı, güvenilir ve teknik çözüm üretir.";
+const shareImage = `${siteConfig.siteUrl}/images/equipment/bauer-bg-45.jpg`;
 
 export const metadata: Metadata = {
   title: "Zemin İyileştirme Makine Parkı",
@@ -20,9 +21,19 @@ export const metadata: Metadata = {
     canonical: pageUrl
   },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: "Zemin İyileştirme Makine Parkı | YER6",
     description: equipmentFleetDescription,
-    url: pageUrl
+    url: pageUrl,
+    type: "website",
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1600, height: 1200, alt: "YER6 Geoteknik Bauer BG 45 fore kazık ve jet grout makine parkı" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zemin İyileştirme Makine Parkı | YER6",
+    description: equipmentFleetDescription,
+    images: [shareImage]
   }
 };
 
@@ -87,7 +98,7 @@ export default function EquipmentFleetPage() {
         "@type": "ListItem",
         position: 1,
         name: "Ana Sayfa",
-        item: siteConfig.siteUrl
+        item: `${siteConfig.siteUrl}/`
       },
       {
         "@type": "ListItem",

@@ -63,6 +63,8 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
         <img
           src={project.image}
           alt={imageAlt}
+          width={1400}
+          height={933}
           className="absolute inset-0 h-full w-full object-cover opacity-54"
           loading="lazy"
           decoding="async"
@@ -207,6 +209,8 @@ export function ProjectDetailContent({ slug }: { slug: string }) {
                     <img
                       src={item.src}
                       alt={item.alt}
+                      width={1200}
+                      height={900}
                       className="h-[420px] w-full object-cover transition duration-700 hover:scale-[1.03]"
                       loading="lazy"
                       decoding="async"

@@ -10,19 +10,27 @@ const pageUrl = `${siteConfig.siteUrl}/knowledge/deprem/`;
 const pageTitle = "Deprem ve Zemin Bilgi Merkezi | Sıvılaşma, Zemin Büyütmesi ve Güçlendirme | YER6";
 const pageDescription =
   "Deprem ve zemin ilişkisi, sıvılaşma, yapı-zemin etkileşimi, deprem sonrası temel incelemesi ve zemin güçlendirme yöntemleri üzerine resmî kaynaklara dayalı teknik bilgi merkezi.";
+const shareImage = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
   description: pageDescription,
   alternates: { canonical: pageUrl, languages: { "tr-TR": pageUrl } },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: pageTitle,
     description: pageDescription,
     url: pageUrl,
     type: "website",
-    locale: "tr_TR"
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1600, height: 1200, alt: "YER6 Geoteknik deprem ve sıvılaşmaya karşı zemin güçlendirme" }]
   },
-  twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription }
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: [shareImage]
+  }
 };
 
 // Son güncelleme: içerik gerçekten değiştiğinde elle güncellenir (sahte tazeleme yapılmaz).
@@ -36,7 +44,7 @@ export default function EarthquakeKnowledgePage() {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl}#breadcrumb`,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: siteConfig.siteUrl },
+      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${siteConfig.siteUrl}/` },
       { "@type": "ListItem", position: 2, name: "Bilgi Merkezi", item: `${siteConfig.siteUrl}/knowledge/` },
       { "@type": "ListItem", position: 3, name: "Deprem ve Zemin", item: pageUrl }
     ]

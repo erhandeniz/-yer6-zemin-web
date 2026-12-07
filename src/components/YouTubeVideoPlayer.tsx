@@ -124,6 +124,8 @@ export function YouTubeVideoPlayer({
             <img
               src={thumbnailUrl}
               alt={activeVideo.title}
+              width={480}
+              height={360}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"

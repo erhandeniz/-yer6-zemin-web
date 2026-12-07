@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
 
 const pageUrl = `${siteConfig.siteUrl}/kullanim-sartlari/`;
+const shareImage = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
 
 export const metadata: Metadata = {
   title: "Kullanım Şartları ve Telif Bildirimi",
@@ -10,10 +11,21 @@ export const metadata: Metadata = {
     "YER6 Zemin Güçlendirme web sitesinin içerik, tasarım ve yazılımına ilişkin telif hakkı, fikri mülkiyet ve kullanım şartları. İzinsiz kopyalama ve veri kazıma (scraping) yasaktır.",
   alternates: { canonical: pageUrl },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: "Kullanım Şartları ve Telif Bildirimi | YER6",
     description:
       "Sitenin içerik, tasarım ve yazılımı 5846 sayılı FSEK kapsamında korunmaktadır. İzinsiz kopyalama, çoğaltma ve otomatik veri kazıma yasaktır.",
-    url: pageUrl
+    url: pageUrl,
+    type: "website",
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1600, height: 1200, alt: "YER6 Geoteknik Kullanım Şartları" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kullanım Şartları ve Telif Bildirimi | YER6",
+    description:
+      "Sitenin içerik, tasarım ve yazılımı 5846 sayılı FSEK kapsamında korunmaktadır. İzinsiz kopyalama, çoğaltma ve otomatik veri kazıma yasaktır.",
+    images: [shareImage]
   }
 };
 

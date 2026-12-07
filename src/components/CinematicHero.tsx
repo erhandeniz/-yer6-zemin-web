@@ -7,10 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { ParticleField } from "@/components/ParticleField";
 import { useLanguage } from "@/components/LanguageProvider";
 
-// Hero görselinin optimize edilmiş sürümleri. Orijinal dosya
-// (yer6-construction-hero.jpg) kaynak olarak korunur, silinmez.
-const HERO_LCP_MOBILE = "/images/site/yer6-construction-hero-640.avif";
-const MEDIA_VERSION = "20260806";
+// Hero görselinin optimize edilmiş Aydın İncirliova şantiye sürümleri.
+// Eski yer6-construction-hero dosyaları silinmeden yedekte korunur.
+const HERO_LCP_MOBILE = "/images/site/yer6-aydin-hero-640.avif";
+const MEDIA_VERSION = "20261207";
 
 export function CinematicHero() {
   const { t } = useLanguage();
@@ -56,22 +56,22 @@ export function CinematicHero() {
         <picture className="md:hidden">
           <source
             type="image/avif"
-            srcSet="/images/site/yer6-construction-hero-640.avif 640w, /images/site/yer6-construction-hero-768.avif 768w, /images/site/yer6-construction-hero-960.avif 960w"
+            srcSet="/images/site/yer6-aydin-hero-640.avif 640w, /images/site/yer6-aydin-hero-768.avif 768w, /images/site/yer6-aydin-hero-960.avif 960w"
             sizes="100vw"
           />
           <source
             type="image/webp"
-            srcSet="/images/site/yer6-construction-hero-640.webp 640w, /images/site/yer6-construction-hero-768.webp 768w, /images/site/yer6-construction-hero-960.webp 960w"
+            srcSet="/images/site/yer6-aydin-hero-640.webp 640w, /images/site/yer6-aydin-hero-768.webp 768w, /images/site/yer6-aydin-hero-960.webp 960w"
             sizes="100vw"
           />
           <img
-            src="/images/site/yer6-construction-hero-640.jpg"
-            srcSet="/images/site/yer6-construction-hero-640.jpg 640w, /images/site/yer6-construction-hero-768.jpg 768w, /images/site/yer6-construction-hero-960.jpg 960w"
+            src="/images/site/yer6-aydin-hero-640.jpg"
+            srcSet="/images/site/yer6-aydin-hero-640.jpg 640w, /images/site/yer6-aydin-hero-768.jpg 768w, /images/site/yer6-aydin-hero-960.jpg 960w"
             sizes="100vw"
-            alt="YER6 zemin güçlendirme ve temel mühendisliği saha uygulaması"
+            alt="YER6 Geoteknik Aydın İncirliova şantiyesinde jet grout zemin iyileştirme uygulaması"
             className="h-full w-full object-cover opacity-42"
             width={640}
-            height={427}
+            height={480}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -85,7 +85,7 @@ export function CinematicHero() {
           playsInline
           preload="none"
           src={videoReady ? `/videos/yer6-pile-installation.mp4?v=${MEDIA_VERSION}` : undefined}
-          poster={`/images/site/yer6-construction-hero-1400-poster.avif?v=${MEDIA_VERSION}`}
+          poster={`/images/site/yer6-aydin-hero-1400-poster.avif?v=${MEDIA_VERSION}`}
         >
           <track
             default

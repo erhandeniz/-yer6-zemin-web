@@ -12,6 +12,30 @@ export function generateStaticParams() {
   return getCalculatorPaths();
 }
 
+function getCalculatorShareImage(slug: string): { url: string; width: number; height: number } {
+  if (slug.includes("fore-kazik") || slug.includes("cfa-kazik")) {
+    return { url: `${siteConfig.siteUrl}/images/equipment/bauer-bg-45.jpg`, width: 1600, height: 1200 };
+  }
+  if (slug.includes("dsm")) {
+    return {
+      url: `${siteConfig.siteUrl}/images/projects/bursa-yunuseli-nida-evleri/bursa-yunuseli-nida-evleri-jet-grout-hero.webp`,
+      width: 1320,
+      height: 742
+    };
+  }
+  if (slug.includes("ankraj") || slug.includes("palplans")) {
+    return { url: `${siteConfig.siteUrl}/images/projects/ankara-rayli-sistem-iksa.jpg`, width: 1086, height: 1448 };
+  }
+  if (slug.includes("mini-kazik")) {
+    return { url: `${siteConfig.siteUrl}/images/equipment/casagrande-c6-xp-2.jpg`, width: 843, height: 1500 };
+  }
+  return {
+    url: `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`,
+    width: 1600,
+    height: 1200
+  };
+}
+
 export async function generateMetadata({
   params
 }: {
@@ -21,6 +45,7 @@ export async function generateMetadata({
   const tool = getCalculatorTool(slug);
   if (!tool) return {};
   const url = `${siteConfig.siteUrl}/hesaplama/${tool.slug}/`;
+  const shareImg = getCalculatorShareImage(tool.slug);
   return {
     title: { absolute: tool.seoTitle },
     description: tool.metaDescription,
@@ -28,13 +53,20 @@ export async function generateMetadata({
     // Parametreli URL'ler (?cap=80&boy=18) ayrı sayfa sayılmasın:
     alternates: { canonical: url, languages: { "tr-TR": url } },
     openGraph: {
+      siteName: "YER6 Geoteknik",
       title: tool.seoTitle,
       description: tool.metaDescription,
       url,
       type: "website",
-      locale: "tr_TR"
+      locale: "tr_TR",
+      images: [{ url: shareImg.url, width: shareImg.width, height: shareImg.height, alt: `${tool.h1} — YER6 Geoteknik` }]
     },
-    twitter: { card: "summary_large_image", title: tool.seoTitle, description: tool.metaDescription }
+    twitter: {
+      card: "summary_large_image",
+      title: tool.seoTitle,
+      description: tool.metaDescription,
+      images: [shareImg.url]
+    }
   };
 }
 
@@ -78,7 +110,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
     "@type": "BreadcrumbList",
     "@id": `${url}#breadcrumb`,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: siteConfig.siteUrl },
+      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${siteConfig.siteUrl}/` },
       { "@type": "ListItem", position: 2, name: "Hesaplama Araçları", item: `${siteConfig.siteUrl}/hesaplama/` },
       { "@type": "ListItem", position: 3, name: tool.h1, item: url }
     ]

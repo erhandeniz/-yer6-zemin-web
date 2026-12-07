@@ -9,6 +9,7 @@ import { AboutContent } from "./AboutContent";
 import { siteConfig } from "@/lib/siteConfig";
 
 const pageUrl = `${siteConfig.siteUrl}/about/`;
+const shareImage = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
 
 export const metadata: Metadata = {
   title: "Zemin Güçlendirme Ekibi ve Jeoteknik Mühendislik",
@@ -17,9 +18,19 @@ export const metadata: Metadata = {
     canonical: pageUrl
   },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: "Zemin Güçlendirme Ekibi ve Jeoteknik Mühendislik | YER6",
     description: "Zemin altındaki belirsizliği üstyapıdaki güvene dönüştüren mühendislik ekibimiz. YER6'nın vizyonu, kalite standartları ve uzman kadrosu.",
-    url: pageUrl
+    url: pageUrl,
+    type: "website",
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1600, height: 1200, alt: "YER6 Geoteknik Aydın İncirliova şantiyesi" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zemin Güçlendirme Ekibi ve Jeoteknik Mühendislik | YER6",
+    description: "Zemin altındaki belirsizliği üstyapıdaki güvene dönüştüren mühendislik ekibimiz. YER6'nın vizyonu, kalite standartları ve uzman kadrosu.",
+    images: [shareImage]
   }
 };
 
@@ -32,7 +43,7 @@ export default function AboutPage() {
         "@type": "ListItem",
         position: 1,
         name: "Ana Sayfa",
-        item: siteConfig.siteUrl
+        item: `${siteConfig.siteUrl}/`
       },
       {
         "@type": "ListItem",

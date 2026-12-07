@@ -5,6 +5,7 @@ import { orderedCityPages } from "@/lib/cityContent";
 import { siteConfig } from "@/lib/siteConfig";
 
 const pageUrl = `${siteConfig.siteUrl}/sehirler/`;
+const shareImage = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
 
 export const metadata: Metadata = {
   title: "Şehirlere Göre Zemin Güçlendirme Hizmetleri",
@@ -14,10 +15,21 @@ export const metadata: Metadata = {
     canonical: pageUrl
   },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: "Şehirlere Göre Zemin Güçlendirme Hizmetleri | YER6",
     description:
       "Öncelikli şehirlerde jet grout, DSM zemin iyileştirme, fore kazık, enjeksiyon ve temel güçlendirme çözümleri.",
-    url: pageUrl
+    url: pageUrl,
+    type: "website",
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1600, height: 1200, alt: "YER6 Geoteknik Türkiye geneli 81 il zemin güçlendirme" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Şehirlere Göre Zemin Güçlendirme Hizmetleri | YER6",
+    description:
+      "Öncelikli şehirlerde jet grout, DSM zemin iyileştirme, fore kazık, enjeksiyon ve temel güçlendirme çözümleri.",
+    images: [shareImage]
   }
 };
 

@@ -8,19 +8,27 @@ const pageUrl = `${siteConfig.siteUrl}/hesaplama/`;
 const pageTitle = "Geoteknik Hesaplama Araçları | Jet Grout, Fore Kazık, CFA ve DSM | YER6";
 const pageDescription =
   "Jet grout, fore kazık, CFA kazık, DSM, ankraj ve mini kazık için ücretsiz metraj ve 2026 ön maliyet hesaplama araçları. Beton, donatı ve süreyi hesaplayın.";
+const shareImage = `${siteConfig.siteUrl}/images/equipment/bauer-bg-45.jpg`;
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
   description: pageDescription,
   alternates: { canonical: pageUrl, languages: { "tr-TR": pageUrl } },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: pageTitle,
     description: pageDescription,
     url: pageUrl,
     type: "website",
-    locale: "tr_TR"
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1600, height: 1200, alt: "YER6 Geoteknik 2026 metraj ve ön maliyet hesaplama araçları" }]
   },
-  twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription }
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: [shareImage]
+  }
 };
 
 const LAST_UPDATED = "2026-09-25";
@@ -31,7 +39,7 @@ export default function CalculatorHubPage() {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl}#breadcrumb`,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: siteConfig.siteUrl },
+      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${siteConfig.siteUrl}/` },
       { "@type": "ListItem", position: 2, name: "Hesaplama Araçları", item: pageUrl }
     ]
   };

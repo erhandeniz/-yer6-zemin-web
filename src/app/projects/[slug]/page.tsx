@@ -56,10 +56,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical
     },
     openGraph: {
+      siteName: "YER6 Geoteknik",
       title,
       description,
       url: canonical,
+      type: "article",
+      locale: "tr_TR",
       images
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: images.length > 0 ? [images[0].url] : undefined
     }
   };
 }
@@ -93,7 +102,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     author: {
       "@type": "Organization",
       name: siteConfig.companyName,
-      url: siteConfig.siteUrl
+      url: `${siteConfig.siteUrl}/`
     },
     publisher: {
       "@type": "Organization",
@@ -111,7 +120,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: siteConfig.siteUrl },
+      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${siteConfig.siteUrl}/` },
       { "@type": "ListItem", position: 2, name: "Projeler", item: `${siteConfig.siteUrl}/projects/` },
       { "@type": "ListItem", position: 3, name: project.title, item: canonical }
     ]

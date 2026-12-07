@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
 
 const pageUrl = `${siteConfig.siteUrl}/gizlilik/`;
+const shareImage = `${siteConfig.siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
 
 export const metadata: Metadata = {
   title: "Gizlilik Politikası ve KVKK Aydınlatma Metni",
@@ -10,9 +11,19 @@ export const metadata: Metadata = {
     "YER6 Zemin Güçlendirme kişisel verilerin işlenmesi, saklanması ve korunmasına ilişkin gizlilik politikası ve 6698 sayılı KVKK aydınlatma metni.",
   alternates: { canonical: pageUrl },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: "Gizlilik Politikası ve KVKK Aydınlatma Metni | YER6",
     description: "Kişisel verilerin işlenmesi, çerezler, analytics ve KVKK kapsamındaki haklarınız.",
-    url: pageUrl
+    url: pageUrl,
+    type: "website",
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1600, height: 1200, alt: "YER6 Geoteknik Gizlilik Politikası" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gizlilik Politikası ve KVKK Aydınlatma Metni | YER6",
+    description: "Kişisel verilerin işlenmesi, çerezler, analytics ve KVKK kapsamındaki haklarınız.",
+    images: [shareImage]
   }
 };
 

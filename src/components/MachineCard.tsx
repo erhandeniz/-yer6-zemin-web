@@ -75,6 +75,8 @@ export function MachineCard({ machine }: { machine: Machine }) {
               <img
                 src={image}
                 alt={imageAlt}
+                width={1200}
+                height={900}
                 className="max-h-[84vh] max-w-[94vw] rounded-2xl object-contain shadow-2xl"
                 decoding="async"
               />
@@ -136,6 +138,8 @@ export function MachineCard({ machine }: { machine: Machine }) {
                   <img
                     src={image}
                     alt={imageAlt}
+                    width={128}
+                    height={128}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
                     loading="lazy"
                     decoding="async"

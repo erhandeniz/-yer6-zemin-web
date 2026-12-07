@@ -9,6 +9,7 @@ import { TechnologyContent } from "./TechnologyContent";
 import { siteConfig } from "@/lib/siteConfig";
 
 const pageUrl = `${siteConfig.siteUrl}/technology/`;
+const shareImage = `${siteConfig.siteUrl}/images/equipment/soilmec-5t-400j-pump.jpg`;
 
 export const metadata: Metadata = {
   title: "Zemin İyileştirme Teknolojileri",
@@ -17,9 +18,19 @@ export const metadata: Metadata = {
     canonical: pageUrl
   },
   openGraph: {
+    siteName: "YER6 Geoteknik",
     title: "Zemin İyileştirme Teknolojileri | YER6",
     description: "Dijital saha takibiyle ölçülebilir geoteknik kalite. YER6'nın projelerde kullandığı zemin modeli, makine otomasyonu ve tasarım teknolojileri.",
-    url: pageUrl
+    url: pageUrl,
+    type: "website",
+    locale: "tr_TR",
+    images: [{ url: shareImage, width: 1448, height: 1086, alt: "YER6 Geoteknik dijital saha takibi ve Soilmec 5T-400J pompa teknolojisi" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zemin İyileştirme Teknolojileri | YER6",
+    description: "Dijital saha takibiyle ölçülebilir geoteknik kalite. YER6'nın projelerde kullandığı zemin modeli, makine otomasyonu ve tasarım teknolojileri.",
+    images: [shareImage]
   }
 };
 
@@ -32,7 +43,7 @@ export default function TechnologyPage() {
         "@type": "ListItem",
         position: 1,
         name: "Ana Sayfa",
-        item: siteConfig.siteUrl
+        item: `${siteConfig.siteUrl}/`
       },
       {
         "@type": "ListItem",

@@ -147,7 +147,7 @@ export default async function CityPage({ params }: Props) {
     provider: {
       "@type": "LocalBusiness",
       name: siteConfig.companyName,
-      url: siteConfig.siteUrl,
+      url: `${siteConfig.siteUrl}/`,
       telephone: siteConfig.phone.display,
       address: {
         "@type": "PostalAddress",
@@ -174,7 +174,7 @@ export default async function CityPage({ params }: Props) {
             "@type": "ListItem",
             position: 1,
             name: "Ana Sayfa",
-            item: siteConfig.siteUrl
+            item: `${siteConfig.siteUrl}/`
           },
           {
             "@type": "ListItem",
@@ -200,7 +200,7 @@ export default async function CityPage({ params }: Props) {
             "@type": "ListItem",
             position: 1,
             name: "Ana Sayfa",
-            item: siteConfig.siteUrl
+            item: `${siteConfig.siteUrl}/`
           },
           {
             "@type": "ListItem",

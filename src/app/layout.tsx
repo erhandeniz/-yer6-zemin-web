@@ -6,7 +6,7 @@ import { localBusinessSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
 const siteUrl = siteConfig.siteUrl;
-const openGraphImage = `${siteUrl}/opengraph-image.png`;
+const openGraphImage = `${siteUrl}/images/projects/aydin-incirliova/aydin-meydan-otopark-jet-grout-calisma.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -87,9 +87,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: openGraphImage,
-        width: 1200,
-        height: 630,
-        alt: "YER6 Geoteknik"
+        width: 1600,
+        height: 1200,
+        alt: "YER6 Geoteknik Aydın İncirliova şantiyesinde jet grout zemin iyileştirme uygulaması"
       }
     ]
   },
@@ -135,8 +135,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           rel="preload"
           as="image"
           type="image/avif"
-          href="/images/site/yer6-construction-hero-640.avif"
-          imageSrcSet="/images/site/yer6-construction-hero-640.avif 640w, /images/site/yer6-construction-hero-768.avif 768w, /images/site/yer6-construction-hero-960.avif 960w"
+          href="/images/site/yer6-aydin-hero-640.avif"
+          imageSrcSet="/images/site/yer6-aydin-hero-640.avif 640w, /images/site/yer6-aydin-hero-768.avif 768w, /images/site/yer6-aydin-hero-960.avif 960w"
           imageSizes="100vw"
           media="(max-width: 767px)"
           fetchPriority="high"
@@ -220,6 +220,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <img
                 src={`https://mc.yandex.ru/watch/${siteConfig.yandexMetricaId}`}
                 style={{ position: "absolute", left: "-9999px" }}
+                width={1}
+                height={1}
                 alt=""
               />
             </div>
