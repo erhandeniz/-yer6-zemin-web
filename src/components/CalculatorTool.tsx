@@ -42,9 +42,9 @@ export function CalculatorTool({
 }) {
   const HeadingTag = headingTag;
   const isCfa = tool.mode === "cfa-kazik";
-  const [count, setCount] = useState(tool.defaults.count);
-  const [depth, setDepth] = useState(tool.defaults.depth);
-  const [diameter, setDiameter] = useState(tool.defaults.diameter);
+  const [count, setCount] = useState(0);
+  const [depth, setDepth] = useState(0);
+  const [diameter, setDiameter] = useState(0);
   const [soilType, setSoilType] = useState<SoilType>("soft");
   const [complexity, setComplexity] = useState<Complexity>("quick");
   const [cfaSoilClass, setCfaSoilClass] = useState<CfaSoilClass>("medium_sand");
@@ -78,18 +78,19 @@ export function CalculatorTool({
   };
 
   // URL parametrelerinden başlangıç değerlerini al (paylaşılabilir sonuç).
+  // Parametre yoksa alanlar boş (0) başlar; ziyaretçi kendi projesinin ölçülerini girer.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const readNum = (key: string, fallback: number) => {
+    const readNum = (key: string) => {
       const raw = params.get(key);
       const parsed = raw ? Number(raw) : NaN;
-      return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
     };
-    setCount(readNum("adet", tool.defaults.count));
-    setDepth(readNum("boy", tool.defaults.depth));
-    setDiameter(readNum("cap", tool.defaults.diameter));
+    setCount(readNum("adet"));
+    setDepth(readNum("boy"));
+    setDiameter(readNum("cap"));
     if (params.get("zemin") === "hard") setSoilType("hard");
-  }, [tool.defaults.count, tool.defaults.depth, tool.defaults.diameter]);
+  }, []);
 
   // Canlı döviz kuru — başarısız olursa taban kur kullanılır (hesap yine çalışır).
   useEffect(() => {
@@ -140,32 +141,34 @@ export function CalculatorTool({
     });
   }, [cfaAnalysis, tool.mode, count, depth, diameter, complexity, soilType, fx]);
 
-  // Değerler yalnızca kullanıcı varsayılandan farklı bir değer girdiğinde URL'e yazılsın.
+  const hasValidEstimate = count > 0 && depth > 0 && diameter > 0 && estimate.turnkeyPoint > 0;
+
+  // Değerler yalnızca kullanıcı kendi ölçülerini girdiğinde URL'e yazılsın.
   // Böylece sayfa ilk açıldığında Googlebot ve ziyaretçiler her zaman temiz (parametresiz) canonical URL görür.
   useEffect(() => {
-    const isDefault =
-      diameter === tool.defaults.diameter &&
-      depth === tool.defaults.depth &&
-      count === tool.defaults.count &&
-      soilType === "soft";
-    if (isDefault) return;
+    const hasAnyInput = diameter > 0 || depth > 0 || count > 0 || soilType === "hard";
+    if (!hasAnyInput) return;
 
     const params = new URLSearchParams();
-    params.set("cap", String(diameter));
-    params.set("boy", String(depth));
-    params.set("adet", String(count));
+    if (diameter > 0) params.set("cap", String(diameter));
+    if (depth > 0) params.set("boy", String(depth));
+    if (count > 0) params.set("adet", String(count));
     if (soilType === "hard") params.set("zemin", "hard");
     window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
-  }, [diameter, depth, count, soilType, tool.defaults.diameter, tool.defaults.depth, tool.defaults.count]);
+  }, [diameter, depth, count, soilType]);
 
   const copyLink = async () => {
     try {
-      const params = new URLSearchParams();
-      params.set("cap", String(diameter));
-      params.set("boy", String(depth));
-      params.set("adet", String(count));
-      if (soilType === "hard") params.set("zemin", "hard");
-      const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      let shareUrl = baseUrl;
+      if (hasValidEstimate) {
+        const params = new URLSearchParams();
+        params.set("cap", String(diameter));
+        params.set("boy", String(depth));
+        params.set("adet", String(count));
+        if (soilType === "hard") params.set("zemin", "hard");
+        shareUrl = `${baseUrl}?${params.toString()}`;
+      }
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -260,6 +263,9 @@ export function CalculatorTool({
     setCfaGroundwater("high_gwl");
     setCfaUseCase("seismic");
     setCfaIncludePump(true);
+    if (typeof window !== "undefined" && window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   };
 
   const q = estimate.quantities;
@@ -342,9 +348,9 @@ export function CalculatorTool({
       <div className="mt-7 grid gap-5 sm:grid-cols-3">
         {(
           [
-            { key: "diameter", label: tool.labels.diameter, help: tool.labels.diameterHelp, value: diameter, set: setDiameter, min: 5, max: 300, step: 5 },
-            { key: "depth", label: tool.labels.depth, help: tool.labels.depthHelp, value: depth, set: setDepth, min: 1, max: 80, step: 1 },
-            { key: "count", label: tool.labels.count, help: tool.labels.countHelp, value: count, set: setCount, min: 1, max: 20000, step: 1 }
+            { key: "diameter", label: tool.labels.diameter, help: tool.labels.diameterHelp, value: diameter, set: setDiameter, min: 5, max: 300, step: 5, hint: `Örn: ${tool.defaults.diameter}` },
+            { key: "depth", label: tool.labels.depth, help: tool.labels.depthHelp, value: depth, set: setDepth, min: 1, max: 80, step: 1, hint: `Örn: ${tool.defaults.depth}` },
+            { key: "count", label: tool.labels.count, help: tool.labels.countHelp, value: count, set: setCount, min: 1, max: 20000, step: 1, hint: `Örn: ${tool.defaults.count}` }
           ] as const
         ).map((field) => (
           <div key={field.key}>
@@ -358,7 +364,7 @@ export function CalculatorTool({
               min={field.min}
               max={field.max}
               step={field.step}
-              placeholder="0"
+              placeholder={field.hint}
               value={field.value === 0 ? "" : field.value}
               onChange={(event) => {
                 const raw = event.target.value.trim();
@@ -838,8 +844,14 @@ export function CalculatorTool({
           </div>
         ) : (
           <p className="mt-3 text-sm text-white/55">
-            Sadece işçilik + makine (malzeme hariç), olası senaryo:{" "}
-            <span className="font-semibold text-white/80">{tl(estimate.laborOnlyPoint)} ₺</span>
+            {hasValidEstimate ? (
+              <>
+                Sadece işçilik + makine (malzeme hariç), olası senaryo:{" "}
+                <span className="font-semibold text-white/80">{tl(estimate.laborOnlyPoint)} ₺</span>
+              </>
+            ) : (
+              "Projenizin yaklaşık metraj ve ön maliyetini görmek için yukarıdan çap, boy ve adet ölçülerini girin."
+            )}
           </p>
         )}
       </div>
@@ -976,7 +988,9 @@ export function CalculatorTool({
           onClick={() => {
             trackLead("ai_analysis_button");
             const methodLabel = tool.mode.toUpperCase().replace("-", " ");
-            const prompt = `Seçtiğim metraj: ${methodLabel} (Çap: Ø${diameter} cm, Boy: ${depth} m, Adet: ${count} adet, Zemin: ${soilType === "soft" ? "Yumuşak/Orta (ZD)" : "Sert/Kayalı (ZC)"}). Bu imalat için zemin sınıfı, şantiye riskleri ve çimento/beton optimizasyonu hakkında teknik bilgi verir misiniz?`;
+            const prompt = hasValidEstimate
+              ? `Seçtiğim metraj: ${methodLabel} (Çap: Ø${diameter} cm, Boy: ${depth} m, Adet: ${count} adet, Zemin: ${soilType === "soft" ? "Yumuşak/Orta (ZD)" : "Sert/Kayalı (ZC)"}). Bu imalat için zemin sınıfı, şantiye riskleri ve çimento/beton optimizasyonu hakkında teknik bilgi verir misiniz?`
+              : `${methodLabel} uygulaması için zemin sınıfı, şantiye riskleri, birim fiyat etkenleri ve tasarım optimizasyonu hakkında teknik bilgi verir misiniz?`;
             window.dispatchEvent(new CustomEvent("yer6:ai-query", { detail: prompt }));
             const el = document.getElementById("geotech-ai-engineer");
             el?.scrollIntoView({ behavior: "smooth" });
@@ -988,13 +1002,15 @@ export function CalculatorTool({
         </button>
         <a
           href={`https://wa.me/905323780691?text=${encodeURIComponent(
-            `Merhaba YER6 Geoteknik, ${tool.h1} üzerinden bir ön keşif hesapladım:\n` +
-            `• İmalat Yöntemi: ${tool.mode.toUpperCase().replace("-", " ")}\n` +
-            `• Metraj: ${count} adet × ${depth} m (${num(q.drillMeters)} m)\n` +
-            `• Çap: Ø${diameter} cm\n` +
-            `• Zemin: ${soilType === "soft" ? "Yumuşak / Orta (ZD)" : "Sert / Kayalı (ZC)"}\n` +
-            `• Tahmini Bütçe Bandı: ${tl(estimate.turnkeyMin)} - ${tl(estimate.turnkeyMax)} ₺ (2026 Q3/Q4 Revizyonu)\n` +
-            `Bu proje için zemin etüdümüzü paylaşmak ve resmi birim fiyat teklifi almak istiyorum.`
+            hasValidEstimate
+              ? `Merhaba YER6 Geoteknik, ${tool.h1} üzerinden bir ön keşif hesapladım:\n` +
+                `• İmalat Yöntemi: ${tool.mode.toUpperCase().replace("-", " ")}\n` +
+                `• Metraj: ${count} adet × ${depth} m (${num(q.drillMeters)} m)\n` +
+                `• Çap: Ø${diameter} cm\n` +
+                `• Zemin: ${soilType === "soft" ? "Yumuşak / Orta (ZD)" : "Sert / Kayalı (ZC)"}\n` +
+                `• Tahmini Bütçe Bandı: ${tl(estimate.turnkeyMin)} - ${tl(estimate.turnkeyMax)} ₺ (2026 Q3/Q4 Revizyonu)\n` +
+                `Bu proje için zemin etüdümüzü paylaşmak ve resmi birim fiyat teklifi almak istiyorum.`
+              : `Merhaba YER6 Geoteknik, ${tool.h1} sayfanızdan ulaşıyorum. Projemiz / zemin etüdümüz için resmi birim fiyat teklifi ve mühendislik değerlendirmesi almak istiyorum.`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -1010,8 +1026,9 @@ export function CalculatorTool({
             trackLead("pdf_download");
             downloadPdf();
           }}
-          disabled={pdfBusy}
-          className="inline-flex items-center gap-2 rounded-full bg-gold-300 px-5 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-200 disabled:opacity-60"
+          disabled={pdfBusy || !hasValidEstimate}
+          title={!hasValidEstimate ? "PDF raporu oluşturmak için önce çap, boy ve adet girin" : undefined}
+          className="inline-flex items-center gap-2 rounded-full bg-gold-300 px-5 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-200 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {pdfBusy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
           Ön Fizibilite Raporu (PDF)
