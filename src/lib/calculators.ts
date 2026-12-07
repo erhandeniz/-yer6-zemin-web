@@ -80,9 +80,8 @@ export const CALCULATOR_TOOLS: CalculatorTool[] = [
       "Teorik kolon hacmi = π × (çap/2)² × boy × kolon adedi",
       "Çimento tüketimi, kolon hacmi ve zemin türüne göre dozaj katsayısıyla hesaplanır",
       "Makine günü = toplam metre ÷ günlük üretim kapasitesi (zemin zorluğuna göre düzeltilir)",
-      "Mazot tüketimi metre başına ortalama sarfiyattan türetilir",
       "Malzeme kalemleri güncel fiyat kataloğu ve canlı döviz kuruyla güncellenir",
-      "Sonuç; malzeme, işçilik, makine, yakıt ve mobilizasyon toplamına genel gider ve kâr eklenerek bulunur"
+      "Sonuç; malzeme, işçilik, makine ve mobilizasyon toplamına genel gider ve kâr eklenerek bulunur (makine yakıtı yüklenici kapsamındadır)"
     ],
     costFactors: [
       "Zemin türü: kohezyonlu zeminlerde aynı çapa ulaşmak daha yüksek enerji ve dozaj gerektirir",

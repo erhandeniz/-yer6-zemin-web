@@ -92,7 +92,7 @@ export function FloatingCalculator({ initialOpen = false }: { initialOpen?: bool
     if (!mode) return null;
 
     // Aşağıdan-yukarı maliyet motoru: metraj × güncel birim fiyat (canlı kur +
-    // zamana bağlı eskalasyon) + işçilik + makine + mazot + genel gider + kâr.
+    // zamana bağlı eskalasyon) + işçilik + makine + genel gider + kâr.
     const estimate: Estimate = computeEstimate({
       mode: mode as EngineMode,
       count,
@@ -197,7 +197,7 @@ export function FloatingCalculator({ initialOpen = false }: { initialOpen?: bool
       "Aşağıdaki proje ve YER6 maliyet motorunun ürettiği tahmini temel al:",
       `Yöntem: ${mode}`,
       `Parametreler: ${count} adet, ${depth} m boy, ${diameter} m çap, mod: ${complexity}${complexity === "advanced" ? `, katsayı ${factor}, zemin ${soilType}` : ""}`,
-      `Metraj: beton ${Math.round(q.concreteM3)} m³, çelik ${q.steelTon.toFixed(1)} t, çimento ${q.cementTon.toFixed(1)} t, delgi ${Math.round(q.drillMeters)} m, mazot ${Math.round(q.dieselLt)} lt, şantiye ${q.rigDays} gün, CO2 ${q.co2Ton} t`,
+      `Metraj: beton ${Math.round(q.concreteM3)} m³, çelik ${q.steelTon.toFixed(1)} t, çimento ${q.cementTon.toFixed(1)} t, delgi ${Math.round(q.drillMeters)} m, şantiye ${q.rigDays} gün, CO2 ${q.co2Ton} t`,
       `Anahtar teslim (KDV hariç): ${formatPrice(e.turnkeyMin)} - ${formatPrice(e.turnkeyMax)}; sadece işçilik: ${formatPrice(e.laborMin)} - ${formatPrice(e.laborMax)}`,
       `Kur: 1 USD = ${e.fx.usdTry.toFixed(2)} ₺ (${e.fx.live ? "canlı" : "baseline"}), fiyat kataloğu ${e.priceBookAsOf}.`,
       "Bu rakamlar ön tahmindir; kesin teklif saha etüdü sonrası verilir."

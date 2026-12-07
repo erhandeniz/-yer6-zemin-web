@@ -189,7 +189,6 @@ export function CalculatorTool({
         ...(q.cementTon > 0 ? ([["Çimento", `${num(q.cementTon, 2)} ton`]] as [string, string][]) : []),
         ...(q.groutM3 > 0 ? ([["Şerbet", `${num(q.groutM3)} m³`]] as [string, string][]) : []),
         ...(q.strandM > 0 ? ([["Halat", `${num(q.strandM)} m`]] as [string, string][]) : []),
-        ["Mazot", `${num(q.dieselLt)} lt`],
         ["Tahmini makine günü", `${num(q.rigDays)} gün`],
         ["Tahmini karbon ayak izi", `${num(q.co2Ton, 1)} ton CO₂`]
       ];
@@ -276,7 +275,6 @@ export function CalculatorTool({
     ...(q.cementTon > 0 ? [{ label: "Çimento", value: `${num(q.cementTon, 2)} ton` }] : []),
     ...(q.groutM3 > 0 ? [{ label: "Şerbet", value: `${num(q.groutM3)} m³` }] : []),
     ...(q.strandM > 0 ? [{ label: "Halat", value: `${num(q.strandM)} m` }] : []),
-    { label: "Mazot", value: `${num(q.dieselLt)} lt` },
     { label: "Tahmini süre", value: `${num(q.rigDays)} gün` }
   ];
 

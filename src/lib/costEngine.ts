@@ -1,12 +1,13 @@
 // YER6 Geoteknik Maliyet Motoru
 // ------------------------------------------------------------------
 // Amaç: Fiyatı "metre × sabit ₺" ile değil, gerçek metrajı (beton, çelik,
-// çimento, mazot) GÜNCEL birim fiyatlarla çarparak, işçilik + makine + mobilizasyon
+// çimento) GÜNCEL birim fiyatlarla çarparak, işçilik + makine + mobilizasyon
 // + genel gider + kâr ekleyerek AŞAĞIDAN-YUKARI kurmak. Döviz kuruna duyarlı
 // kalemler canlı kurla ölçeklenir. Her rakam izlenebilir bir satır kalemine dayanır.
+// Makine yakıtı (mazot) yüklenici kapsamındadır; müşteriye ayrı kalem olarak çıkarılmaz.
 //
 // ŞEFFAFLIK: Birim fiyatlar aşağıda kaynak ve tarihiyle sabittir (PRICE_BOOK_AS_OF).
-// Bu bir "canlı emtia beslemesi" değildir — Türkiye'de çimento/beton/mazot için
+// Bu bir "canlı emtia beslemesi" değildir — Türkiye'de çimento/beton/demir için
 // güvenilir, anahtarsız canlı API yoktur. Bunun yerine: tarih damgalı, kaynaklı,
 // güncellenebilir katalog + CANLI döviz düzeltmesi kullanılır.
 
@@ -83,19 +84,18 @@ export const PRICE_BOOK = {
   cement_ton: { price: 3300, fxSensitivity: 0.2, note: "Dökme CEM 42.5 çimento, TR ort." } as PricedUnit,
   bentonite_ton: { price: 8500, fxSensitivity: 0.5, note: "Sondaj bentoniti" } as PricedUnit,
   strand_m: { price: 120, fxSensitivity: 0.55, note: "Öngerme halatı (0.6\"), metre" } as PricedUnit,
-  diesel_lt: { price: 65, fxSensitivity: 0.85, note: "Motorin pompa fiyatı, Brent+kur bağlı" } as PricedUnit,
   laborCrewDay: { price: 12000, fxSensitivity: 0.05, note: "Saha ekibi yevmiyesi (operatör+usta+işçi)" } as PricedUnit,
 } as const;
 
-// Makine (delgi/enjeksiyon) günlük bedeli — yakıt hariç (yakıt ayrı hesaplanır), ₺/gün.
+// Makine (delgi/enjeksiyon) günlük bedeli (yakıt yükleniciye ait, müşteriye ayrı hesaplanmaz), ₺/gün.
 const RIG_DAY: Record<CalcMode, PricedUnit> = {
-  "jet-grout": { price: 35000, fxSensitivity: 0.35, note: "Jet grout ünitesi günlük (yakıt hariç)" },
-  dsm: { price: 40000, fxSensitivity: 0.35, note: "DSM ünitesi günlük (yakıt hariç)" },
-  "fore-kazik": { price: 45000, fxSensitivity: 0.35, note: "Fore kazık makinesi günlük (yakıt hariç)" },
-  "cfa-kazik": { price: 45000, fxSensitivity: 0.35, note: "CFA kazık makinesi + Data Logger günlük (yakıt hariç)" },
-  "mini-kazik": { price: 25000, fxSensitivity: 0.35, note: "Mini kazık makinesi günlük (yakıt hariç)" },
-  ankraj: { price: 22000, fxSensitivity: 0.35, note: "Ankraj/delgi ünitesi günlük (yakıt hariç)" },
-  palplans: { price: 38000, fxSensitivity: 0.35, note: "Vibro çakıcı vinç iksa ünitesi günlük (yakıt hariç)" },
+  "jet-grout": { price: 35000, fxSensitivity: 0.35, note: "Jet grout ünitesi günlük" },
+  dsm: { price: 40000, fxSensitivity: 0.35, note: "DSM ünitesi günlük" },
+  "fore-kazik": { price: 45000, fxSensitivity: 0.35, note: "Fore kazık makinesi günlük" },
+  "cfa-kazik": { price: 45000, fxSensitivity: 0.35, note: "CFA kazık makinesi + Data Logger günlük" },
+  "mini-kazik": { price: 25000, fxSensitivity: 0.35, note: "Mini kazık makinesi günlük" },
+  ankraj: { price: 22000, fxSensitivity: 0.35, note: "Ankraj/delgi ünitesi günlük" },
+  palplans: { price: 38000, fxSensitivity: 0.35, note: "Vibro çakıcı vinç iksa ünitesi günlük" },
 };
 
 // Günlük ilerleme (m veya m²/gün) — şantiye günü hesabı için.
@@ -107,17 +107,6 @@ const DAILY_METERS: Record<CalcMode, number> = {
   "mini-kazik": 120,
   ankraj: 150,
   palplans: 250,
-};
-
-// Delgi/Çakım metresi başına mazot tüketimi (lt/m) — YER6 Saha Gerçekleri
-const DIESEL_PER_METER: Record<CalcMode, number> = {
-  "jet-grout": 0.55, // Ø60 kolon: 0.50 - 0.70 lt/m reel sarfiyat
-  dsm: 1.25, // DSM kolon: 1.0 - 1.5 lt/m reel sarfiyat
-  "fore-kazik": 3.0, // Fore kazık: 2.5 - 3.5 lt/m reel sarfiyat
-  "cfa-kazik": 2.2, // CFA kazık: 1.8 - 2.8 lt/m reel sarfiyat (çapa göre ölçeklenir)
-  "mini-kazik": 0.5, // Mini kazık: 0.4 - 0.6 lt/m reel sarfiyat
-  ankraj: 0.4, // Ankraj delgi: 0.3 - 0.5 lt/m reel sarfiyat
-  palplans: 1.8, // Palplanş vibro çakım: 1.5 - 2.0 lt/m² reel sarfiyat
 };
 
 // Mobilizasyon/demobilizasyon (kurulum-sökülüm-nakliye), ₺ sabit.
@@ -291,13 +280,13 @@ export function computeEstimate(input: CostInput): Estimate {
     rebar: autoAdjust(PRICE_BOOK.rebar_ton, fx, months),
     cement: autoAdjust(PRICE_BOOK.cement_ton, fx, months),
     strand: autoAdjust(PRICE_BOOK.strand_m, fx, months),
-    diesel: autoAdjust(PRICE_BOOK.diesel_lt, fx, months),
     crewDay: autoAdjust(PRICE_BOOK.laborCrewDay, fx, months),
     rigDay: autoAdjust(RIG_DAY[mode], fx, months),
     mob: autoAdjust(MOBILIZATION[mode], fx, months),
   };
 
-  const dieselLt = drillMeters * DIESEL_PER_METER[mode];
+  // Mazot gideri yükleniciye (YER6) aittir; müşteri hesabında ayrı kalem olarak çıkarılmaz.
+  const dieselLt = 0;
 
   const items: LineItem[] = [];
   let concreteM3 = 0;
@@ -334,10 +323,9 @@ export function computeEstimate(input: CostInput): Estimate {
     items.push({ name: "Çelik palplanş profili (Larssen/Arcelor)", qty: steelTon, unit: "ton", unitPrice: palplansUnitPrice, total: steelTon * palplansUnitPrice, group: "malzeme" });
   }
 
-  // ----- İşçilik, makine, yakıt, mobilizasyon -----
+  // ----- İşçilik, makine, mobilizasyon (mazot yüklenici kapsamındadır) -----
   items.push({ name: "Saha ekibi (işçilik)", qty: rigDays, unit: "gün", unitPrice: p.crewDay, total: rigDays * p.crewDay, group: "iscilik" });
   items.push({ name: "Makine & ekipman", qty: rigDays, unit: "gün", unitPrice: p.rigDay, total: rigDays * p.rigDay, group: "makine" });
-  items.push({ name: "Mazot (motorin)", qty: dieselLt, unit: "lt", unitPrice: p.diesel, total: dieselLt * p.diesel, group: "yakit" });
   items.push({ name: "Mobilizasyon-demobilizasyon", qty: 1, unit: "kalem", unitPrice: p.mob, total: p.mob, group: "mobilizasyon" });
 
   // ----- Toplamlar -----
@@ -345,10 +333,10 @@ export function computeEstimate(input: CostInput): Estimate {
   const materials = sum("malzeme");
   const labor = sum("iscilik");
   const equipment = sum("makine");
-  const fuel = sum("yakit");
+  const fuel = 0;
   const mobilization = sum("mobilizasyon");
 
-  const preConsumables = materials + labor + equipment + fuel + mobilization;
+  const preConsumables = materials + labor + equipment + mobilization;
   const consumables = preConsumables * CONSUMABLES_RATE;
   const directCost = preConsumables + consumables;
   const overhead = directCost * SITE_OVERHEAD_RATE;
@@ -357,7 +345,7 @@ export function computeEstimate(input: CostInput): Estimate {
   const turnkeyPoint = directCost + overhead + profit;
 
   // Sadece işçilik+makine (malzeme HARİÇ) — orantılı genel gider/kâr ile
-  const laborDirect = labor + equipment + fuel + mobilization + (labor + equipment + fuel + mobilization) * CONSUMABLES_RATE;
+  const laborDirect = labor + equipment + mobilization + (labor + equipment + mobilization) * CONSUMABLES_RATE;
   const laborOnlyPoint = laborDirect * (1 + SITE_OVERHEAD_RATE) * (1 + PROFIT_RATE);
 
   // CO2 (daha gerçekçi): çimento ~0.85 t, beton ~0.32 t/m³, çelik ~1.9 t/t
@@ -428,19 +416,18 @@ const CFA_PRICE_BOOK = {
   rebar_ton: { price: 32500, fxSensitivity: 0.55, note: "B420C nervürlü inşaat demiri (Kasım 2026 KDV hariç)" } as PricedUnit,
   cageFab_ton: { price: 5500, fxSensitivity: 0.1, note: "Kaynaklı rijitleştirme çemberli CFA kafes işçiliği + 75 mm paspayı" } as PricedUnit,
   foreCageFab_ton: { price: 4000, fxSensitivity: 0.1, note: "Standart fore kazık donatı kafesi işçiliği" } as PricedUnit,
-  diesel_lt: { price: 70.5, fxSensitivity: 0.85, note: "Motorin (27 Kasım 2026 İstanbul pompa ~84,55 ₺ KDV dahil)" } as PricedUnit,
   bentoniteSlurry_m3: { price: 550, fxSensitivity: 0.35, note: "Yüksek YASS fore kazıkta bentonit çamuru + bertaraf farkı" } as PricedUnit,
 } as const;
 
-const CFA_DIAMETER_STEPS: { d: number; laborBase: number; speedBase: number; dieselPerM: number }[] = [
-  { d: 40, laborBase: 520, speedBase: 260, dieselPerM: 1.5 },
-  { d: 50, laborBase: 580, speedBase: 245, dieselPerM: 1.65 },
-  { d: 60, laborBase: 660, speedBase: 225, dieselPerM: 1.85 },
-  { d: 65, laborBase: 720, speedBase: 210, dieselPerM: 1.95 },
-  { d: 80, laborBase: 920, speedBase: 170, dieselPerM: 2.3 },
-  { d: 90, laborBase: 1080, speedBase: 145, dieselPerM: 2.6 },
-  { d: 100, laborBase: 1250, speedBase: 125, dieselPerM: 2.9 },
-  { d: 120, laborBase: 1480, speedBase: 95, dieselPerM: 3.4 },
+const CFA_DIAMETER_STEPS: { d: number; laborBase: number; speedBase: number }[] = [
+  { d: 40, laborBase: 520, speedBase: 260 },
+  { d: 50, laborBase: 580, speedBase: 245 },
+  { d: 60, laborBase: 660, speedBase: 225 },
+  { d: 65, laborBase: 720, speedBase: 210 },
+  { d: 80, laborBase: 920, speedBase: 170 },
+  { d: 90, laborBase: 1080, speedBase: 145 },
+  { d: 100, laborBase: 1250, speedBase: 125 },
+  { d: 120, laborBase: 1480, speedBase: 95 },
 ];
 
 const CFA_SOIL_PROFILES: Record<
@@ -464,7 +451,6 @@ function interpolateDiameterSpec(diameterCm: number) {
       d: clamped,
       laborBase: Math.round(last.laborBase * extraRatio),
       speedBase: Math.max(60, Math.round(last.speedBase / extraRatio)),
-      dieselPerM: Number((last.dieselPerM * extraRatio).toFixed(2)),
     };
   }
   for (let i = 0; i < CFA_DIAMETER_STEPS.length - 1; i += 1) {
@@ -476,7 +462,6 @@ function interpolateDiameterSpec(diameterCm: number) {
         d: clamped,
         laborBase: Math.round(a.laborBase + (b.laborBase - a.laborBase) * t),
         speedBase: Math.round(a.speedBase + (b.speedBase - a.speedBase) * t),
-        dieselPerM: Number((a.dieselPerM + (b.dieselPerM - a.dieselPerM) * t).toFixed(2)),
       };
     }
   }
@@ -654,10 +639,9 @@ export function computeCfaAnalysis(params: {
   const pRebar = adj(CFA_PRICE_BOOK.rebar_ton);
   const pCageFab = adj(CFA_PRICE_BOOK.cageFab_ton);
   const pForeCageFab = adj(CFA_PRICE_BOOK.foreCageFab_ton);
-  const pDiesel = adj(CFA_PRICE_BOOK.diesel_lt);
   const pBentoniteSlurry = adj(CFA_PRICE_BOOK.bentoniteSlurry_m3);
 
-  // 1) Sadece CFA İşçilik + Makine + Yakıt (500–1.500+ ₺/m bandı — çapa, boya, zemine duyarlı)
+  // 1) Sadece CFA İşçilik + Makine (500–1.500+ ₺/m bandı — çapa, boya, zemine duyarlı; yakıt yükleniciye ait)
   const laborFxFactor = 0.35 * fxRatio + 0.65;
   const laborPerM = Math.round(
     dSpec.laborBase * soil.laborMult * depthLaborMult * specialLaborMult * laborFxFactor
@@ -666,12 +650,12 @@ export function computeCfaAnalysis(params: {
   const mobilization = Math.round(baseMob * (0.3 * fxRatio + 0.7));
   const mobilizationPerM = Math.round(mobilization / drillMeters);
 
-  const dieselLt = Math.round(drillMeters * dSpec.dieselPerM * (soil.laborMult > 1 ? 1.12 : 1.0));
-  const fuel = Math.round(dieselLt * pDiesel);
+  // Mazot gideri yükleniciye (YER6) aittir; ayrı kalem olarak hesaplanmaz.
+  const dieselLt = 0;
+  const fuel = 0;
   const appWorkTotal = Math.round(laborPerM * drillMeters);
-  const nonFuelApp = Math.max(0, appWorkTotal - fuel);
-  const labor = Math.round(nonFuelApp * 0.28);
-  const equipment = Math.max(0, nonFuelApp - labor);
+  const labor = Math.round(appWorkTotal * 0.28);
+  const equipment = Math.max(0, appWorkTotal - labor);
   const laborOnlyPoint = appWorkTotal + mobilization;
   const laborWithMobPerM = Math.round(laborOnlyPoint / drillMeters);
 
@@ -762,17 +746,9 @@ export function computeCfaAnalysis(params: {
       name: "CFA Makine, Data Logger, Kuyu Ağzı Ekskavatör & Ekip",
       qty: drillMeters,
       unit: "m",
-      unitPrice: nonFuelApp / drillMeters,
-      total: nonFuelApp,
+      unitPrice: appWorkTotal / drillMeters,
+      total: appWorkTotal,
       group: "makine",
-    },
-    {
-      name: "Motorin (27 Kasım 2026 Reel Pompa Bazı)",
-      qty: dieselLt,
-      unit: "lt",
-      unitPrice: pDiesel,
-      total: fuel,
-      group: "yakit",
     },
     {
       name: "CFA Makine, Burgu Takımı & Ekipman Mobilizasyonu",
